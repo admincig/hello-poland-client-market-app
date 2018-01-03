@@ -1,0 +1,41 @@
+import axios from 'axios';
+import { actions } from '../redux/auth';
+
+export const createCancellableRequest = httpClient => (options, cancelled$) => {
+  if (!cancelled$) {
+    // eslint-disable-next-line no-console
+    console.error('Missing cancelled$ argument');
+  }
+  const source = httpClient.CancelToken.source(); // axios.CancelToken
+  cancelled$.subscribe(() => {
+    source.cancel();
+  });
+  return httpClient({
+    cancelToken: source.token,
+    ...options,
+  });
+};
+
+export default function createHttpClient(store, config = {}) {
+  axios.interceptors.response.use(
+    response => response,
+    (error) => {
+      // Do something with response error
+      if (error.response.status === 401) {
+        store.dispatch(actions.logoutSuccess());
+        // eslint-disable-next-line no-console
+        console.log('[HTTPClient] Session expired.');
+      }
+      return Promise.reject(error);
+    },
+  );
+
+  Object.keys(config).forEach((key) => {
+    axios.defaults[key] = config[key];
+  });
+
+  // cancellable is our custom method and is not part of axios API
+  axios.cancellable = createCancellableRequest(axios);
+
+  return axios;
+}
