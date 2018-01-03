@@ -3,32 +3,11 @@ import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
 import { getInitialState } from '../services/redux-commons';
 import configureStore from '../../native/store';
+import config from '../../config/native.config';
 
 class StoreProvider extends Component {
   componentWillMount() {
-    const config = {
-      app: {
-        axios: {
-          baseURL: '/api/',
-        },
-      },
-      redirects: [
-        {
-          id: 901,
-          from: '/',
-          to: 201,
-        }
-      ],
-      views: {
-        201: {
-          id: 201,
-          component: 'FacilityList',
-          path: '/facility',
-          subviews: [],
-          elements: [],
-        },
-      },
-    };
+    // TODO: refactor when user authenthication will be reqired
     const isAuthorized = config.isAuthorized || false;
     const initialState = getInitialState(config, isAuthorized);
     this.store = configureStore(initialState);

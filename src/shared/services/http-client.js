@@ -1,6 +1,20 @@
 import axios from 'axios';
 import { actions } from '../redux/auth';
-import createCancellableRequest from './request';
+
+export const createCancellableRequest = httpClient => (options, cancelled$) => {
+  if (!cancelled$) {
+    // eslint-disable-next-line no-console
+    console.error('Missing cancelled$ argument');
+  }
+  const source = httpClient.CancelToken.source(); // axios.CancelToken
+  cancelled$.subscribe(() => {
+    source.cancel();
+  });
+  return httpClient({
+    cancelToken: source.token,
+    ...options,
+  });
+};
 
 export default function createHttpClient(store, config = {}) {
   axios.interceptors.response.use(
@@ -9,8 +23,8 @@ export default function createHttpClient(store, config = {}) {
       // Do something with response error
       if (error.response.status === 401) {
         store.dispatch(actions.logoutSuccess());
-        // eslint-disable-next-line no-alert
-        alert('Sesja wygasła');
+        // eslint-disable-next-line no-console
+        console.log('[HTTPClient] Session expired.');
       }
       return Promise.reject(error);
     },
