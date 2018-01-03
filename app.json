@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hello Poland",
     "version": "0.1.0",
-    "icon": "./src/shared/assets/native-icon.png",
+    "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "24.0.0",
     "android": {
       "package": "pl.fream.hellopoland"
