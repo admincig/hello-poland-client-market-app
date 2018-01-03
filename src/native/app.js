@@ -1,42 +1,65 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, Text, View } from 'react-native';
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
-import { actions as configActions, selectors as configSelectors } from '../shared/redux/config';
+import { withRouter } from 'react-router';
+import { StyleSheet, View } from 'react-native';
+import { selectors as configSelectors } from '../shared/redux/config';
+import createRoutes from './services/router-native';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
 
 class App extends Component {
+  componentWillMount() {
+    const { redirects, views } = this.props;
+    this.generateRoutes(views, redirects);
+  }
+
+  componentWillReceiveProps({ redirects, views }) {
+    const {
+      redirects: r,
+      views: v,
+    } = this.props;
+
+    if (r !== redirects || v !== views) {
+      this.generateRoutes(views, redirects);
+    }
+  }
+
+  generateRoutes(views, redirects) {
+    this.routes = createRoutes({
+      redirects,
+      views,
+    });
+  }
+
   render() {
     return (
       <View style={styles.container}>
-        <Text>Open up App.js to start working on your app!</Text>
-        <Text>Changes you make will automatically reload.</Text>
-        <Text>Shake your phone to open the developer menu.</Text>
+        { this.routes }
       </View>
     );
   }
 }
 
 App.propTypes = {
-  appConfig: PropTypes.shape({}).isRequired,
+  redirects: PropTypes.arrayOf(PropTypes.object).isRequired,
+  views: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 function mapStateToProps(state) {
   return {
-    appConfig: configSelectors.getAppConfig(state),
+    redirects: configSelectors.getParsedRedirects(state),
+    views: configSelectors.getViewsAsArray(state),
   };
 }
 
 export default compose(
+  withRouter,
   connect(
     mapStateToProps,
   ),

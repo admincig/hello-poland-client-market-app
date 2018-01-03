@@ -1,11 +1,14 @@
 import React from 'react';
+import { NativeRouter as Router } from 'react-router-native';
 import StoreProvider from '../shared/containers/store-provider';
 import App from './app';
 
 const Main = () => (
-  <StoreProvider>
-    <App />
-  </StoreProvider>
+  <Router>
+    <StoreProvider>
+      <App />
+    </StoreProvider>
+  </Router>
 );
 
 export default Main;

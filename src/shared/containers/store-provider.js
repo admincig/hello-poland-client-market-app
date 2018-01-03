@@ -11,7 +11,23 @@ class StoreProvider extends Component {
         axios: {
           baseURL: '/api/',
         },
-      }
+      },
+      redirects: [
+        {
+          id: 901,
+          from: '/',
+          to: 201,
+        }
+      ],
+      views: {
+        201: {
+          id: 201,
+          component: 'FacilityList',
+          path: '/facility',
+          subviews: [],
+          elements: [],
+        },
+      },
     };
     const isAuthorized = config.isAuthorized || false;
     const initialState = getInitialState(config, isAuthorized);
