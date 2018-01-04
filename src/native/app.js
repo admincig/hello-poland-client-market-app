@@ -3,15 +3,9 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
-import { StyleSheet, View } from 'react-native';
+import { Container } from 'native-base';
 import { selectors as configSelectors } from '../shared/redux/config';
 import createRoutes from './services/router-native';
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 class App extends Component {
   componentWillMount() {
@@ -39,9 +33,9 @@ class App extends Component {
 
   render() {
     return (
-      <View style={styles.container}>
+      <Container>
         { this.routes }
-      </View>
+      </Container>
     );
   }
 }

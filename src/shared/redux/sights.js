@@ -3,7 +3,7 @@ import { createSelector } from 'reselect';
 import _find from 'lodash/find';
 
 
-export const name = 'facilities';
+export const name = 'sights';
 const prefix = `${name}/`;
 
 /*
@@ -29,7 +29,7 @@ const fetchItemSuccess = data => ({
 const fetchItem = id => ({
   type: FETCH_ITEM,
   payload: {
-    url: `/facilities/${id}`,
+    url: `/sights/${id}`,
     method: 'get',
   },
 });
@@ -46,7 +46,7 @@ const fetchListSuccess = data => ({
 const fetchList = options => ({
   type: FETCH_LIST,
   payload: {
-    url: '/facilities',
+    url: '/sights',
     method: 'get',
     ...options,
   },
@@ -116,13 +116,13 @@ const fetchListLogic = createLogic({
  */
 const getState = state => state[name];
 
-const getFacilityById = (state, id) => {
-  const list = getFacilityList(state);
+const getSightById = (state, id) => {
+  const list = getSights(state);
 
   return _find(list, {id});
 };
 
-const getFacilityList = state => getState(state).list;
+const getSights = state => getState(state).list;
 
 /*
  * EXPORTS
@@ -154,7 +154,7 @@ export const logic = {
 };
 
 export const selectors = {
-  getFacilityById,
-  getFacilityList,
+  getSightById,
+  getSights,
   getState,
 };

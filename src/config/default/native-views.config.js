@@ -1,8 +1,8 @@
 export default {
   201: {
     id: 201,
-    component: 'FacilitiesList',
-    path: '/facilities',
+    component: 'SightsList',
+    path: '/sights',
     subviews: [],
     elements: [],
   },

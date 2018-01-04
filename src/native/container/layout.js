@@ -1,13 +1,30 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { View } from 'react-native';
+import { Container } from 'native-base';
+import withContext from '../../shared/services/context-provider';
+import LayoutHeader from './header';
+import LayoutFooter from './footer';
 
-export default ({ menu, navbar } = { menu: false, navbar: true}) => (Component) => {
+export default ({ menu, navbar }) => (Component) => {
   const Layout = ({ menu, navbar, ...props }) => {
     return (
-      <View>
-        
-      </View>
-    )
-  }
+      <Container>
+        <LayoutHeader />
+        <Component {...props} />
+        <LayoutFooter />
+      </Container>
+    );
+  };
+
+  Layout.propTypes = {
+    menu: PropTypes.bool,
+    navbar: PropTypes.bool,
+  };
+
+  Layout.defaultProps = {
+    menu: false,
+    navbar: false,
+  };
+
+  return withContext()(Layout);
 }

@@ -1,5 +1,5 @@
-import FacilitiesList from './facilities-list/facilities-list';
+import SightsList from './sights-list/sights-list';
 
 export default {
-  FacilitiesList,
+  SightsList,
 };

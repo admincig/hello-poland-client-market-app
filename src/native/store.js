@@ -1,6 +1,5 @@
 import { createStore, applyMiddleware, compose } from 'redux';
 import { createLogicMiddleware } from 'redux-logic';
-import { composeWithDevTools } from 'remote-redux-devtools';
 import createHttpClient from '../shared/services/http-client';
 import rootReducer from './reducer';
 import logic from './logic';
@@ -11,7 +10,7 @@ export default function configureStore(initialState) {
     port: 8000,
     realtime: true,
   };
-  const composeEnhancers = GLOBAL.__DEV__ ? composeWithDevTools(dtConfig) : compose;
+  const composeEnhancers = compose;
   const logicMiddleware = createLogicMiddleware(logic);
 
   const store = createStore(rootReducer, initialState, composeEnhancers(
@@ -20,9 +19,9 @@ export default function configureStore(initialState) {
     ),
   ));
 
-  const { axios } = initialState.config.app;
+  const { http } = initialState.config.app;
 
-  logicMiddleware.addDeps({ httpClient: createHttpClient(store, axios) });
+  logicMiddleware.addDeps({ httpClient: createHttpClient(store, http) });
 
   return store;
 }
