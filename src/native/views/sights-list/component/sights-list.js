@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Card, CardItem, Content, List, Text, Thumbnail } from 'native-base';
-import { Image } from 'react-native';
-import i18n from '../i18n/pl';
-import EmptyResults from '../../../component/empty-results/empty-results';
+import { Content } from 'native-base';
 import Loader from '../../../component/loader/loader';
+import ListHeader from './list-header';
+import ListItems from './list-items';
+import {styles} from "./styles.common";
 
 class SightsList extends Component {
   state = {
@@ -25,44 +25,35 @@ class SightsList extends Component {
 
   render() {
     const { isReady } = this.state;
-    const { baseURL, fetchList, sights } = this.props;
+    const { baseURL, clearSearchResults, fetchList, fetchSearchResults, sights } = this.props;
 
-    if (!isReady) {
-      return <Loader />
-    }
-
-    return sights.length ?
-      <Content>
-        <List
-          dataArray={sights}
-          renderRow={(sight) => (
-            <Card key={sight.id}>
-              <CardItem header>
-                <Text>{sight.name}</Text>
-              </CardItem>
-              <CardItem cardBody>
-                <Image
-                  source={{uri: `${baseURL}${sight.mainImage}`}}
-                  style={{height: 200, width: null, flex: 1}}
-                />
-              </CardItem>
-            </Card>
-          )}
+    return (
+      <Content contentContainerStyle={styles.content}>
+        <ListHeader
+          clearHandler={clearSearchResults}
+          fetchHandler={fetchSearchResults}
         />
+        {isReady ?
+          <ListItems
+            baseURL={baseURL}
+            fetchList={fetchList}
+            items={sights}
+          />
+          :
+          <Loader />
+        }
+
       </Content>
-      :
-      <EmptyResults
-        message={i18n.emptyResults}
-        refreshHandler={fetchList}
-      />
-    ;
+    );
   }
 }
 
 SightsList.propTypes = {
   baseURL: PropTypes.string.isRequired,
+  clearSearchResults: PropTypes.func.isRequired,
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
   fetchList: PropTypes.func.isRequired,
+  fetchSearchResults: PropTypes.func.isRequired,
 };
 
 export default SightsList;

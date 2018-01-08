@@ -16,6 +16,8 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     fetchList: sightsActions.fetchList,
+    fetchSearchResults: sightsActions.fetchSearchResults,
+    clearSearchResults: sightsActions.clearSearchResults,
   }, dispatch),
 });
 

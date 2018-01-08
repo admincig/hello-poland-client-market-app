@@ -19,9 +19,10 @@ class Main extends Component {
 
   loadFonts = async () => {
     await Font.loadAsync({
+      'Ionicons': require('@expo/vector-icons/fonts/Ionicons.ttf'),
       'Roboto': require('native-base/Fonts/Roboto.ttf'),
       'Roboto_medium': require('native-base/Fonts/Roboto_medium.ttf'),
-      'Ionicons': require('@expo/vector-icons/fonts/Ionicons.ttf'),
+      'PalanquinDark_semibold': require('../shared/assets/fonts/PalanquinDark-SemiBold.ttf'),
     });
 
     this.setState({
