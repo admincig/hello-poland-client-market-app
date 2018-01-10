@@ -6,4 +6,11 @@ export default {
     subviews: [],
     elements: [],
   },
+  202: {
+    id: 202,
+    component: 'SightsView',
+    path: '/sights/:id',
+    subviews: [],
+    elements: [],
+  },
 };

@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
 import { Image, View } from 'react-native';
+import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
+import { Link } from 'react-router-native';
 import EmptyResults from '../../../component/empty-results/empty-results';
 import i18n from '../locale/pl';
 import { styles } from "./styles.common";
@@ -11,24 +12,26 @@ const ListItems = ({ baseURL, fetchList, items }) => items.length ?
     <List
       dataArray={items}
       renderRow={(item) => (
-        <Card
-          key={item.id}
-          style={styles.card}
-        >
-          <CardItem cardBody>
-            <Image
-              source={{uri: `${baseURL}${item.mainImage}`}}
-              style={styles.image}
-            />
-          </CardItem>
-          <CardItem
-            footer
-            style={[styles.footer]}
+        <Link to={`/sights/${item.id}`}>
+          <Card
+            key={item.id}
+            style={styles.card}
           >
-            <Text style={styles.text}>{item.name}</Text>
-            <Text style={[styles.text, styles.price]}>12-19 zł</Text>
-          </CardItem>
-        </Card>
+            <CardItem cardBody>
+              <Image
+                source={{uri: `${baseURL}${item.mainImage}`}}
+                style={styles.image}
+              />
+            </CardItem>
+            <CardItem
+              footer
+              style={[styles.footer]}
+            >
+              <Text style={styles.text}>{item.name}</Text>
+              <Text style={[styles.text, styles.price]}>12-19 zł</Text>
+            </CardItem>
+          </Card>
+        </Link>
       )}
     />
   </View>

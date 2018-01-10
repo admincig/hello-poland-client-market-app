@@ -93,7 +93,7 @@ const fetchSearchResultsSuccess = data => ({
 
 const initialState = {
   list: emptyArray,
-  selectedId: '',
+  item: {},
 };
 
 function reducer(state = initialState, action) {
@@ -101,6 +101,10 @@ function reducer(state = initialState, action) {
     [CLEAR_SEARCH_RESULTS]: () => ({
       ...state,
       list: emptyArray,
+    }),
+    [FETCH_ITEM_SUCCESS]: () => ({
+      ...state,
+      item: action.data,
     }),
     [FETCH_LIST_SUCCESS]: () => ({
       ...state,
@@ -177,6 +181,8 @@ const clearSearchResultsLogic = createLogic({
  */
 const getState = state => state[name];
 
+const getSight = state => getState(state).item;
+
 const getSightById = (state, id) => {
   const list = getSights(state);
 
@@ -225,6 +231,7 @@ export const logic = {
 };
 
 export const selectors = {
+  getSight,
   getSightById,
   getSights,
   getState,
