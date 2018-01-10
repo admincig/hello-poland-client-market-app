@@ -23,6 +23,7 @@ export const styles = {
     justifyContent: 'space-between',
   },
   header: {
+    backgroundColor: variables.primaryColor,
     paddingLeft: variables.padding,
     paddingRight: variables.padding,
   },
