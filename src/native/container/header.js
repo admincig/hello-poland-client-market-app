@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
-// import PropTypes from 'prop-types';
-import { Header, Right } from 'native-base';
+import PropTypes from 'prop-types';
+import { Body, Header, Right, Title } from 'native-base';
 import { Platform, StyleSheet }from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 
@@ -17,7 +17,8 @@ const variables = {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: variables.primaryColor,
+    backgroundColor: '#fff',
+    borderBottomColor: null,
     height: isAndroid ? 66 : 56,
   },
   element: {
@@ -31,21 +32,26 @@ const styles = StyleSheet.create({
 
 class LayoutHeader extends Component {
   render() {
+    const { title } = this.props;
+    console.log(this.props);
+
     return (
       <Header
         noShadow
-        hasSegment
         style={styles.container}
       >
+        <Body>
+          <Title>{title}</Title>
+        </Body>
         <Right style={styles.element}>
           <Icon
-            color='#fff'
+            color='#000'
             name='filter'
             size={20}
             style={styles.icon}
           />
           <Icon
-            color='#fff'
+            color='#000'
             name='shopping-cart'
             size={20}
             style={styles.icon}
@@ -56,9 +62,12 @@ class LayoutHeader extends Component {
   }
 }
 
-// LayoutHeader.propTypes = {
-//   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
-//   fetchList: PropTypes.func.isRequired,
-// };
+LayoutHeader.propTypes = {
+  title: PropTypes.string,
+};
+
+LayoutHeader.defaultProps = {
+  title: '',
+};
 
 export default LayoutHeader;

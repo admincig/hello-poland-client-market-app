@@ -60,8 +60,7 @@ class Search extends Component {
       <View>
         <Item
           regular
-          style={styles.search}
-        >
+          style={styles.search}>
           <Icon
             name='search'
             onPress={this.handleSearch}
@@ -71,7 +70,7 @@ class Search extends Component {
           <Input
             onChangeText={(text) => this.handleChangeText(text)}
             placeholder={i18n.search}
-            placeholderTextColor='#fff'
+            placeholderTextColor='rgba(0, 0, 0, 0.5)'
             style={styles.searchText}
             value={searchQuery}
           />

@@ -7,20 +7,16 @@
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "24.0.0",
     "primaryColor": "#f92c4f",
+    "splash": {
+      "resizeMode": "contain",
+      "image": "./src/native/assets/app-icon.png"
+    },
     "android": {
       "package": "pl.fream.hellopoland",
-      "splash": {
-        "resizeMode": "contain",
-        "image": "./src/native/assets/app-icon.png"
-      },
       "versionCode": 1
     },
     "ios": {
       "bundleIdentifier": "pl.fream.hellopoland",
-      "splash": {
-        "resizeMode": "contain",
-        "image": "./src/native/assets/app-icon.png"
-      }
     }
   }
 }
