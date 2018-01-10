@@ -1,0 +1,46 @@
+{
+  "name": "HelloPoland",
+  "version": "0.1.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git@git.fream.pl:hello-poland/mobile.git"
+  },
+  "main": "./node_modules/react-native-scripts/build/bin/crna-entry.js",
+  "author": "Fream S.A.",
+  "devDependencies": {
+    "jest-expo": "23.0.0",
+    "react-devtools": "^3.0.0",
+    "react-native-scripts": "1.8.1",
+    "react-test-renderer": "16.0.0"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^6.2.2",
+    "axios": "^0.17.1",
+    "expo": "^24.0.2",
+    "lodash": "^4.17.4",
+    "native-base": "^2.3.5",
+    "prop-types": "^15.6.0",
+    "react": "16.0.0",
+    "react-native": "0.51.0",
+    "react-native-easy-grid": "^0.1.15",
+    "react-native-vector-icons": "^4.4.3",
+    "react-redux": "^5.0.6",
+    "react-router": "^4.2.0np",
+    "react-router-native": "^4.2.0",
+    "redux": "^3.7.2",
+    "redux-logic": "^0.12.3",
+    "reselect": "^3.0.1"
+  },
+  "jest": {
+    "preset": "jest-expo"
+  },
+  "scripts": {
+    "react-devtools": "react-devtools",
+    "start": "react-native-scripts start",
+    "eject": "react-native-scripts eject",
+    "android": "react-native-scripts android",
+    "ios": "react-native-scripts ios",
+    "test": "node node_modules/jest/bin/jest.js --watch"
+  }
+}
