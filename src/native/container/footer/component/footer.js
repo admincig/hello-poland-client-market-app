@@ -1,0 +1,114 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
+import { Footer, FooterTab } from 'native-base';
+import NavButton from './nav-button';
+import NavLink from './nav-link';
+import i18n from '../locale/pl.json'
+import TicketNavLink from '../../../../shared/assets/images/ticket-navlink.png';
+
+const isAndroid = Platform.OS === 'android';
+
+const variables = {
+  padding: 12,
+  primaryColor: '#f92c4f',
+  borderRadius: 8,
+  palanquinDark: 'PalanquinDark_semibold',
+  secondaryColor: '#f50e67',
+  tertiaryColor: 'rgba(255, 255, 255, 0.2)',
+};
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#fff',
+    borderWidth: 0,
+  },
+  element: {
+    marginTop: isAndroid ? 22 : 0
+  },
+  icon: {
+    marginLeft: 12,
+    shadowOpacity: 0,
+  },
+});
+console.log(TicketNavLink);
+class LayoutFooter extends Component {
+  state = {
+    menuItems: [
+      {
+        component: 'SightsList',
+        props: {
+          icon: 'home',
+          label: i18n.sightsList,
+        },
+      },
+      {
+        component: 'TicketsList',
+        props: {
+          src: TicketNavLink,
+          label: i18n.ticketsList,
+        },
+      },
+      {
+        component: 'AccountView',
+        props: {
+          icon: 'user',
+          label: i18n.profileView,
+        },
+      },
+    ],
+  };
+
+  componentWillMount() {
+    const menuItems = this.prepareMenuItems();
+
+    this.setState({
+      menuItems,
+    });
+  }
+
+  prepareMenuItems = () => {
+    const { views } = this.props;
+    const { menuItems } = this.state;
+
+    return menuItems.map((item) => {
+      const view = views.find((view) => view.component === item.component);
+
+      return {
+        ...item,
+        view: view || {},
+      };
+    });
+  };
+
+  render() {
+    const { menuItems } = this.state;
+
+    return (
+      <Footer style={styles.container}>
+        <FooterTab style={styles.container}>
+          {
+            menuItems.map(item => {
+              let { path } = item.view;
+
+              return (
+                <NavLink
+                  key={item.component}
+                  to={path || '/'}
+                  component={NavButton}
+                  {...item.props}
+                />
+              )
+            })
+          }
+        </FooterTab>
+      </Footer>
+    );
+  }
+}
+
+LayoutFooter.propTypes = {
+  views: PropTypes.arrayOf(PropTypes.object).isRequired,
+};
+
+export default LayoutFooter;
