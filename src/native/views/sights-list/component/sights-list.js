@@ -7,25 +7,17 @@ import ListItems from './list-items';
 import {styles} from "./styles.common";
 
 class SightsList extends Component {
-  state = {
-    isReady: false,
-  };
-
   componentWillMount() {
     this.fetchItems();
   }
 
   fetchItems = async () => {
     await this.props.fetchList();
-
-    this.setState({
-      isReady: true,
-    });
   };
 
   render() {
-    const { isReady } = this.state;
     const { baseURL, clearSearchResults, fetchList, fetchSearchResults, sights } = this.props;
+    const isReady = sights && sights.length;
 
     return (
       <Content contentContainerStyle={styles.content}>

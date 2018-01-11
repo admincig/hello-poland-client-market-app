@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { Text } from 'native-base';
 import _isNumber from 'lodash/isNumber';
 import { FlatCard, FlatCardItem, styles as flatStyles } from '../../../component/flat-card/flat-card';
+import { priceToString } from "../../../../shared/utils/price";
 import i18n from '../i18n/pl';
 
 const styles = StyleSheet.create({
@@ -15,13 +16,9 @@ const styles = StyleSheet.create({
 
 class SightTickets extends Component {
   getDisplayedPrice = (price) => {
-    let result = parseInt(price, 10) / 100;
+    let result = priceToString(price);
 
-    if (!_isNumber(result)) {
-      return null
-    }
-
-    return `${result.toFixed(2)} zł`.replace(/\./, ',');
+    return result !== null ? `${result} zł` : result;
   };
 
   render() {

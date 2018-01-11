@@ -4,7 +4,8 @@ import { Image, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
 import { Link } from 'react-router-native';
 import EmptyResults from '../../../component/empty-results/empty-results';
-import i18n from '../locale/pl';
+import { priceToString } from "../../../../shared/utils/price";
+import i18n from '../i18n/pl';
 import { styles } from "./styles.common";
 
 const ListItems = ({ baseURL, fetchList, items }) => items.length ?
@@ -28,7 +29,9 @@ const ListItems = ({ baseURL, fetchList, items }) => items.length ?
               style={[styles.footer]}
             >
               <Text style={styles.text}>{item.name}</Text>
-              <Text style={[styles.text, styles.price]}>12-19 zł</Text>
+              <Text style={[styles.text, styles.price]}>
+                {`${i18n.pricePrefix} ${priceToString(item.minPrice, { decimal: 0 })} zł`}
+              </Text>
             </CardItem>
           </Card>
         </Link>

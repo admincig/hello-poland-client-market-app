@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Input, Item } from 'native-base';
 import { View } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import i18n from '../locale/pl';
+import i18n from '../i18n/pl';
 import { styles } from './styles.common';
 
 class Search extends Component {
