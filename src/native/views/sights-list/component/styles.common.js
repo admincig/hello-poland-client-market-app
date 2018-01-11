@@ -4,7 +4,6 @@ export const variables = {
   borderRadius: 8,
   palanquinDark: 'PalanquinDark_semibold',
   secondaryColor: '#f50e67',
-  tertiaryColor: 'rgba(255, 255, 255, 0.2)',
 };
 
 export const styles = {
@@ -23,11 +22,18 @@ export const styles = {
     justifyContent: 'space-between',
   },
   header: {
+    backgroundColor: '#fff',
+    borderRadius: 0,
+    borderTopWidth: 0,
+    marginTop: 0,
+    marginRight: 0,
+    marginBottom: 0,
+    marginLeft: 0,
     paddingLeft: variables.padding,
     paddingRight: variables.padding,
   },
   headline: {
-    color: '#fff',
+    color: variables.primaryColor,
     fontFamily: variables.palanquinDark,
     fontSize: 32,
   },
@@ -40,22 +46,21 @@ export const styles = {
     color: variables.primaryColor,
   },
   search: {
-    backgroundColor: variables.tertiaryColor,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: 'rgba(0, 0, 0, 0.1)',
     borderRadius: 6,
     marginTop: variables.padding,
     marginBottom: variables.padding,
   },
   searchIcon: {
-    color: '#fff',
+    color: 'rgba(0, 0, 0, 0.5)',
     paddingLeft: variables.padding,
   },
   closeIcon: {
-    color: '#fff',
+    color: 'rgba(0, 0, 0, 0.5)',
     paddingRight: variables.padding,
   },
   searchText: {
-    color: '#fff',
+    color: 'rgba(0, 0, 0, 0.5)',
     fontSize: 14,
   },
   text: {
