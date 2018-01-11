@@ -26,5 +26,5 @@ export default compose(
     mapDispatchToProps,
   ),
   withRouter,
-  Layout({ navbar: true }),
+  Layout({}),
 )(SightsView);
