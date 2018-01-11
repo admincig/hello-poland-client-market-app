@@ -18,7 +18,7 @@ const variables = {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
-    borderBottomColor: null,
+    borderBottomColor: '#fff',
     height: isAndroid ? 66 : 56,
   },
   element: {
