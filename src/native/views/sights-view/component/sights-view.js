@@ -1,14 +1,15 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-native';
-import { Content, Text } from 'native-base';
-import { FlatCard, FlatCardItem, styles as flatStyles } from '../../../component/flat-card/flat-card';
+import { Content } from 'native-base';
 import Loader from '../../../component/loader/loader';
-import i18n from '../i18n/pl.json'
-import { styles } from './styles';
 import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
+import SightDescription from './description';
+import SightTickets from './tickets';
+import SightLocation from './location';
+import SightContact from './contact';
+import { styles } from './styles';
 
 class SightView extends Component {
   componentWillMount() {
@@ -23,7 +24,7 @@ class SightView extends Component {
   };
 
   isReady = (data) => {
-    return !!(Object.keys(data).length);
+    return !!Object.keys(data).length;
   };
 
   render() {
@@ -45,30 +46,11 @@ class SightView extends Component {
           subtitle={sight.lead}
           title={sight.name}
         />
-        <SightOpeningHours
-          data={sight.openingHours}
-        />
-        <FlatCard>
-          <FlatCardItem header>
-            <Text style={flatStyles.header}>{i18n.openingHours}</Text>
-          </FlatCardItem>
-          <FlatCardItem>
-            <Text style={flatStyles.cardBody}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras suscipit lacus metus, quis facilisis arcu semper cursus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Sed non egestas turpis, sit amet pellentesque urna.</Text>
-          </FlatCardItem>
-        </FlatCard>
-        <FlatCard>
-          <FlatCardItem>
-            <Text>Sight View ({sight.name})</Text>
-          </FlatCardItem>
-        </FlatCard>
-        <FlatCard>
-          <FlatCardItem>
-            <Text>Sight View ({sight.name})</Text>
-          </FlatCardItem>
-        </FlatCard>
-        <Link to='/sights'>
-          <Text>Go to Sights List</Text>
-        </Link>
+        <SightOpeningHours openingHours={sight.openingHours} />
+        <SightDescription description={sight.description} />
+        <SightTickets tickets={sight.tickets} />
+        <SightLocation />
+        <SightContact />
       </Content>
     );
   }

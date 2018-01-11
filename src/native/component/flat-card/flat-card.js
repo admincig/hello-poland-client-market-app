@@ -6,8 +6,13 @@ import {
   variables as parsedVariables
 } from './styles';
 
-export const FlatCard = ({ border, children }) => (
-  <View style={parsedStyles.cardContainer}>
+export const FlatCard = ({ border, children, style, ...rest }) => (
+  <View
+    style={[
+      parsedStyles.cardContainer,
+      ...style,
+    ]}
+  >
     {children}
     {border ?
       <View style={parsedStyles.border}/>
@@ -23,19 +28,23 @@ FlatCard.propTypes = {
     PropTypes.element,
     PropTypes.node,
   ]),
+  style: PropTypes.array,
 };
 
 FlatCard.defaultProps = {
   border: true,
   children: null,
+  style: [],
 };
 
-export const FlatCardItem = ({ children, header }) => (
+export const FlatCardItem = ({ children, header, style, ...rest }) => (
   <View
     style={[
       parsedStyles.itemContainer,
       header ? parsedStyles.headerContainer : null,
+      ...style
     ]}
+    {...rest}
   >
     {children}
   </View>
@@ -47,11 +56,13 @@ FlatCardItem.propTypes = {
     PropTypes.node,
   ]),
   header: PropTypes.bool,
+  style: PropTypes.array,
 };
 
 FlatCardItem.defaultProps = {
   children: null,
   header: false,
+  style: [],
 };
 
 export const styles = parsedStyles;
