@@ -108,10 +108,7 @@ function reducer(state = initialState, action) {
     }),
     [FETCH_LIST_SUCCESS]: () => ({
       ...state,
-      list: [
-        ...state.list,
-        ...action.data.items,
-      ]
+      list: action.data.items,
     }),
     [FETCH_SEARCH_RESULTS_SUCCESS]: () => ({
       ...state,
@@ -161,10 +158,7 @@ const clearSearchResultsLogic = createLogic({
   latest: true,
   debounce: debounceTime,
   process() {
-    // return () => {
-    //   fetchSearchResultsCancel();
      return fetchList();
-    // }
   },
 });
 

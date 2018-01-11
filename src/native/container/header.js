@@ -1,22 +1,73 @@
 import React, { Component } from 'react';
-// import PropTypes from 'prop-types';
-import { Header, Body, Title } from 'native-base';
+import PropTypes from 'prop-types';
+import { Body, Header, Right, Title } from 'native-base';
+import { Platform, StyleSheet }from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
+
+const isAndroid = Platform.OS === 'android';
+
+const variables = {
+  padding: 12,
+  primaryColor: '#f92c4f',
+  borderRadius: 8,
+  palanquinDark: 'PalanquinDark_semibold',
+  secondaryColor: '#f50e67',
+  tertiaryColor: 'rgba(255, 255, 255, 0.2)',
+};
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#fff',
+    borderBottomColor: '#fff',
+    height: isAndroid ? 66 : 56,
+  },
+  element: {
+    marginTop: isAndroid ? 22 : 0
+  },
+  icon: {
+    marginLeft: 12,
+    shadowOpacity: 0,
+  },
+});
 
 class LayoutHeader extends Component {
   render() {
+    const { title } = this.props;
+    console.log(this.props);
+
     return (
-      <Header>
+      <Header
+        noShadow
+        style={styles.container}
+      >
         <Body>
-          <Title>Header</Title>
+          <Title>{title}</Title>
         </Body>
+        <Right style={styles.element}>
+          <Icon
+            color='#000'
+            name='filter'
+            size={20}
+            style={styles.icon}
+          />
+          <Icon
+            color='#000'
+            name='shopping-cart'
+            size={20}
+            style={styles.icon}
+          />
+        </Right>
       </Header>
     );
   }
 }
 
-// LayoutHeader.propTypes = {
-//   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
-//   fetchList: PropTypes.func.isRequired,
-// };
+LayoutHeader.propTypes = {
+  title: PropTypes.string,
+};
+
+LayoutHeader.defaultProps = {
+  title: '',
+};
 
 export default LayoutHeader;

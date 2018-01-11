@@ -1,14 +1,22 @@
 {
   "expo": {
     "name": "Hello Poland",
-    "version": "0.1.0",
+    "slug": "hello-poland",
+    "version": "0.1.3",
+    "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "24.0.0",
+    "primaryColor": "#f92c4f",
+    "splash": {
+      "resizeMode": "contain",
+      "image": "./src/native/assets/app-icon.png"
+    },
     "android": {
-      "package": "pl.fream.hellopoland"
+      "package": "pl.fream.hellopoland",
+      "versionCode": 1
     },
     "ios": {
-      "bundleIdentifier": "pl.fream.hellopoland"
+      "bundleIdentifier": "pl.fream.hellopoland",
     }
   }
 }

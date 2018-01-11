@@ -3,7 +3,7 @@ import React from 'react';
 import { Container } from 'native-base';
 import withContext from '../../shared/services/context-provider';
 import LayoutHeader from './header';
-import LayoutFooter from './footer';
+import LayoutFooter from './footer/footer';
 
 export default ({ footer = false, header = true } = {}) => (WrappedComponent) => {
   const Layout = ({ ...props }) => {
