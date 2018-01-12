@@ -22,7 +22,7 @@ class SightLocation extends Component {
     const { location } = this.props;
 
     if (!Object.keys(location).length) {
-      // return null;
+      return null;
     }
 
     return (
@@ -32,9 +32,10 @@ class SightLocation extends Component {
         </FlatCardItem>
         <FlatCardItem style={[styles.container]}>
           <View>
-            <Text style={flatStyles.cardBody}>Linia 1</Text>
-            <Text style={flatStyles.cardBody}>Linia 2</Text>
-            <Text style={flatStyles.cardBody}>Linia 3</Text>
+            <Text style={flatStyles.cardBody}>{location.street}</Text>
+            <Text style={flatStyles.cardBody}>
+              {`${location.zipCode} ${location.city}`}
+            </Text>
           </View>
           <Image
             source={Map}

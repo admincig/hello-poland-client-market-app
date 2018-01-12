@@ -33,7 +33,6 @@ const styles = StyleSheet.create({
 class LayoutHeader extends Component {
   render() {
     const { title } = this.props;
-    console.log(this.props);
 
     return (
       <Header

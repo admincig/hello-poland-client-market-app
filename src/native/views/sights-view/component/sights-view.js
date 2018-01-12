@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Content } from 'native-base';
+import { Button, Container, Content } from 'native-base';
+import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
 import SightImages from './images';
 import SightHeader from './header';
@@ -9,6 +10,7 @@ import SightDescription from './description';
 import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
+import FloatingButton from './floating-button';
 import { styles } from './styles';
 
 class SightView extends Component {
@@ -23,6 +25,26 @@ class SightView extends Component {
     fetchItem(params.id);
   };
 
+  getLowestTicketPrice = (tickets) => {
+    const ticket = tickets.sort((a, b) => {
+      if (a.price < b.price) {
+        return -1;
+      }
+
+      if (a.price > b.price) {
+        return 1;
+      }
+
+      return 0;
+    })[0];
+
+    if (!ticket || !_isNumber(ticket.price)) {
+      return -1;
+    }
+
+    return ticket.price;
+  };
+
   isReady = (data) => {
     return !!Object.keys(data).length;
   };
@@ -34,24 +56,36 @@ class SightView extends Component {
       return <Loader />;
     }
 
+    const { email, phone } = sight;
+    const contact = {
+      email,
+      phone,
+    };
+
     return (
-      <Content contentContainerStyle={styles.content}>
-        <SightImages
-          baseURL={baseURL}
-          images={sight.images}
-          mainImage={sight.mainImage}
+      <Container>
+        <Content contentContainerStyle={styles.content}>
+          <SightImages
+            baseURL={baseURL}
+            images={sight.images}
+            mainImage={sight.mainImage}
+          />
+          <SightHeader
+            score={sight.score}
+            subtitle={sight.lead}
+            title={sight.name}
+          />
+          <SightOpeningHours openingHours={sight.openingHours} />
+          <SightDescription description={sight.description} />
+          <SightTickets tickets={sight.tickets} />
+          <SightLocation location={sight.location} />
+          <SightContact contact={contact} />
+        </Content>
+        <FloatingButton
+          onPress={() => console.log('click')}
+          price={this.getLowestTicketPrice(sight.tickets)}
         />
-        <SightHeader
-          score={sight.score}
-          subtitle={sight.lead}
-          title={sight.name}
-        />
-        <SightOpeningHours openingHours={sight.openingHours} />
-        <SightDescription description={sight.description} />
-        <SightTickets tickets={sight.tickets} />
-        <SightLocation />
-        <SightContact />
-      </Content>
+      </Container>
     );
   }
 }

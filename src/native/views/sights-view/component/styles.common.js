@@ -9,6 +9,8 @@ export const variables = {
 
 export const styles = {
   content: {
-    paddingBottom: 74,
+    paddingBottom: 84,
   },
+
+
 };

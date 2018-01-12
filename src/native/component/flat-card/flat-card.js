@@ -56,7 +56,11 @@ FlatCardItem.propTypes = {
     PropTypes.node,
   ]),
   header: PropTypes.bool,
-  style: PropTypes.array,
+  style: PropTypes.oneOfType([
+    PropTypes.array,
+    PropTypes.number,
+    PropTypes.object,
+  ]),
 };
 
 FlatCardItem.defaultProps = {

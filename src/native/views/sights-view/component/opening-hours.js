@@ -30,6 +30,15 @@ class SightOpeningHours extends Component {
     this.setOpeningHours(nextProps);
   }
 
+  fillMissingDays = (items) => {
+    if (items.length === 7) {
+      return items;
+    }
+
+    // TODO: finish implementation
+    return items;
+  };
+
   getDisplayedName = (dayOfWeek) => i18n.days[dayOfWeek];
 
   getDisplayedTime = (open, close) => {
@@ -41,8 +50,9 @@ class SightOpeningHours extends Component {
   };
 
   parseOpeningHours = (items) => {
-    const parsedWeekdays = this.parseWeekdays(items);
-    const parsedWeekend = this.parseWeekends(items);
+    const parsedItems = this.fillMissingDays(items);
+    const parsedWeekdays = this.parseWeekdays(parsedItems);
+    const parsedWeekend = this.parseWeekends(parsedItems);
 
     return [
       ...parsedWeekdays,
@@ -52,7 +62,7 @@ class SightOpeningHours extends Component {
 
   parseWeekdays = (items) => {
     return items
-      .reduce((next, item) => (item.day > 0 && item.day < 6 ? [...next, item] : next), [])
+      .filter((next, item) => item.day > 0 && item.day < 6)
       .reduce((next, item) => {
         const result = [...next];
         const prevItem = next[next.length - 1];
