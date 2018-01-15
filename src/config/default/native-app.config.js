@@ -1,4 +1,4 @@
-const host = 'https://hpl.fream.pl';
+const host = 'https://api.hello-poland.com.pl';
 
 export default {
   host,
