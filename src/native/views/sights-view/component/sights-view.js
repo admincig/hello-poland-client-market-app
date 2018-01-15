@@ -27,6 +27,9 @@ class SightView extends Component {
   }
 
   componentWillUnmount() {
+    const { clearItem } = this.props;
+
+    clearItem();
     this.setHeaderTitle('');
   }
 
@@ -110,6 +113,7 @@ class SightView extends Component {
 
 SightView.propTypes = {
   baseURL: PropTypes.string.isRequired,
+  clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
   sight: PropTypes.shape({}).isRequired,
 };

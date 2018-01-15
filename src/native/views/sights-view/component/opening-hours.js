@@ -62,7 +62,7 @@ class SightOpeningHours extends Component {
 
   parseWeekdays = (items) => {
     return items
-      .filter((next, item) => item.day > 0 && item.day < 6)
+      .filter((item) => item.day > 0 && item.day < 6)
       .reduce((next, item) => {
         const result = [...next];
         const prevItem = next[next.length - 1];

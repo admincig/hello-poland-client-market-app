@@ -18,6 +18,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    clearItem: sightsActions.clearItem,
     fetchItem: sightsActions.fetchItem,
     setTitle: headerActions.setTitle,
   }, dispatch),
