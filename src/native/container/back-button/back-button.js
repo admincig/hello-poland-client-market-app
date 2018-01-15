@@ -1,43 +1,46 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
 import { withRouter } from 'react-router-native';
 import Icon from 'react-native-vector-icons/Feather';
 
-const styles = StyleSheet.create({
-  container: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-  },
-  map: {
-    height: 60,
-    width: 50,
-  },
-});
+// store reference for comparison
+onPressDefault = () => {};
 
 class BackButton extends Component {
   handlePress = () => {
-    const { history } = this.props;
+    const { history, onPress } = this.props;
 
-    history.goBack();
+    if (onPress !== onPressDefault) {
+      onPress();
+    } else {
+      history.goBack();
+    }
   };
 
   render() {
+    const { color, size } = this.props;
+
     return (
       <Icon
-        color='#000'
+        color={color}
         onPress={() => this.handlePress()}
         name='arrow-left'
-        size={22}
+        size={size}
       />
     );
   };
 }
 
 BackButton.propTypes = {
+  color: PropTypes.string,
+  onPress: PropTypes.func,
+  size: PropTypes.number,
 };
 
 BackButton.defaultProps = {
+  color: '#000',
+  onPress: onPressDefault,
+  size: 22,
 };
 
 export default withRouter(BackButton);
