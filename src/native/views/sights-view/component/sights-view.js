@@ -18,6 +18,18 @@ class SightView extends Component {
     this.fetchSight();
   }
 
+  componentWillUpdate(nextProps) {
+    const { sight } = nextProps;
+
+    if (sight && sight.name) {
+      this.setHeaderTitle(sight.name);
+    }
+  }
+
+  componentWillUnmount() {
+    this.setHeaderTitle('');
+  }
+
   fetchSight = () => {
     const { fetchItem, match } = this.props;
     const { params } = match;
@@ -47,6 +59,12 @@ class SightView extends Component {
 
   isReady = (data) => {
     return !!Object.keys(data).length;
+  };
+
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
   };
 
   render() {

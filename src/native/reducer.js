@@ -1,12 +1,14 @@
 import { combineReducers } from 'redux';
 import auth, { name as authName } from '../shared/redux/auth';
 import config, { name as configName } from '../shared/redux/config';
+import header, { name as headerName } from './container/header/redux/header';
 import sights, { name as sightsName } from '../shared/redux/sights';
 import unauthorized, { name as unauthorizedName } from '../shared/redux/unauthorized';
 
 const reducer = combineReducers({
   [authName]: auth,
   [configName]: config,
+  [headerName]: header,
   [sightsName]: sights,
   [unauthorizedName]: unauthorized,
 });

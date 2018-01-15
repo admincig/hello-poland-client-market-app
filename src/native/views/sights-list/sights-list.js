@@ -27,6 +27,8 @@ export default compose(
     mapDispatchToProps,
   ),
   Layout({
+    backButton: false,
     footer: true,
+    shadow: false,
   }),
 )(SightsList);

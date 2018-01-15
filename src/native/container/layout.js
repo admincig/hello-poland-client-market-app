@@ -2,15 +2,20 @@ import React from 'react';
 // import PropTypes from 'prop-types';
 import { Container } from 'native-base';
 import withContext from '../../shared/services/context-provider';
-import LayoutHeader from './header';
+import LayoutHeader from './header/header';
 import LayoutFooter from './footer/footer';
 
-export default ({ footer = false, header = true } = {}) => (WrappedComponent) => {
+export default ({
+  backButton = true, footer = false, header = true, shadow = true, title=''
+} = {}) => (WrappedComponent) => {
   const Layout = ({ ...props }) => {
     return (
       <Container>
         {header ?
-          <LayoutHeader />
+          <LayoutHeader
+            backButton={backButton}
+            shadow={shadow}
+          />
           :
           null
         }
@@ -23,16 +28,6 @@ export default ({ footer = false, header = true } = {}) => (WrappedComponent) =>
       </Container>
     );
   };
-
-  // Layout.propTypes = {
-  //   footer: PropTypes.bool,
-  //   header: PropTypes.bool,
-  // };
-  //
-  // Layout.defaultProps = {
-  //   footer: false,
-  //   header: true,
-  // };
 
   return withContext()(Layout);
 }

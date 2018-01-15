@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Body, Header, Right, Title } from 'native-base';
+import { Body, Header, Left, Right, Title } from 'native-base';
 import { Platform, StyleSheet }from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import BackButton from '../../back-button/back-button';
 
 const isAndroid = Platform.OS === 'android';
 
@@ -20,27 +21,37 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomColor: '#fff',
     height: isAndroid ? 66 : 56,
+    marginTop: isAndroid ? 22 : 0
   },
   element: {
-    marginTop: isAndroid ? 22 : 0
   },
   icon: {
     marginLeft: 12,
     shadowOpacity: 0,
   },
+  title: {
+    color: '#000',
+  },
 });
 
 class LayoutHeader extends Component {
   render() {
-    const { title } = this.props;
+    const { backButton, shadow, title } = this.props;
 
     return (
       <Header
-        noShadow
+        noShadow={!shadow}
         style={styles.container}
       >
+        <Left>
+          {backButton ?
+            <BackButton />
+            :
+            null
+          }
+        </Left>
         <Body>
-          <Title>{title}</Title>
+          <Title style={styles.title}>{title}</Title>
         </Body>
         <Right style={styles.element}>
           <Icon
@@ -62,10 +73,14 @@ class LayoutHeader extends Component {
 }
 
 LayoutHeader.propTypes = {
+  backButton: PropTypes.bool,
+  shadow: PropTypes.bool,
   title: PropTypes.string,
 };
 
 LayoutHeader.defaultProps = {
+  backButton: true,
+  shadow: true,
   title: '',
 };
 
