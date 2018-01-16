@@ -1,4 +1,4 @@
-const host = 'https://api.hello-poland.com.pl';
+const host = 'https://api.hello-poland.pl';
 
 export default {
   host,
