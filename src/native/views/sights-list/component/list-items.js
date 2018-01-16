@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
 import { Link } from 'react-router-native';
 import EmptyResults from '../../../component/empty-results/empty-results';
@@ -13,7 +13,7 @@ const ListItems = ({ baseURL, fetchList, items }) => items.length ?
     <List
       dataArray={items}
       renderRow={(item) => (
-        <Link to={`/sights/${item.id}`}>
+        <Link component={TouchableOpacity} to={`/sights/${item.id}`}>
           <Card
             key={item.id}
             style={styles.card}
