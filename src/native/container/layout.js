@@ -1,5 +1,4 @@
 import React from 'react';
-// import PropTypes from 'prop-types';
 import { Container } from 'native-base';
 import withContext from '../../shared/services/context-provider';
 import LayoutHeader from './header/header';
