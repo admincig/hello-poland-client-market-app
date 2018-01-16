@@ -11,7 +11,7 @@ const app = {
 };
 
 if (__DEV__) {
-  const host = 'https://hpl.fream.pl';
+  const host = 'https://shpl.fream.pl';
 
   app.host = host;
   app.http.baseURL = `${host}/api/v1`;
