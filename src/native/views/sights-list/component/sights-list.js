@@ -1,30 +1,24 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Content } from 'native-base';
-import Loader from '../../../component/loader/loader';
 import ListHeader from './list-header';
 import ListItems from './list-items';
 import {styles} from "./styles.common";
 
 class SightsList extends Component {
   state = {
-    isReady: false,
+    isReady: false
   };
 
   componentWillMount() {
     this.fetchItems();
   }
 
-  fetchItems = async () => {
-    await this.props.fetchList();
-
-    this.setState({
-      isReady: true,
-    });
+  fetchItems = () => {
+    this.props.fetchList();
   };
 
   render() {
-    const { isReady } = this.state;
     const { baseURL, clearSearchResults, fetchList, fetchSearchResults, sights } = this.props;
 
     return (
@@ -33,16 +27,11 @@ class SightsList extends Component {
           clearHandler={clearSearchResults}
           fetchHandler={fetchSearchResults}
         />
-        {isReady ?
-          <ListItems
-            baseURL={baseURL}
-            fetchList={fetchList}
-            items={sights}
-          />
-          :
-          <Loader />
-        }
-
+        <ListItems
+          baseURL={baseURL}
+          fetchList={fetchList}
+          items={sights}
+        />
       </Content>
     );
   }

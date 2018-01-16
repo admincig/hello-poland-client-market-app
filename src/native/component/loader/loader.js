@@ -8,7 +8,7 @@ const Loader = ({ message }) => (
     contentContainerStyle={styles.container}
   >
     <Text>{message}</Text>
-    <Spinner />
+    <Spinner color='#f92c4f' />
   </Content>
 );
 

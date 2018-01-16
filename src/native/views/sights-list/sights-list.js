@@ -26,5 +26,9 @@ export default compose(
     mapStateToProps,
     mapDispatchToProps,
   ),
-  Layout({ navbar: true }),
+  Layout({
+    backButton: false,
+    footer: true,
+    shadow: false,
+  }),
 )(SightsList);

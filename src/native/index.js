@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { NativeRouter as Router } from 'react-router-native';
+import { AndroidBackButton, NativeRouter as Router } from 'react-router-native';
 import { Font, AppLoading } from 'expo';
 import StoreProvider from '../shared/containers/store-provider';
 import App from './app';
@@ -37,9 +37,11 @@ class Main extends Component {
 
     return (
       <Router>
-        <StoreProvider>
-          <App />
-        </StoreProvider>
+        <AndroidBackButton>
+          <StoreProvider>
+            <App />
+          </StoreProvider>
+        </AndroidBackButton>
       </Router>
     )
   }

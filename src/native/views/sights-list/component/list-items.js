@@ -1,9 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
-import { Image, View } from 'react-native';
+import { Link } from 'react-router-native';
 import EmptyResults from '../../../component/empty-results/empty-results';
-import i18n from '../locale/pl';
+import { priceToString } from "../../../../shared/utils/price";
+import i18n from '../i18n/pl';
 import { styles } from "./styles.common";
 
 const ListItems = ({ baseURL, fetchList, items }) => items.length ?
@@ -11,24 +13,28 @@ const ListItems = ({ baseURL, fetchList, items }) => items.length ?
     <List
       dataArray={items}
       renderRow={(item) => (
-        <Card
-          key={item.id}
-          style={styles.card}
-        >
-          <CardItem cardBody>
-            <Image
-              source={{uri: `${baseURL}${item.mainImage}`}}
-              style={styles.image}
-            />
-          </CardItem>
-          <CardItem
-            footer
-            style={[styles.footer]}
+        <Link component={TouchableOpacity} to={`/sights/${item.id}`}>
+          <Card
+            key={item.id}
+            style={styles.card}
           >
-            <Text style={styles.text}>{item.name}</Text>
-            <Text style={[styles.text, styles.price]}>12-19 zł</Text>
-          </CardItem>
-        </Card>
+            <CardItem cardBody>
+              <Image
+                source={{uri: `${baseURL}${item.mainImage}`}}
+                style={styles.image}
+              />
+            </CardItem>
+            <CardItem
+              footer
+              style={[styles.footer]}
+            >
+              <Text style={styles.text}>{item.name}</Text>
+              <Text style={[styles.text, styles.price]}>
+                {`${i18n.pricePrefix} ${priceToString(item.minPrice, { decimal: 0 })} zł`}
+              </Text>
+            </CardItem>
+          </Card>
+        </Link>
       )}
     />
   </View>
