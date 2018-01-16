@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0,
   },
 });
-console.log(TicketNavLink);
+
 class LayoutFooter extends Component {
   state = {
     menuItems: [

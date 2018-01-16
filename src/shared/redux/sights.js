@@ -14,6 +14,7 @@ const emptyArray = [];
  */
 
 const CLEAR_SEARCH_RESULTS = `${prefix}CLEAR_SEARCH_RESULTS`;
+const CLEAR_ITEM = `${prefix}CLEAR_ITEM`;
 const FETCH_ITEM = `${prefix}FETCH_ITEM`;
 const FETCH_ITEM_CANCEL = `${prefix}FETCH_ITEM_CANCEL`;
 const FETCH_ITEM_SUCCESS = `${prefix}FETCH_ITEM_SUCCESS`;
@@ -30,6 +31,10 @@ const FETCH_SEARCH_RESULTS_SUCCESS = `${prefix}FETCH_SEARCH_RESULTS_SUCCESS`;
 
 const clearSearchResults = () => ({
   type: CLEAR_SEARCH_RESULTS,
+});
+
+const clearItem = () => ({
+  type: CLEAR_ITEM,
 });
 
 const fetchItem = id => ({
@@ -93,7 +98,7 @@ const fetchSearchResultsSuccess = data => ({
 
 const initialState = {
   list: emptyArray,
-  selectedId: '',
+  item: {},
 };
 
 function reducer(state = initialState, action) {
@@ -101,6 +106,14 @@ function reducer(state = initialState, action) {
     [CLEAR_SEARCH_RESULTS]: () => ({
       ...state,
       list: emptyArray,
+    }),
+    [CLEAR_ITEM]: () => ({
+      ...state,
+      item: {},
+    }),
+    [FETCH_ITEM_SUCCESS]: () => ({
+      ...state,
+      item: action.data,
     }),
     [FETCH_LIST_SUCCESS]: () => ({
       ...state,
@@ -118,6 +131,15 @@ function reducer(state = initialState, action) {
 /*
  * LOGIC
  */
+
+const clearSearchResultsLogic = createLogic({
+  type: CLEAR_SEARCH_RESULTS,
+  latest: true,
+  debounce: debounceTime,
+  process() {
+    return fetchList();
+  },
+});
 
 const fetchItemLogic = createLogic({
   type: FETCH_ITEM,
@@ -149,14 +171,6 @@ const fetchSearchResultsLogic = createLogic({
   },
 });
 
-const clearSearchResultsLogic = createLogic({
-  type: CLEAR_SEARCH_RESULTS,
-  latest: true,
-  debounce: debounceTime,
-  process() {
-     return fetchList();
-  },
-});
 
 /*
  * SELECTORS
@@ -170,6 +184,8 @@ const clearSearchResultsLogic = createLogic({
  * @return {object}
  */
 const getState = state => state[name];
+
+const getSight = state => getState(state).item;
 
 const getSightById = (state, id) => {
   const list = getSights(state);
@@ -187,6 +203,7 @@ export default reducer;
 
 export const types = {
   CLEAR_SEARCH_RESULTS,
+  CLEAR_ITEM,
   FETCH_ITEM,
   FETCH_ITEM_CANCEL,
   FETCH_ITEM_SUCCESS,
@@ -200,6 +217,7 @@ export const types = {
 
 export const actions = {
   clearSearchResults,
+  clearItem,
   fetchItem,
   fetchItemCancel,
   fetchItemSuccess,
@@ -219,6 +237,7 @@ export const logic = {
 };
 
 export const selectors = {
+  getSight,
   getSightById,
   getSights,
   getState,

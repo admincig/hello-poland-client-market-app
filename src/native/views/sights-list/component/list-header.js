@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Card, Text } from 'native-base';
-import i18n from '../locale/pl';
+import i18n from '../i18n/pl';
 import { styles } from './styles.common';
 import Search from './search'
 

@@ -1,0 +1,121 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Button, Container, Content } from 'native-base';
+import _isNumber from 'lodash/isNumber';
+import Loader from '../../../component/loader/loader';
+import SightImages from './images';
+import SightHeader from './header';
+import SightOpeningHours from './opening-hours';
+import SightDescription from './description';
+import SightTickets from './tickets';
+import SightLocation from './location';
+import SightContact from './contact';
+import FloatingButton from './floating-button';
+import { styles } from './styles';
+
+class SightView extends Component {
+  componentWillMount() {
+    this.fetchSight();
+  }
+
+  componentWillUpdate(nextProps) {
+    const { sight } = nextProps;
+
+    if (sight && sight.name) {
+      this.setHeaderTitle(sight.name);
+    }
+  }
+
+  componentWillUnmount() {
+    const { clearItem } = this.props;
+
+    clearItem();
+    this.setHeaderTitle('');
+  }
+
+  fetchSight = () => {
+    const { fetchItem, match } = this.props;
+    const { params } = match;
+
+    fetchItem(params.id);
+  };
+
+  getLowestTicketPrice = (tickets) => {
+    const ticket = tickets.sort((a, b) => {
+      if (a.price < b.price) {
+        return -1;
+      }
+
+      if (a.price > b.price) {
+        return 1;
+      }
+
+      return 0;
+    })[0];
+
+    if (!ticket || !_isNumber(ticket.price)) {
+      return -1;
+    }
+
+    return ticket.price;
+  };
+
+  isReady = (data) => {
+    return !!Object.keys(data).length;
+  };
+
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
+  };
+
+  render() {
+    const { baseURL, sight } = this.props;
+
+    if (!this.isReady(sight)) {
+      return <Loader />;
+    }
+
+    const { email, phone } = sight;
+    const contact = {
+      email,
+      phone,
+    };
+
+    return (
+      <Container>
+        <Content contentContainerStyle={styles.content}>
+          <SightImages
+            baseURL={baseURL}
+            images={sight.images}
+            mainImage={sight.mainImage}
+          />
+          <SightHeader
+            score={sight.score}
+            subtitle={sight.lead}
+            title={sight.name}
+          />
+          <SightOpeningHours openingHours={sight.openingHours} />
+          <SightDescription description={sight.description} />
+          <SightTickets tickets={sight.tickets} />
+          <SightLocation location={sight.location} />
+          <SightContact contact={contact} />
+        </Content>
+        <FloatingButton
+          onPress={() => console.log('click')}
+          price={this.getLowestTicketPrice(sight.tickets)}
+        />
+      </Container>
+    );
+  }
+}
+
+SightView.propTypes = {
+  baseURL: PropTypes.string.isRequired,
+  clearItem: PropTypes.func.isRequired,
+  fetchItem: PropTypes.func.isRequired,
+  sight: PropTypes.shape({}).isRequired,
+};
+
+export default SightView;
