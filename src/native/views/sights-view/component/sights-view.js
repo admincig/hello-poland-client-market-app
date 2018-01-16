@@ -11,7 +11,7 @@ import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
-import SelectDateModal from '../modal/select-date';
+import TicketSelectModal from './ticket-select-modal';
 import { styles } from './styles';
 
 class SightView extends Component {
@@ -124,9 +124,11 @@ class SightView extends Component {
           onPress={() => this.openModal()}
           price={this.getLowestTicketPrice(sight.tickets)}
         />
-        <SelectDateModal
+        <TicketSelectModal
+          city={sight.location.city}
           closeModal={this.closeModal}
-          modalVisible={modalVisible}
+          sightName={sight.name}
+          visible={modalVisible}
         />
       </Container>
     );
