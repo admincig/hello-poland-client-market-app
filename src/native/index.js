@@ -22,6 +22,7 @@ class Main extends Component {
       'Ionicons': require('@expo/vector-icons/fonts/Ionicons.ttf'),
       'Roboto': require('native-base/Fonts/Roboto.ttf'),
       'Roboto_medium': require('native-base/Fonts/Roboto_medium.ttf'),
+      'OpenSans': require('../shared/assets/fonts/OpenSans-Regular.ttf'),
       'PalanquinDark_semibold': require('../shared/assets/fonts/PalanquinDark-SemiBold.ttf'),
     });
 

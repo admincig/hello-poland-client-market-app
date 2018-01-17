@@ -20,8 +20,8 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     borderBottomColor: '#fff',
-    height: isAndroid ? 66 : 56,
-    marginTop: isAndroid ? 22 : 0
+    height: isAndroid ? 76 : 56,
+    paddingTop: isAndroid ? 26 : 0
   },
   element: {
   },

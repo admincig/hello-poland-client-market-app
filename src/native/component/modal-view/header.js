@@ -1,0 +1,84 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { StyleSheet } from 'react-native';
+import { Body, Header, Left, Right, Title } from 'native-base';
+import Icon from 'react-native-vector-icons/Feather';
+import { parseStyles } from './utils';
+
+const styles = StyleSheet.create({
+  borderless: {
+    borderBottomWidth: 0,
+  },
+});
+
+// TODO: Add theme support
+// TODO: Fix  StatuBar color on Android
+class ModalHeader extends Component {
+  handleClosePress = () => {
+    const { onClosePress } = this.props;
+
+    if (onClosePress){
+      onClosePress();
+    }
+  };
+
+  render() {
+    const {
+      leftComponent: LeftComponent,
+      noBorder,
+      onClosePress,
+      rightComponent: RightComponent,
+      style,
+      title,
+      ...rest,
+    } = this.props;
+
+    return (
+      <Header
+        style={[
+          noBorder ? styles.borderless : null,
+          ...parseStyles(style),
+        ]}
+        {...rest}
+      >
+        <Left>
+          {LeftComponent}
+        </Left>
+        <Body>
+          <Title>{title}</Title>
+        </Body>
+        <Right>
+          {RightComponent}
+          {onClosePress &&
+            <Icon
+              color='#000'
+              onPress={() => this.handleClosePress()}
+              name='x'
+              size={20}
+            />
+          }
+        </Right>
+      </Header>
+    );
+  }
+}
+
+ModalHeader.propTypes = {
+  leftComponent: PropTypes.shape({}),
+  noBorder: PropTypes.bool,
+  onClosePress: PropTypes.func,
+  rightComponent: PropTypes.shape({}),
+  style: PropTypes.oneOfType([
+    PropTypes.array,
+    PropTypes.number,
+    PropTypes.object,
+  ]),
+  title: PropTypes.string,
+};
+
+PropTypes.default = {
+  noBorder: false,
+  style: [],
+};
+
+export default ModalHeader;

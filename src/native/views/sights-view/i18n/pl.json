@@ -13,10 +13,6 @@
   "description": "Opis atrakcji",
   "email": "e-mail:",
   "location": "Lokalizacja",
-  "modalTitle": {
-    "1": "Wybierz datę",
-    "2": "Wybierz bilety"
-  },
   "phone": "tel:",
   "showLess": "pokaż mniej",
   "showMore": "pokaż więcej",
