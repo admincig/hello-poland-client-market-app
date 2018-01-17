@@ -129,6 +129,7 @@ class SightView extends Component {
           onRequestClose={() => this.closeModal()}
           sightId={sight.id}
           sightName={sight.name}
+          tickets={sight.tickets}
           visible={modalVisible}
         />
       </Container>

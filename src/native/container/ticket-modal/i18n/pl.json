@@ -33,22 +33,22 @@
       "Gru"
     ],
     "dayNames": [
+      "Niedziela",
       "Poniedziałek",
       "Wtorek",
       "Środa",
       "Czwartek",
       "Piątek",
-      "Sobota",
-      "Niedziela"
+      "Sobota"
     ],
     "dayNamesShort": [
+      "Nie",
       "Pon",
       "Wto",
       "Śro",
       "Czw",
       "Pią",
-      "Sob",
-      "Nie"
+      "Sob"
     ]
   },
   "title": {

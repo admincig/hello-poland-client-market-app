@@ -9,6 +9,7 @@ import HumongousButton from '../../../component/humongous-button';
 import BackButton from '../../back-button/back-button';
 import Calendar from './calendar';
 import Details from './details';
+import Picker from './picker';
 import i18n from '../i18n/pl';
 
 const variables = {
@@ -55,7 +56,7 @@ export default class TicketSelectModal extends Component {
   }
 
   addToCart = () => {
-    console.log('added to cart');
+    console.log('added to cart', this.state.data);
   };
 
   getBackButtonComponent = (step) => {
@@ -76,11 +77,24 @@ export default class TicketSelectModal extends Component {
   };
 
   getStepComponent = (step) => {
+    const { tickets } = this.props;
     let Component;
 
     switch (step) {
       case 1:
-        Component = <Calendar onDaySelect={(date) => this.setStateData({ date })} />;
+        Component = (
+          <Calendar
+            onDaySelect={(date) => this.setStateData({ date })}
+          />
+        );
+        break;
+      case 2:
+        Component = (
+          <Picker
+            onTicketChange={(ticket) => this.handleTicketChange(ticket)}
+            tickets={[...tickets, ...tickets]}
+          />
+        );
         break;
       default:
         Component = null;
@@ -108,6 +122,10 @@ export default class TicketSelectModal extends Component {
 
       onRequestClose();
     }
+  };
+
+  handleTicketChange = (ticket) => {
+    console.log('ticket changed:',ticket);
   };
 
   setStateData = (nextData) => {
@@ -140,7 +158,6 @@ export default class TicketSelectModal extends Component {
     const date = step !== 1 && data.date ? moment(data.date).format('Do MMMM YYYY') : '';
     const location = `${sightName}${city ? ', ' + city : ''}`;
 
-    console.log('step:',step);
     return (
       <ModalContainer
         style={styles.container}
@@ -177,7 +194,7 @@ TicketSelectModal.propTypes = {
   city: PropTypes.string.isRequired,
   sightId: PropTypes.number.isRequired,
   sightName: PropTypes.string.isRequired,
-  // tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   visible: PropTypes.bool,
 };
 
