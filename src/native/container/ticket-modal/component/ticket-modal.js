@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     backgroundColor: variables.backgroundColor,
   },
   content: {
-    paddingBottom: 64,
+    paddingBottom: 74,
   },
   header: {
     backgroundColor: variables.secondaryColor,
@@ -45,14 +45,12 @@ export default class TicketSelectModal extends Component {
     totalSteps: 2,
   };
 
-  componentDidMount() {
-    const { city, sightId, sightName } = this.props;
+  componentWillReceiveProps(nextProps) {
+    this.updateStateFromProps(nextProps);
+  }
 
-    this.setStateData({
-      city,
-      sightId,
-      sightName,
-    });
+  componentDidMount() {
+    this.updateStateFromProps(this.props);
   }
 
   addToCart = () => {
@@ -77,7 +75,7 @@ export default class TicketSelectModal extends Component {
   };
 
   getStepComponent = (step) => {
-    const { tickets } = this.props;
+    const { data: { tickets } } = this.state;
     let Component;
 
     switch (step) {
@@ -92,7 +90,7 @@ export default class TicketSelectModal extends Component {
         Component = (
           <Picker
             onTicketChange={(ticket) => this.handleTicketChange(ticket)}
-            tickets={[...tickets, ...tickets]}
+            tickets={tickets}
           />
         );
         break;
@@ -125,7 +123,22 @@ export default class TicketSelectModal extends Component {
   };
 
   handleTicketChange = (ticket) => {
-    console.log('ticket changed:',ticket);
+    const { data } = this.state;
+    const { tickets: prevTickets } = data;
+    const ticketIndex = prevTickets.findIndex((item) => item.id === ticket.id);
+
+    const tickets = [
+      ...prevTickets.slice(0, ticketIndex),
+      {
+        ...prevTickets[ticketIndex],
+        ...ticket,
+      },
+      ...prevTickets.slice(ticketIndex + 1, prevTickets.length)
+    ];
+
+    this.setStateData({
+      tickets,
+    });
   };
 
   setStateData = (nextData) => {
@@ -141,6 +154,17 @@ export default class TicketSelectModal extends Component {
 
   setStep = (step) => this.setState({ step });
 
+  updateStateFromProps = (props) => {
+    const { city, sightId, sightName, tickets } = props;
+
+    this.setStateData({
+      city,
+      sightId,
+      sightName,
+      tickets,
+    });
+  };
+
   render() {
     const {
       city,
@@ -155,7 +179,7 @@ export default class TicketSelectModal extends Component {
 
     moment.locale('pl');
 
-    const date = step !== 1 && data.date ? moment(data.date).format('Do MMMM YYYY') : '';
+    const date = step !== 1 && data.date ? moment(data.date).format('DD MMMM YYYY') : '';
     const location = `${sightName}${city ? ', ' + city : ''}`;
 
     return (
