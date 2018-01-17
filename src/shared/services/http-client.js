@@ -17,12 +17,15 @@ export const createCancellableRequest = httpClient => (options, cancelled$) => {
 };
 
 export default function createHttpClient(store, config = {}) {
-  axios.interceptors.request.use(
-    config => {
-      console.log(config);
-      return config;
-    },
-    error => Promise.reject(error));
+  if (__DEV__) {
+    axios.interceptors.request.use(
+      config => {
+        console.log(config);
+        return config;
+      },
+      error => Promise.reject(error)
+    );
+  }
 
   axios.interceptors.response.use(
     response => response,
