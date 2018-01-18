@@ -11,9 +11,14 @@ import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
+import TicketModal from '../../../container/ticket-modal/component/ticket-modal';
 import { styles } from './styles';
 
 class SightView extends Component {
+  state = {
+    modalVisible: false,
+  };
+
   componentWillMount() {
     this.fetchSight();
   }
@@ -64,6 +69,18 @@ class SightView extends Component {
     return !!Object.keys(data).length;
   };
 
+  openModal = () => {
+    this.setState({
+      modalVisible: true,
+    });
+  };
+
+  closeModal = () => {
+    this.setState({
+      modalVisible: false,
+    });
+  };
+
   setHeaderTitle = (title) => {
     const { setTitle } = this.props;
 
@@ -72,6 +89,7 @@ class SightView extends Component {
 
   render() {
     const { baseURL, sight } = this.props;
+    const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
       return <Loader />;
@@ -103,8 +121,15 @@ class SightView extends Component {
           <SightContact contact={contact} />
         </Content>
         <FloatingButton
-          onPress={() => console.log('click')}
+          onPress={() => this.openModal()}
           price={this.getLowestTicketPrice(sight.tickets)}
+        />
+        <TicketModal
+          city={sight.location.city}
+          onRequestClose={() => this.closeModal()}
+          sightId={sight.id}
+          sightName={sight.name}
+          visible={modalVisible}
         />
       </Container>
     );
