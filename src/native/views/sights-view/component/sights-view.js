@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Button, Container, Content } from 'native-base';
+import { Container, Content } from 'native-base';
 import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
 import SightImages from './images';

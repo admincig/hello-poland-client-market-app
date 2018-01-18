@@ -16,7 +16,7 @@ const SET_TITLE = `${prefix}SET_TITLE`;
 
 const setTitle = title => ({
   type: SET_TITLE,
-  payload: {
+  data: {
     title,
   },
 });
@@ -32,7 +32,7 @@ const initialState = {
 function reducer(state = initialState, action) {
   const actions = {
     [SET_TITLE]: () => ({
-      title: action.payload.title,
+      title: action.data.title,
     }),
   };
 

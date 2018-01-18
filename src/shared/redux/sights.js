@@ -3,7 +3,7 @@ import { createSelector } from 'reselect';
 import _find from 'lodash/find';
 
 export const name = 'sights';
-const prefix = `${name}/`;
+const prefix = `shared/${name}/`;
 // store debounce time in a variable to keep fetchSearchLogic and clearSearchLogic in sync
 const debounceTime = 500;
 // use always the same empty array reference for shallow equality check
