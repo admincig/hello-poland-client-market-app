@@ -11,7 +11,7 @@ import CartView from './component/cart-view';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
-  tickets: cartSelectors.getTickets(state),
+  tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -25,5 +25,7 @@ export default compose(
     mapStateToProps,
     mapDispatchToProps,
   ),
-  Layout({}),
+  Layout({
+
+  }),
 )(CartView);

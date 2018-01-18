@@ -1,12 +1,56 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
+import _includes from 'lodash/includes';
 
 export const name = 'cart';
 const prefix = `shared/${name}/`;
 // store debounce time in a variable to keep fetchSearchLogic and clearSearchLogic in sync
 const debounceTime = 500;
 // use always the same empty array reference for shallow equality check
-const emptyArray = [];
+const emptyArray = [
+  {
+    id: 1,
+    name: 'Kolejkowo',
+    city: 'Wrocław',
+    entries: [
+      {
+        id: 1,
+        name: 'Normalny',
+        price: 500,
+        quantity: 3,
+        date: '2018-01-18T01:00:00+01:00',
+      },
+      {
+        id: 2,
+        name: 'Ulgowy',
+        price: 300,
+        quantity: 3,
+        date: '2018-01-18T01:00:00+01:00',
+      },
+      {
+        id: 1,
+        name: 'Normalny',
+        price: 500,
+        quantity: 10,
+        date: '2018-01-25T01:00:00+01:00',
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: 'ZOO Wrocław',
+    city: 'Wrocław',
+    entries: [
+      {
+        id: 1,
+        name: 'Normalny',
+        price: 2000,
+        quantity: 1,
+        date: '2018-01-20T01:00:00+01:00',
+      },
+    ],
+  },
+];
 
 /*
  * TYPES
@@ -73,24 +117,39 @@ const getState = state => state[name];
 
 const getSightEntries = state => getState(state).sightEntries;
 
-const getTicketsCount = createSelector(
-  [
-    getSightEntries,
-  ],
-  (sightEntries) => sightEntries.reduce((next, sight) => {
-    const entries = sight.entries.reduce((next, entry) => {
-      const result = next;
+const getSightEntriesAsTickets = state => {
+  const sightEntries = getSightEntries(state);
 
-      if (entry.date && result.indexOf(entry.date) === -1) {
-        result.push(entry.date);
+  return sightEntries.reduce((next, sight) => {
+    const { city, id, name } = sight;
+
+    const tickets = sight.entries.reduce((next, entry) => {
+      let result = {...next};
+
+      if (next[entry.date]) {
+        result[entry.date].push(entry);
+      } else {
+        result[entry.date] = [entry];
       }
 
       return result;
-    }, []);
+    }, {});
 
-    return next + entries.length;
-  }, 0)
-);
+    const result = Object.values(tickets).map((entries) => ({
+      city,
+      entries,
+      id,
+      name,
+    }));
+
+    return [
+      ...next,
+      ...result,
+    ];
+  }, []);
+};
+
+const getTicketsQuantity = (state) => getSightEntriesAsTickets(state).length;
 
 /*
  * EXPORTS
@@ -114,6 +173,7 @@ export const logic = {
 
 export const selectors = {
   getSightEntries,
+  getSightEntriesAsTickets,
   getState,
-  getTicketsCount,
+  getTicketsQuantity,
 };
