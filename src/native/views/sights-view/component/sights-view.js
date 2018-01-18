@@ -125,11 +125,13 @@ class SightView extends Component {
           price={this.getLowestTicketPrice(sight.tickets)}
         />
         <TicketModal
-          city={sight.location.city}
+          entries={sight.tickets}
           onRequestClose={() => this.closeModal()}
-          sightId={sight.id}
-          sightName={sight.name}
-          tickets={sight.tickets}
+          sight={{
+            city: sight.location.city,
+            id: sight.id,
+            name: sight.name,
+          }}
           visible={modalVisible}
         />
       </Container>

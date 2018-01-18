@@ -16,14 +16,6 @@ const variables = {
 };
 
 const styles = StyleSheet.create({
-  amount: {
-    color: variables.secondaryColor,
-    fontFamily: variables.secondaryFont,
-    fontSize: 32,
-    paddingBottom: 10,
-    textAlign: 'center',
-    width: 42,
-  },
   border: {
     borderColor: '#d6d6d6',
     borderStyle: 'dashed',
@@ -68,49 +60,55 @@ const styles = StyleSheet.create({
     fontFamily: variables.secondaryFont,
     fontSize: 32,
   },
+  quantity: {
+    color: variables.secondaryColor,
+    fontFamily: variables.secondaryFont,
+    fontSize: 32,
+    paddingBottom: 10,
+    textAlign: 'center',
+    width: 42,
+  },
 });
 
 class Picker extends Component {
-  calculateTotalPrice = (tickets) => {
-    return tickets.reduce((next, ticket) => {
-      let result = next;
+  calculateTotalPrice = (entries) => entries.reduce((next, entry) => {
+    let result = next;
 
-      if (_isNumber(ticket.amount)) {
-        result += ticket.amount * ticket.price;
-      }
+    if (_isNumber(entry.quantity)) {
+      result += entry.quantity * entry.price;
+    }
 
-      return result;
-    }, 0);
-  };
+    return result;
+  }, 0);
 
-  handleAmountDecrease = (id, amount) => {
-    if (_isNumber(amount) && amount > 0) {
-      this.handleTicketChange(id, amount - 1);
+  handleQuantityDecrease = (id, quantity) => {
+    if (_isNumber(quantity) && quantity > 0) {
+      this.handleEntryChange(id, quantity - 1);
     }
   };
 
-  handleAmountIncrease = (id, amount) => {
-    const value = _isNumber(amount) ? amount + 1 : 1;
+  handleQuantityIncrease = (id, quantity) => {
+    const value = _isNumber(quantity) ? quantity + 1 : 1;
 
     if (value < 100) {
-      this.handleTicketChange(id, value);
+      this.handleEntryChange(id, value);
     }
   };
 
-  handleTicketChange = (id, amount) => {
-    const { onTicketChange } = this.props;
+  handleEntryChange = (id, quantity) => {
+    const { onEntryChange } = this.props;
 
-    if (onTicketChange) {
-      onTicketChange({
-        amount,
+    if (onEntryChange) {
+      onEntryChange({
+        quantity,
         id,
       });
     }
   };
 
-  renderTicket = (ticket, index) => (
+  renderEntry = (entry) => (
     <Card
-      key={index}
+      key={entry.id}
       style={styles.card}>
       <CardItem cardBody>
         <View style={[
@@ -118,23 +116,23 @@ class Picker extends Component {
           { paddingLeft: 8 },
         ]}
         >
-          <Text style={styles.name} >{ticket.name}</Text>
-          <Text style={styles.price} >{`${priceToString(ticket.price)} zł`}</Text>
+          <Text style={styles.name} >{entry.name}</Text>
+          <Text style={styles.price} >{`${priceToString(entry.price)} zł`}</Text>
         </View>
         <View style={styles.border} />
         <View style={styles.buttons} >
           <Icon
             color='#c1c1c1'
             name='minus-circle'
-            onPress={() => this.handleAmountDecrease(ticket.id, ticket.amount)}
+            onPress={() => this.handleQuantityDecrease(entry.id, entry.quantity)}
             size={28}
             style={styles.icon}
           />
-          <Text style={styles.amount} >{ticket.amount || 0}</Text>
+          <Text style={styles.quantity} >{entry.quantity || 0}</Text>
           <Icon
             color={variables.primaryColor}
             name='plus-circle'
-            onPress={() => this.handleAmountIncrease(ticket.id, ticket.amount)}
+            onPress={() => this.handleQuantityIncrease(entry.id, entry.quantity)}
             size={28}
             style={styles.icon}
           />
@@ -144,13 +142,13 @@ class Picker extends Component {
   );
 
   render() {
-    const { tickets } = this.props;
-    const totalPrice = this.calculateTotalPrice(tickets);
+    const { entries } = this.props;
+    const totalPrice = this.calculateTotalPrice(entries);
 
     return (
       <View>
-        {tickets.length
-          ? tickets.map((ticket, index) => this.renderTicket(ticket, index))
+        {entries.length
+          ? entries.map((entry) => this.renderEntry(entry))
           : null
         }
         <View
@@ -168,12 +166,12 @@ class Picker extends Component {
 }
 
 Picker.propTypes = {
-  onTicketChange: PropTypes.func,
-  tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  onEntryChange: PropTypes.func,
+  entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
 Picker.defaultProps = {
-  onTicketChange: () => {},
+  onEntryChange: () => {},
 };
 
 export default Picker;
