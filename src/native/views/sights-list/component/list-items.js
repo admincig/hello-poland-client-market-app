@@ -8,13 +8,13 @@ import SightTile from '../../../container/sight-tile/sight-tile';
 import i18n from '../i18n/pl';
 import { styles } from "./styles.common";
 
-const ListItems = ({ baseURL, fetchList, items }) => items.length ?
+const ListItems = ({ fetchList, items }) => items.length ?
   <View style={styles.container}>
     <List
       dataArray={items}
       renderRow={(item) => (
         <Link component={TouchableOpacity} to={`/sights/${item.id}`}>
-          <SightTile sight={item} expanded />
+          <SightTile sight={item} />
         </Link>
       )}
     />
@@ -27,7 +27,6 @@ const ListItems = ({ baseURL, fetchList, items }) => items.length ?
 ;
 
 ListItems.propTypes = {
-  baseURL: PropTypes.string.isRequired,
   items: PropTypes.arrayOf(PropTypes.object).isRequired,
   fetchList: PropTypes.func.isRequired,
 };

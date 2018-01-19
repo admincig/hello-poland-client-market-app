@@ -1,6 +1,5 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
   actions as sightsActions,
   selectors as sightsSelectors
@@ -9,7 +8,6 @@ import Layout from '../../container/layout';
 import SightsList from './component/sights-list';
 
 const mapStateToProps = state => ({
-  baseURL: configSelectors.getAppConfig(state).http.baseURL,
   sights: sightsSelectors.getSights(state),
 });
 

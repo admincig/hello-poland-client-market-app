@@ -1,9 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Container, Content, Text } from 'native-base';
-import { priceToString } from '../../../../shared/utils/price';
+import { Container, Content, DeckSwiper, Text } from 'native-base';
 import TicketCard from './ticket-card/ticket-card';
+import SightTile from '../../../container/sight-tile/sight-tile';
+import HumongousButton from "../../../component/humongous-button";
+import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
 
 const variables = {
@@ -75,7 +77,6 @@ class CartView extends Component {
     const { recommended, tickets } = this.props;
     const totalPrice = this.calculatePriceFromTickets(tickets);
 
-    console.log('tickets',tickets, recommended);
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
@@ -99,7 +100,26 @@ class CartView extends Component {
             </Text>
           </View>
           <Text style={styles.recommended} >{i18n.recommended}</Text>
+            {recommended.length ?
+              <View>
+                <DeckSwiper
+                  dataSource={recommended}
+                  renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
+                  renderItem={(sight) => {
+                    console.log(sight);
+                    return (<SightTile sight={sight} expanded />);
+                  }}
+                />
+              </View>
+              :
+              null
+            }
+          <Text>xxx</Text>
         </Content>
+        <HumongousButton
+          float
+          text={i18n.button}
+        />
       </Container>
     );
   }
