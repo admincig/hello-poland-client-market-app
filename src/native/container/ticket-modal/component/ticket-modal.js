@@ -21,12 +21,6 @@ const variables = {
 };
 
 const styles = StyleSheet.create({
-  button: {
-    fontFamily: variables.secondaryFont,
-    fontSize: 18,
-    lineHeight: Platform.OS === 'ios' ? 22 : 16,
-    paddingTop: Platform.OS === 'ios' ? 6 : 0,
-  },
   container: {
     backgroundColor: variables.backgroundColor,
   },
@@ -239,9 +233,8 @@ export default class TicketSelectModal extends Component {
         <HumongousButton
           float
           onPress={() => this.handleButtonClick(step + 1)}
-        >
-          <Text style={styles.button}>{this.getButtonLabel(step)}</Text>
-        </HumongousButton>
+          text={this.getButtonLabel(step)}
+        />
       </ModalContainer>
     );
   }

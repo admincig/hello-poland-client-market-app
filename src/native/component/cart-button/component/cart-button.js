@@ -38,7 +38,6 @@ class CartButton extends Component {
     const { quantity, viewConfig, ...rest } = this.props;
     const path = this.getCartLink(viewConfig, quantity);
 
-    console.log('quantity',quantity);
     return (
       <Link
         component={TouchableOpacity}

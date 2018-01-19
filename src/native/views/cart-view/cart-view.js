@@ -4,18 +4,24 @@ import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as cartActions,
-  selectors as cartSelectors
+  selectors as cartSelectors,
 } from "../../../shared/redux/cart";
+import {
+  actions as sightsActions,
+  selectors as sightsSelectors
+} from '../../../shared/redux/sights';
 import Layout from '../../container/layout';
 import CartView from './component/cart-view';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
+  recommended: sightsSelectors.getSights(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    fetchRecommended: sightsActions.fetchList,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });

@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
-import { Button } from 'native-base';
+import {Platform, StyleSheet} from 'react-native';
+import { Button, Text } from 'native-base';
 import _isNumber from "lodash/isNumber";
 
 const variables = {
@@ -37,6 +37,12 @@ const styles = StyleSheet.create({
   stretched: {
     alignSelf: 'stretch',
   },
+  text: {
+    fontFamily: variables.secondaryFont,
+    fontSize: 18,
+    lineHeight: Platform.OS === 'ios' ? 22 : 16,
+    paddingTop: Platform.OS === 'ios' ? 6 : 0,
+  },
 });
 
 class HumongousButton extends Component {
@@ -54,6 +60,7 @@ class HumongousButton extends Component {
       float,
       noShadow,
       style,
+      text,
       ...rest
     } = this.props;
 
@@ -67,7 +74,11 @@ class HumongousButton extends Component {
         ]}
         {...rest}
       >
-        {children}
+        {text.length ?
+          <Text style={styles.text} >{text}</Text>
+          :
+          children
+        }
       </Button>
     );
   }
@@ -81,11 +92,13 @@ HumongousButton.propTypes = {
     PropTypes.number,
     PropTypes.object,
   ]),
+  text: PropTypes.string,
 };
 
 HumongousButton.defaultProps = {
   float: false,
   noShadow: false,
+  text: '',
 };
 
 export default HumongousButton;
