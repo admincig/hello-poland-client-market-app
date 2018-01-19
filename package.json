@@ -11,7 +11,7 @@
   "devDependencies": {
     "jest-expo": "23.0.0",
     "react-devtools": "^3.0.0",
-    "react-native-scripts": "1.8.1",
+    "react-native-scripts": "1.9.0",
     "react-test-renderer": "16.0.0"
   },
   "dependencies": {
@@ -20,13 +20,13 @@
     "expo": "^24.0.2",
     "lodash": "^4.17.4",
     "moment": "^2.20.1",
-    "native-base": "^2.3.5",
+    "native-base": "^2.3.7",
     "prop-types": "^15.6.0",
     "react": "16.0.0",
     "react-native": "0.51.0",
     "react-native-calendars": "^1.16.1",
-    "react-native-easy-grid": "^0.1.15",
-    "react-native-vector-icons": "^4.4.3",
+    "react-native-easy-grid": "^0.1.16",
+    "react-native-vector-icons": "^4.5.0",
     "react-redux": "^5.0.6",
     "react-router": "^4.2.0",
     "react-router-native": "^4.2.0",
