@@ -25,17 +25,23 @@ const styles = StyleSheet.create({
   price: {
     color: variables.primaryColor,
   },
+  recommended: {
+    color: variables.secondaryColor,
+    fontFamily: variables.secondaryFont,
+    fontSize: 32,
+  },
   summary: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingTop: 1.5 * variables.padding,
     paddingHorizontal: 2 * variables.padding,
-    paddingBottom: 5 * variables.padding,
+    paddingBottom: 2 * variables.padding,
   },
   text: {
     color: variables.secondaryColor,
     fontFamily: variables.secondaryFont,
     fontSize: 18,
+    paddingBottom: 2 * variables.padding,
   },
 });
 
@@ -66,10 +72,10 @@ class CartView extends Component {
   };
 
   render() {
-    const { tickets } = this.props;
+    const { recommended, tickets } = this.props;
     const totalPrice = this.calculatePriceFromTickets(tickets);
 
-    console.log('tickets',tickets, totalPrice);
+    console.log('tickets',tickets, recommended);
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
@@ -92,6 +98,7 @@ class CartView extends Component {
               {`${priceToString(totalPrice)} zł`}
             </Text>
           </View>
+          <Text style={styles.recommended} >{i18n.recommended}</Text>
         </Content>
       </Container>
     );

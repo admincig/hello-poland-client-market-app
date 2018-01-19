@@ -26,6 +26,17 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
   },
+  invertedContainer: {
+    backgroundColor: '#fff',
+    borderColor: variables.primaryColor,
+    borderWidth: 2,
+  },
+  invertedText: {
+    color: variables.primaryColor,
+  },
+  noShadow: {
+    elevation: 0,
+  },
   shadow: {
     shadowColor: 'rgba(249, 44, 79, 0.35)',
     shadowOffset: {
@@ -59,6 +70,7 @@ class HumongousButton extends Component {
     const {
       children,
       float,
+      invertColors,
       noShadow,
       style,
       text,
@@ -70,13 +82,21 @@ class HumongousButton extends Component {
         style={[
           styles.container,
           float ? styles.floated : styles.stretched,
-          noShadow ? null : styles.shadow,
+          noShadow ? styles.noShadow : styles.shadow,
+          invertColors ? styles.invertedContainer : null,
           ...this.parseStyles(style),
         ]}
         {...rest}
       >
         {text.length ?
-          <Text style={styles.text} >{text}</Text>
+          <Text
+            style={[
+              styles.text,
+              invertColors ? styles.invertedText : null,
+            ]}
+          >
+            {text}
+          </Text>
           :
           children
         }
@@ -87,6 +107,7 @@ class HumongousButton extends Component {
 
 HumongousButton.propTypes = {
   float: PropTypes.bool,
+  invertColors: PropTypes.bool,
   noShadow: PropTypes.bool,
   style: PropTypes.oneOfType([
     PropTypes.array,
@@ -98,6 +119,7 @@ HumongousButton.propTypes = {
 
 HumongousButton.defaultProps = {
   float: false,
+  invertColors: false,
   noShadow: false,
   text: '',
 };
