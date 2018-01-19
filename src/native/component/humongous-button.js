@@ -10,6 +10,7 @@ const variables = {
   secondaryColor: '#fff',
 };
 
+
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
