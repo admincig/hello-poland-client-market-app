@@ -56,28 +56,23 @@ const emptyArray = [
  * TYPES
  */
 
-const ADD_ENTRIES = `${prefix}ADD_ENTRIES`;
-const ADD_TICKETS = `${prefix}ADD_TICKETS`;
-const REMOVE_ENTRIES = `${prefix}REMOVE_ENTRIES`;
-
+const ADD_SIGHT_WITH_ENTRIES = `${prefix}ADD_TICKETS`;
+const DELETE_SIGHT_ENTRIES = `${prefix}DELETE_SIGHT_ENTRIES`;
 
 /*
  * ACTIONS
  */
-
-const addEntries = data => ({
-  type: ADD_ENTRIES,
+const addSightWithEntries = data => ({
+  type: ADD_SIGHT_WITH_ENTRIES,
   data,
 });
 
-const addTickets = data => ({
-  type: ADD_TICKETS,
-  data,
-});
-
-const removeEntries = data => ({
-  type: REMOVE_ENTRIES,
-  data,
+const deleteSightEntries = (sightId, entries) => ({
+  type: DELETE_SIGHT_ENTRIES,
+  data: {
+    sightId,
+    entries,
+  },
 });
 
 
@@ -92,13 +87,10 @@ const initialState = {
 
 function reducer(state = initialState, action) {
   const actions = {
-    [ADD_ENTRIES]: () => ({
-      ...state,
-    }),
-    [ADD_TICKETS]: () => {
+    [ADD_SIGHT_WITH_ENTRIES]: () => {
       const { sightEntries: prevSightEntries } = state;
-      const { data } = action;
       const sightEntries = [...prevSightEntries];
+      const { data } = action;
 
       const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.id);
 
@@ -118,9 +110,33 @@ function reducer(state = initialState, action) {
         sightEntries,
       };
     },
-    [REMOVE_ENTRIES]: () => ({
-      ...state,
-    }),
+    [DELETE_SIGHT_ENTRIES]: () => {
+      const { sightEntries: prevSightEntries } = state;
+      const sightEntries = [...prevSightEntries];
+      const { data } = action;
+
+      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.sightId);
+
+      if (entryIndex !== -1) {
+        const sightEntry = sightEntries[entryIndex];
+
+        sightEntry.entries = sightEntry.entries.reduce((next, entry) => {
+          const result = [...next];
+          const hasEntry = data.entries.some((item) => item.date === entry.date);
+
+          if (!hasEntry) {
+            result.push(entry);
+          }
+
+          return result;
+        }, []);
+      }
+
+      return {
+        ...state,
+        sightEntries,
+      }
+    },
   };
 
   return (actions[action.type] && actions[action.type]()) || state;
@@ -188,15 +204,12 @@ const getTicketsQuantity = (state) => getSightEntriesAsTickets(state).length;
 export default reducer;
 
 export const types = {
-  ADD_ENTRIES,
-  ADD_TICKETS,
-  REMOVE_ENTRIES,
+  ADD_SIGHT_WITH_ENTRIES,
 };
 
 export const actions = {
-  addEntries,
-  addTickets,
-  removeEntries,
+  addSightWithEntries,
+  deleteSightEntries,
 };
 
 export const logic = {

@@ -53,9 +53,21 @@ class CartView extends Component {
     const { fetchRecommended } = this.props;
 
     fetchRecommended();
-    console.log('mark1');
+
     this.setHeaderTitle(i18n.title);
   }
+
+  handleTicketCardActionPress = (action, ticket) => {
+    const { type } = action;
+    const { entries, id } = ticket;
+    const methodName = `${type.toLowerCase()}SightEntries`;
+
+    const storeHandlerMethod = this.props[methodName];
+
+    if (storeHandlerMethod) {
+      storeHandlerMethod(id, entries);
+    }
+  };
 
   setHeaderTitle = (title) => {
     const { setTitle } = this.props;
@@ -82,6 +94,7 @@ class CartView extends Component {
             tickets.map((ticket, index) => (
               <TicketCard
                 key={index}
+                onActionPress={(action) => this.handleTicketCardActionPress(action, ticket)}
                 ticket={ticket}
               />
             ))
@@ -121,6 +134,7 @@ class CartView extends Component {
 }
 
 CartView.propTypes = {
+  deleteSightEntries: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func,
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),

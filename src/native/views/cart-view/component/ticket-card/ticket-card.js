@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Image, StyleSheet, TouchableOpacity } from 'react-native';
-import { Card, CardItem, Text } from 'native-base';
+import { ActionSheet, Card, CardItem, Text } from 'native-base';
 import TicketCardDate from './ticket-card-date';
 import TicketCardEntries from './ticket-card-entries';
 import MoreIcon from '../../../../../shared/assets/images/more-vertical.png';
 import { getDateFromEntries } from '../../../../../shared/utils/date';
+import i18n from '../../i18n/pl';
 
 const styles = StyleSheet.create({
   card: {
@@ -26,7 +27,29 @@ const styles = StyleSheet.create({
   },
 });
 
+const ACTIONS = [
+  {
+    text: i18n.menuOptions.EDIT,
+    type: 'EDIT',
+  },
+  {
+    text: i18n.menuOptions.DELETE,
+    type: 'DELETE',
+  },
+  {
+    text: i18n.menuOptions.CANCEL,
+    type: 'CANCEL',
+  },
+];
+
 class TicketCard extends Component {
+  handleMenuPress = () => ActionSheet.show(
+    {
+      options: ACTIONS,
+      cancelButtonIndex: ACTIONS.length - 1,
+    },
+    buttonIndex => this.props.onActionPress(ACTIONS[buttonIndex]),
+  );
 
   render() {
     const { ticket: { city, entries, name } } = this.props;
@@ -38,7 +61,7 @@ class TicketCard extends Component {
           style={styles.item}
         >
           <Text style={styles.header}>{`${name}, ${city}`}</Text>
-          <TouchableOpacity onPress={() => console.log('menu')}>
+          <TouchableOpacity onPress={() => this.handleMenuPress()}>
             <Image
               source={MoreIcon}
               style={styles.image}
@@ -53,12 +76,17 @@ class TicketCard extends Component {
 }
 
 TicketCard.propTypes = {
+  onActionPress: PropTypes.func,
   ticket: PropTypes.shape({
     city: PropTypes.string,
     entries: PropTypes.arrayOf(PropTypes.shape({})),
     id: PropTypes.number,
     name: PropTypes.string,
   }).isRequired,
+};
+
+TicketCard.defaultProps = {
+  onActionPress: () => {},
 };
 
 export default TicketCard;
