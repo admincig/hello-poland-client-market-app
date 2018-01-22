@@ -34,7 +34,6 @@ const styles = StyleSheet.create({
     marginLeft: variables.padding,
   },
   col: {
-    alignSelf: 'flex-start',
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'flex-start',
