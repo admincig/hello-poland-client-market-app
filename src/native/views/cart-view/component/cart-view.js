@@ -53,11 +53,8 @@ class CartView extends Component {
     const { fetchRecommended } = this.props;
 
     fetchRecommended();
+    console.log('mark1');
     this.setHeaderTitle(i18n.title);
-  }
-
-  componentWillUnmount() {
-    this.setHeaderTitle('');
   }
 
   setHeaderTitle = (title) => {
