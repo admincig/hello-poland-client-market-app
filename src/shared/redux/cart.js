@@ -1,6 +1,5 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
-import _includes from 'lodash/includes';
 
 export const name = 'cart';
 const prefix = `shared/${name}/`;
@@ -52,20 +51,18 @@ const emptyArray = [
   },
 ];
 
+
 /*
  * TYPES
  */
 
-const ADD_SIGHT_WITH_ENTRIES = `${prefix}ADD_TICKETS`;
 const DELETE_SIGHT_ENTRIES = `${prefix}DELETE_SIGHT_ENTRIES`;
+const UPDATE_SIGHT_ENTRIES = `${prefix}UPDATE_SIGHT_ENTRIES`;
+
 
 /*
  * ACTIONS
  */
-const addSightWithEntries = data => ({
-  type: ADD_SIGHT_WITH_ENTRIES,
-  data,
-});
 
 const deleteSightEntries = (sightId, entries) => ({
   type: DELETE_SIGHT_ENTRIES,
@@ -75,41 +72,23 @@ const deleteSightEntries = (sightId, entries) => ({
   },
 });
 
+const updateSightEntries = data => ({
+  type: UPDATE_SIGHT_ENTRIES,
+  data,
+});
+
 
 /*
  * REDUCERS
  */
 
 const initialState = {
-  sightEntries: [],
-  // sightEntries: emptyArray,
+  // sightEntries: [],
+  sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {
   const actions = {
-    [ADD_SIGHT_WITH_ENTRIES]: () => {
-      const { sightEntries: prevSightEntries } = state;
-      const sightEntries = [...prevSightEntries];
-      const { data } = action;
-
-      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.id);
-
-      const entries = data.entries.filter((entry) => entry.quantity && entry.quantity > 0);
-
-      if (entryIndex !== -1) {
-        sightEntries[entryIndex].entries.push(...entries);
-      } else {
-        sightEntries.push({
-          ...data,
-          entries,
-        });
-      }
-
-      return {
-        ...state,
-        sightEntries,
-      };
-    },
     [DELETE_SIGHT_ENTRIES]: () => {
       const { sightEntries: prevSightEntries } = state;
       const sightEntries = [...prevSightEntries];
@@ -136,6 +115,30 @@ function reducer(state = initialState, action) {
         ...state,
         sightEntries,
       }
+    },
+    [UPDATE_SIGHT_ENTRIES]: () => {
+      const { sightEntries: prevSightEntries } = state;
+      const sightEntries = [...prevSightEntries];
+      const { data } = action;
+
+      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.id);
+
+      const entries = data.entries.filter((entry) => entry.quantity && entry.quantity > 0);
+
+      debugger;
+      if (entryIndex !== -1) {
+        sightEntries[entryIndex].entries.push(...entries);
+      } else {
+        sightEntries.push({
+          ...data,
+          entries,
+        });
+      }
+
+      return {
+        ...state,
+        sightEntries,
+      };
     },
   };
 
@@ -204,12 +207,13 @@ const getTicketsQuantity = (state) => getSightEntriesAsTickets(state).length;
 export default reducer;
 
 export const types = {
-  ADD_SIGHT_WITH_ENTRIES,
+  DELETE_SIGHT_ENTRIES,
+  UPDATE_SIGHT_ENTRIES,
 };
 
 export const actions = {
-  addSightWithEntries,
   deleteSightEntries,
+  updateSightEntries,
 };
 
 export const logic = {

@@ -5,7 +5,7 @@ import TicketModal from './component/ticket-modal';
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    addTickets: cartActions.addSightWithEntries,
+    addTickets: cartActions.updateSightEntries,
   }, dispatch),
 });
 

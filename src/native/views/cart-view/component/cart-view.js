@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Container, Content, DeckSwiper, Text } from 'native-base';
 import TicketCard from './ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
+import TicketModal from '../../../container/ticket-modal/ticket-modal';
 import HumongousButton from "../../../component/humongous-button";
 import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
@@ -49,6 +50,12 @@ const styles = StyleSheet.create({
 });
 
 class CartView extends Component {
+  state = {
+    modalVisible: false,
+    sight: null,
+    ticket: null,
+  };
+
   componentWillMount() {
     const { fetchRecommended } = this.props;
 
@@ -57,23 +64,11 @@ class CartView extends Component {
     this.setHeaderTitle(i18n.title);
   }
 
-  handleTicketCardActionPress = (action, ticket) => {
-    const { type } = action;
-    const { entries, id } = ticket;
-    const methodName = `${type.toLowerCase()}SightEntries`;
+  componentWillReceiveProps(nextProps) {
+    const { sight } = nextProps;
 
-    const storeHandlerMethod = this.props[methodName];
-
-    if (storeHandlerMethod) {
-      storeHandlerMethod(id, entries);
-    }
-  };
-
-  setHeaderTitle = (title) => {
-    const { setTitle } = this.props;
-
-    setTitle(title);
-  };
+    this.setSightWithEntriesQuantity(sight);
+  }
 
   calculatePriceFromTickets = (tickets) => {
     return tickets.reduce((next, ticket) => {
@@ -83,8 +78,84 @@ class CartView extends Component {
     }, 0)
   };
 
+  closeModal = () => {
+    this.setState({
+      modalVisible: false,
+      sight: null,
+      ticket: null,
+    });
+  };
+
+  handleTicketCardActionPress = (action, ticket) => {
+    const { type } = action;
+    const { entries, id } = ticket;
+    const methodName = `${type.toLowerCase()}SightEntries`;
+
+    const actions = {
+      'deleteSightEntries': () => {
+        const storeHandlerMethod = this.props[methodName];
+
+        if (storeHandlerMethod) {
+          storeHandlerMethod(id, entries);
+        }
+      },
+      'updateSightEntries': () => {
+        const { fetchSight } = this.props;
+
+        fetchSight(id);
+
+        this.setState({
+          ticket,
+        });
+
+        this.openModal();
+      },
+    };
+
+    actions[methodName] && actions[methodName]();
+  };
+
+  openModal = () => {
+    this.setState({
+      modalVisible: true,
+    });
+  };
+
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
+  };
+
+  setSightWithEntriesQuantity = (nextSight) => {
+    const { ticket } = this.state;
+    let sight = null;
+
+    debugger;
+    if (nextSight && Object.keys(nextSight).length) {
+      sight = {
+        ...nextSight,
+      };
+
+      sight.tickets = sight.tickets.map((element) => {
+        const ticketIndex = ticket.entries.findIndex((item) => item.id === element.id);
+
+        if (ticketIndex !== -1) {
+          return ticket.entries[ticketIndex];
+        }
+
+        return element;
+      });
+    }
+
+    this.setState({
+      sight,
+    });
+  };
+
   render() {
     const { recommended, tickets } = this.props;
+    const { modalVisible, sight } = this.state;
     const totalPrice = this.calculatePriceFromTickets(tickets);
 
     return (
@@ -128,6 +199,21 @@ class CartView extends Component {
           float
           text={i18n.button}
         />
+        {sight && Object.keys(sight).length ?
+          <TicketModal
+            entries={sight.tickets}
+            onRequestClose={() => this.closeModal()}
+            sight={{
+              city: sight.location.city,
+              id: sight.id,
+              name: sight.name,
+            }}
+            visible={modalVisible}
+          />
+          :
+          null
+        }
+
       </Container>
     );
   }
@@ -135,15 +221,17 @@ class CartView extends Component {
 
 CartView.propTypes = {
   deleteSightEntries: PropTypes.func.isRequired,
-  fetchRecommended: PropTypes.func,
+  fetchRecommended: PropTypes.func.isRequired,
+  fetchSight: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
+  sight: PropTypes.shape({}),
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
 CartView.defaultProps = {
-  fetchRecommended: () => {},
   recommended: [],
+  sight: {},
 };
 
 export default CartView;

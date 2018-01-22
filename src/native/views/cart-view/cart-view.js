@@ -16,6 +16,7 @@ import CartView from './component/cart-view';
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
   recommended: sightsSelectors.getSights(state),
+  sight: sightsSelectors.getSight(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
@@ -23,6 +24,7 @@ const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     deleteSightEntries: cartActions.deleteSightEntries,
     fetchRecommended: sightsActions.fetchList,
+    fetchSight: sightsActions.fetchItem,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });
