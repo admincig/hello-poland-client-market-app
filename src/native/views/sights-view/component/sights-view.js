@@ -35,7 +35,6 @@ class SightView extends Component {
     const { clearItem } = this.props;
 
     clearItem();
-    this.setHeaderTitle('');
   }
 
   fetchSight = () => {

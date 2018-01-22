@@ -43,7 +43,7 @@ export default class TicketSelectModal extends Component {
     this.mapPropsToState(nextProps);
   }
 
-  componentDidMount() {
+  componentWillMount() {
     this.mapPropsToState(this.props);
   }
 
@@ -52,6 +52,7 @@ export default class TicketSelectModal extends Component {
     const { data } = this.state;
     console.log('added to cart', this.state.data);
 
+    debugger;
     addTickets(data);
 
     this.handleRequestClose();
@@ -137,6 +138,7 @@ export default class TicketSelectModal extends Component {
   handleDateChange = (date) => {
     const { data: { entries: prevEntries } } = this.state;
 
+    debugger;
     if (prevEntries) {
       const entries = prevEntries.map((entry) => ({
         ...entry,

@@ -1,5 +1,6 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
+import {actions as headerActions} from "../../container/header/redux/header";
 import {
   actions as sightsActions,
   selectors as sightsSelectors
@@ -13,9 +14,10 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    clearSearchResults: sightsActions.clearSearchResults,
     fetchList: sightsActions.fetchList,
     fetchSearchResults: sightsActions.fetchSearchResults,
-    clearSearchResults: sightsActions.clearSearchResults,
+    setTitle: headerActions.setTitle,
   }, dispatch),
 });
 

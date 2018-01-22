@@ -12,10 +12,17 @@ class SightsList extends Component {
 
   componentWillMount() {
     this.fetchItems();
+    this.setHeaderTitle('');
   }
 
   fetchItems = () => {
     this.props.fetchList();
+  };
+
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
   };
 
   render() {
@@ -46,6 +53,7 @@ SightsList.propTypes = {
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
   fetchList: PropTypes.func.isRequired,
   fetchSearchResults: PropTypes.func.isRequired,
+  setTitle: PropTypes.func.isRequired,
 };
 
 export default SightsList;
