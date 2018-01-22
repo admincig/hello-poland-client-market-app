@@ -81,8 +81,8 @@ const deleteSightEntries = (sightId, entries) => ({
  */
 
 const initialState = {
-  // sightEntries: [],
-  sightEntries: emptyArray,
+  sightEntries: [],
+  // sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {

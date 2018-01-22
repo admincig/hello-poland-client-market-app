@@ -53,7 +53,7 @@ class CartView extends Component {
     const { fetchRecommended } = this.props;
 
     fetchRecommended();
-    console.log('mark1');
+
     this.setHeaderTitle(i18n.title);
   }
 
@@ -64,7 +64,6 @@ class CartView extends Component {
 
     const storeHandlerMethod = this.props[methodName];
 
-    // debugger;
     if (storeHandlerMethod) {
       storeHandlerMethod(id, entries);
     }
