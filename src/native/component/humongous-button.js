@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
-import { Button } from 'native-base';
+import {Platform, StyleSheet} from 'react-native';
+import { Button, Text } from 'native-base';
 import _isNumber from "lodash/isNumber";
 
 const variables = {
@@ -9,6 +9,7 @@ const variables = {
   primaryColor: '#f92c4f',
   secondaryColor: '#fff',
 };
+
 
 const styles = StyleSheet.create({
   container: {
@@ -25,6 +26,17 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
   },
+  invertedContainer: {
+    backgroundColor: '#fff',
+    borderColor: variables.primaryColor,
+    borderWidth: 2,
+  },
+  invertedText: {
+    color: variables.primaryColor,
+  },
+  noShadow: {
+    elevation: 0,
+  },
   shadow: {
     shadowColor: 'rgba(249, 44, 79, 0.35)',
     shadowOffset: {
@@ -36,6 +48,12 @@ const styles = StyleSheet.create({
   },
   stretched: {
     alignSelf: 'stretch',
+  },
+  text: {
+    fontFamily: variables.secondaryFont,
+    fontSize: 18,
+    lineHeight: Platform.OS === 'ios' ? 22 : 16,
+    paddingTop: Platform.OS === 'ios' ? 6 : 0,
   },
 });
 
@@ -52,8 +70,10 @@ class HumongousButton extends Component {
     const {
       children,
       float,
+      invertColors,
       noShadow,
       style,
+      text,
       ...rest
     } = this.props;
 
@@ -62,12 +82,24 @@ class HumongousButton extends Component {
         style={[
           styles.container,
           float ? styles.floated : styles.stretched,
-          noShadow ? null : styles.shadow,
+          noShadow ? styles.noShadow : styles.shadow,
+          invertColors ? styles.invertedContainer : null,
           ...this.parseStyles(style),
         ]}
         {...rest}
       >
-        {children}
+        {text.length ?
+          <Text
+            style={[
+              styles.text,
+              invertColors ? styles.invertedText : null,
+            ]}
+          >
+            {text}
+          </Text>
+          :
+          children
+        }
       </Button>
     );
   }
@@ -75,17 +107,21 @@ class HumongousButton extends Component {
 
 HumongousButton.propTypes = {
   float: PropTypes.bool,
+  invertColors: PropTypes.bool,
   noShadow: PropTypes.bool,
   style: PropTypes.oneOfType([
     PropTypes.array,
     PropTypes.number,
     PropTypes.object,
   ]),
+  text: PropTypes.string,
 };
 
 HumongousButton.defaultProps = {
   float: false,
+  invertColors: false,
   noShadow: false,
+  text: '',
 };
 
 export default HumongousButton;

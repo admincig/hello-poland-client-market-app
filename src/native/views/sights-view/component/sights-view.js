@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Button, Container, Content } from 'native-base';
+import { Container, Content } from 'native-base';
 import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
 import SightImages from './images';
@@ -11,7 +11,7 @@ import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
-import TicketModal from '../../../container/ticket-modal/component/ticket-modal';
+import TicketModal from '../../../container/ticket-modal/ticket-modal';
 import { styles } from './styles';
 
 class SightView extends Component {
@@ -35,7 +35,6 @@ class SightView extends Component {
     const { clearItem } = this.props;
 
     clearItem();
-    this.setHeaderTitle('');
   }
 
   fetchSight = () => {

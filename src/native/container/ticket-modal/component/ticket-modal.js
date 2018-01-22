@@ -21,12 +21,6 @@ const variables = {
 };
 
 const styles = StyleSheet.create({
-  button: {
-    fontFamily: variables.secondaryFont,
-    fontSize: 18,
-    lineHeight: Platform.OS === 'ios' ? 22 : 16,
-    paddingTop: Platform.OS === 'ios' ? 6 : 0,
-  },
   container: {
     backgroundColor: variables.backgroundColor,
   },
@@ -49,12 +43,19 @@ export default class TicketSelectModal extends Component {
     this.mapPropsToState(nextProps);
   }
 
-  componentDidMount() {
+  componentWillMount() {
     this.mapPropsToState(this.props);
   }
 
   addToCart = () => {
+    const { addTickets } = this.props;
+    const { data } = this.state;
     console.log('added to cart', this.state.data);
+
+    debugger;
+    addTickets(data);
+
+    this.handleRequestClose();
   };
 
   getBackButtonComponent = (step) => {
@@ -137,14 +138,17 @@ export default class TicketSelectModal extends Component {
   handleDateChange = (date) => {
     const { data: { entries: prevEntries } } = this.state;
 
-    const entries = prevEntries.map((entry) => ({
-      ...entry,
-      date,
-    }));
+    debugger;
+    if (prevEntries) {
+      const entries = prevEntries.map((entry) => ({
+        ...entry,
+        date,
+      }));
 
-    this.setStateData({
-      entries,
-    });
+      this.setStateData({
+        entries,
+      });
+    }
   };
 
   handleRequestClose = () => {
@@ -177,6 +181,15 @@ export default class TicketSelectModal extends Component {
     });
   };
 
+  mapPropsToState = (props) => {
+    const { sight, entries } = props;
+
+    this.setStateData({
+      ...sight,
+      entries,
+    });
+  };
+
   setStateData = (nextData) => {
     const { data } = this.state;
 
@@ -189,15 +202,6 @@ export default class TicketSelectModal extends Component {
   };
 
   setStep = (step) => this.setState({ step });
-
-  mapPropsToState = (props) => {
-    const { sight, entries } = props;
-
-    this.setStateData({
-      ...sight,
-      entries,
-    });
-  };
 
   render() {
     const {
@@ -239,15 +243,15 @@ export default class TicketSelectModal extends Component {
         <HumongousButton
           float
           onPress={() => this.handleButtonClick(step + 1)}
-        >
-          <Text style={styles.button}>{this.getButtonLabel(step)}</Text>
-        </HumongousButton>
+          text={this.getButtonLabel(step)}
+        />
       </ModalContainer>
     );
   }
 };
 
 TicketSelectModal.propTypes = {
+  addTickets: PropTypes.func.isRequired,
   sight: PropTypes.shape({
     city: PropTypes.string.isRequired,
     id: PropTypes.number.isRequired,

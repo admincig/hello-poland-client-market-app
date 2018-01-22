@@ -13,20 +13,13 @@ export default {
     subviews: [],
     elements: [],
   },
-  // 203: {
-  //   id: 203,
-  //   component: 'SightsTicketView',
-  //   path: '/sights/:id/ticket',
-  //   subviews: [],
-  //   elements: [],
-  // },
-  // 204: {
-  //   id: 204,
-  //   component: 'CartView',
-  //   path: '/cart',
-  //   subviews: [],
-  //   elements: [],
-  // },
+  203: {
+    id: 203,
+    component: 'CartView',
+    path: '/cart',
+    subviews: [],
+    elements: [],
+  },
   210: {
     id: 210,
     component: 'AccountView',
