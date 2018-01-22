@@ -1,0 +1,166 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
+import TicketModal from '../../../container/ticket-modal/ticket-modal';
+import { priceToString } from "../../../../shared/utils/price";
+import { parseURL } from '../../../../shared/utils/router';
+import i18n from '../i18n/pl';
+import HumongousButton from "../../../component/humongous-button";
+
+const variables = {
+  padding: 12,
+  primaryColor: '#f92c4f',
+  primaryFont: 'OpenSans',
+  borderRadius: 8,
+  secondaryFont: 'PalanquinDark_semibold',
+};
+
+const styles = StyleSheet.create({
+  actions: {
+    flexDirection: 'column',
+  },
+  banner: {
+    flex: 1,
+    height: 195,
+    width: null,
+  },
+  card: {
+    borderRadius: variables.borderRadius,
+    overflow: 'hidden',
+    flex: 1,
+  },
+  description: {
+    color: '#686868',
+    fontFamily: variables.primaryFont,
+  },
+  header: {
+    justifyContent: 'space-between',
+  },
+  heading: {
+    color: '#3e3e3e',
+    fontFamily: variables.secondaryFont,
+    fontSize: 18,
+  },
+  price: {
+    color: variables.primaryColor,
+  },
+});
+
+class SightTile extends Component {
+  state = {
+    modalVisible: false,
+    sight: {}
+  };
+
+  closeModal = () => {
+    this.setState({
+      modalVisible: false,
+    });
+  };
+
+  handleBuyTicketPress = async (id) => {
+    const { fetchSight, requestData } = this.props;
+
+    if (!requestData || requestData.id !== id) {
+      fetchSight(id);
+    }
+
+    this.setState({
+      modalVisible: true,
+    });
+  };
+
+  render() {
+    const {
+      baseURL,
+      expanded,
+      history,
+      requestData,
+      sight : { description, id, name, minPrice, mainImage },
+      viewConfig: { path },
+    } = this.props;
+
+    const { modalVisible } = this.state;
+
+    const price = priceToString(minPrice, { decimal: 0 });
+
+    return (
+      <Card style={styles.card} >
+        <CardItem cardBody>
+          <Image
+            source={{uri: `${baseURL}${mainImage}`}}
+            style={styles.banner}
+          />
+        </CardItem>
+        <CardItem style={styles.header} >
+          <Text style={styles.heading}>{name}</Text>
+          <Text style={[styles.heading, styles.price]}>
+            {`${i18n.pricePrefix} ${price} zł`}
+          </Text>
+        </CardItem>
+        {expanded && description && description.length ?
+          <CardItem>
+            <Text style={styles.description} >
+              {`${description.substr(0, 255)}...`}
+            </Text>
+          </CardItem>
+          :
+          null
+        }
+        {expanded ?
+          <CardItem style={styles.actions}>
+            <HumongousButton
+              noShadow
+              onPress={() => this.handleBuyTicketPress(id)}
+              text={i18n.buyTicket}
+            />
+            <HumongousButton
+              invertColors
+              noShadow
+              onPress={() => history.push(parseURL(path, { id }))}
+              text={i18n.learnMore}
+            />
+          </CardItem>
+          :
+          null
+        }
+        {requestData.id === id ?
+          <TicketModal
+            entries={requestData.tickets}
+            onRequestClose={() => this.closeModal()}
+            sight={{
+              city: requestData.location.city,
+              id: requestData.id,
+              name: requestData.name,
+            }}
+            visible={modalVisible && requestData.id === id}
+          />
+          :
+          null
+        }
+      </Card>
+    );
+  }
+}
+
+SightTile.propTypes = {
+  baseURL: PropTypes.string.isRequired,
+  expanded: PropTypes.bool,
+  fetchSight: PropTypes.func.isRequired,
+  requestData: PropTypes.shape({}),
+  sight: PropTypes.shape({
+    description: PropTypes.string,
+    id: PropTypes.number,
+    name: PropTypes.string,
+    minPrice: PropTypes.number,
+    mainImage: PropTypes.string,
+  }).isRequired,
+  viewConfig: PropTypes.shape({}).isRequired,
+};
+
+SightTile.defaultProps = {
+  expanded: false,
+};
+
+export default SightTile;

@@ -12,14 +12,26 @@ class SightsList extends Component {
 
   componentWillMount() {
     this.fetchItems();
+    this.setHeaderTitle('');
   }
 
   fetchItems = () => {
     this.props.fetchList();
   };
 
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
+  };
+
   render() {
-    const { baseURL, clearSearchResults, fetchList, fetchSearchResults, sights } = this.props;
+    const {
+      clearSearchResults,
+      fetchList,
+      fetchSearchResults,
+      sights,
+    } = this.props;
 
     return (
       <Content contentContainerStyle={styles.content}>
@@ -28,7 +40,6 @@ class SightsList extends Component {
           fetchHandler={fetchSearchResults}
         />
         <ListItems
-          baseURL={baseURL}
           fetchList={fetchList}
           items={sights}
         />
@@ -38,11 +49,11 @@ class SightsList extends Component {
 }
 
 SightsList.propTypes = {
-  baseURL: PropTypes.string.isRequired,
   clearSearchResults: PropTypes.func.isRequired,
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
   fetchList: PropTypes.func.isRequired,
   fetchSearchResults: PropTypes.func.isRequired,
+  setTitle: PropTypes.func.isRequired,
 };
 
 export default SightsList;

@@ -4,6 +4,7 @@ import { Body, Header, Left, Right, Title } from 'native-base';
 import { Platform, StyleSheet }from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import BackButton from '../../back-button/back-button';
+import CartButton from '../../../component/cart-button/cart-button';
 
 const isAndroid = Platform.OS === 'android';
 
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomColor: '#fff',
     height: isAndroid ? 76 : 56,
-    paddingTop: isAndroid ? 26 : 0
+    paddingTop: isAndroid ? 26 : 0,
   },
   element: {
   },
@@ -60,9 +61,8 @@ class LayoutHeader extends Component {
             size={20}
             style={styles.icon}
           />
-          <Icon
+          <CartButton
             color='#000'
-            name='shopping-cart'
             size={20}
             style={styles.icon}
           />

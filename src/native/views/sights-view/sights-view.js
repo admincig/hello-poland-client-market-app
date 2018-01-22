@@ -1,6 +1,5 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router-native';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {
@@ -29,7 +28,6 @@ export default compose(
     mapStateToProps,
     mapDispatchToProps,
   ),
-  withRouter,
   Layout({
     title: i18n.title,
   }),

@@ -1,6 +1,6 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import { selectors as configSelectors } from '../../../shared/redux/config';
+import {actions as headerActions} from "../../container/header/redux/header";
 import {
   actions as sightsActions,
   selectors as sightsSelectors
@@ -9,15 +9,15 @@ import Layout from '../../container/layout';
 import SightsList from './component/sights-list';
 
 const mapStateToProps = state => ({
-  baseURL: configSelectors.getAppConfig(state).http.baseURL,
   sights: sightsSelectors.getSights(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    clearSearchResults: sightsActions.clearSearchResults,
     fetchList: sightsActions.fetchList,
     fetchSearchResults: sightsActions.fetchSearchResults,
-    clearSearchResults: sightsActions.clearSearchResults,
+    setTitle: headerActions.setTitle,
   }, dispatch),
 });
 
