@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: 1.5 * variables.padding,
     paddingHorizontal: variables.padding,
+    paddingBottom: 730,
   },
   price: {
     color: variables.primaryColor,
@@ -101,20 +102,17 @@ class CartView extends Component {
           </View>
           <Text style={styles.recommended} >{i18n.recommended}</Text>
             {recommended.length ?
-              <View>
-                <DeckSwiper
-                  dataSource={recommended}
-                  renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
-                  renderItem={(sight) => {
-                    console.log(sight);
-                    return (<SightTile sight={sight} expanded />);
-                  }}
-                />
-              </View>
+              <DeckSwiper
+                style={{flex: 1}}
+                dataSource={recommended}
+                renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
+                renderItem={(sight) => {
+                  return (<SightTile sight={sight} expanded />);
+                }}
+              />
               :
               null
             }
-          <Text>xxx</Text>
         </Content>
         <HumongousButton
           float

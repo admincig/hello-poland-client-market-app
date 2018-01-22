@@ -57,6 +57,7 @@ const emptyArray = [
  */
 
 const ADD_ENTRIES = `${prefix}ADD_ENTRIES`;
+const ADD_TICKETS = `${prefix}ADD_TICKETS`;
 const REMOVE_ENTRIES = `${prefix}REMOVE_ENTRIES`;
 
 
@@ -66,6 +67,11 @@ const REMOVE_ENTRIES = `${prefix}REMOVE_ENTRIES`;
 
 const addEntries = data => ({
   type: ADD_ENTRIES,
+  data,
+});
+
+const addTickets = data => ({
+  type: ADD_TICKETS,
   data,
 });
 
@@ -80,7 +86,8 @@ const removeEntries = data => ({
  */
 
 const initialState = {
-  sightEntries: emptyArray,
+  sightEntries: [],
+  // sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {
@@ -88,6 +95,29 @@ function reducer(state = initialState, action) {
     [ADD_ENTRIES]: () => ({
       ...state,
     }),
+    [ADD_TICKETS]: () => {
+      const { sightEntries: prevSightEntries } = state;
+      const { data } = action;
+      const sightEntries = [...prevSightEntries];
+
+      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.id);
+
+      const entries = data.entries.filter((entry) => entry.quantity && entry.quantity > 0);
+
+      if (entryIndex !== -1) {
+        sightEntries[entryIndex].entries.push(...entries);
+      } else {
+        sightEntries.push({
+          ...data,
+          entries,
+        });
+      }
+
+      return {
+        ...state,
+        sightEntries,
+      };
+    },
     [REMOVE_ENTRIES]: () => ({
       ...state,
     }),
@@ -159,11 +189,13 @@ export default reducer;
 
 export const types = {
   ADD_ENTRIES,
+  ADD_TICKETS,
   REMOVE_ENTRIES,
 };
 
 export const actions = {
   addEntries,
+  addTickets,
   removeEntries,
 };
 

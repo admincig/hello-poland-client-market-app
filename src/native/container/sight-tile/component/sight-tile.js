@@ -2,8 +2,9 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
-import { Link } from 'react-router-native';
+import TicketModal from '../../../container/ticket-modal/ticket-modal';
 import { priceToString } from "../../../../shared/utils/price";
+import { parseURL } from '../../../../shared/utils/router';
 import i18n from '../i18n/pl';
 import HumongousButton from "../../../component/humongous-button";
 
@@ -27,6 +28,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: variables.borderRadius,
     overflow: 'hidden',
+    flex: 1,
   },
   description: {
     color: '#686868',
@@ -46,12 +48,40 @@ const styles = StyleSheet.create({
 });
 
 class SightTile extends Component {
+  state = {
+    modalVisible: false,
+    sight: {}
+  };
+
+  closeModal = () => {
+    this.setState({
+      modalVisible: false,
+    });
+  };
+
+  handleBuyTicketPress = async (id) => {
+    const { fetchSight, requestData } = this.props;
+
+    if (!requestData || requestData.id !== id) {
+      fetchSight(id);
+    }
+
+    this.setState({
+      modalVisible: true,
+    });
+  };
+
   render() {
     const {
       baseURL,
       expanded,
+      history,
+      requestData,
       sight : { description, id, name, minPrice, mainImage },
+      viewConfig: { path },
     } = this.props;
+
+    const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
 
@@ -82,14 +112,30 @@ class SightTile extends Component {
           <CardItem style={styles.actions}>
             <HumongousButton
               noShadow
-              text='Kup bilet'
+              onPress={() => this.handleBuyTicketPress(id)}
+              text={i18n.buyTicket}
             />
             <HumongousButton
               invertColors
               noShadow
-              text='Dowiedz się więcej'
+              onPress={() => history.push(parseURL(path, { id }))}
+              text={i18n.learnMore}
             />
           </CardItem>
+          :
+          null
+        }
+        {requestData.id === id ?
+          <TicketModal
+            entries={requestData.tickets}
+            onRequestClose={() => this.closeModal()}
+            sight={{
+              city: requestData.location.city,
+              id: requestData.id,
+              name: requestData.name,
+            }}
+            visible={modalVisible && requestData.id === id}
+          />
           :
           null
         }
@@ -101,6 +147,8 @@ class SightTile extends Component {
 SightTile.propTypes = {
   baseURL: PropTypes.string.isRequired,
   expanded: PropTypes.bool,
+  fetchSight: PropTypes.func.isRequired,
+  requestData: PropTypes.shape({}),
   sight: PropTypes.shape({
     description: PropTypes.string,
     id: PropTypes.number,
@@ -108,6 +156,7 @@ SightTile.propTypes = {
     minPrice: PropTypes.number,
     mainImage: PropTypes.string,
   }).isRequired,
+  viewConfig: PropTypes.shape({}).isRequired,
 };
 
 SightTile.defaultProps = {

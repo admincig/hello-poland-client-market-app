@@ -11,7 +11,7 @@ import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
-import TicketModal from '../../../container/ticket-modal/component/ticket-modal';
+import TicketModal from '../../../container/ticket-modal/ticket-modal';
 import { styles } from './styles';
 
 class SightView extends Component {
