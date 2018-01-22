@@ -33,26 +33,27 @@
       "Gru"
     ],
     "dayNames": [
+      "Niedziela",
       "Poniedziałek",
       "Wtorek",
       "Środa",
       "Czwartek",
       "Piątek",
-      "Sobota",
-      "Niedziela"
+      "Sobota"
     ],
     "dayNamesShort": [
+      "Nie",
       "Pon",
       "Wto",
       "Śro",
       "Czw",
       "Pią",
-      "Sob",
-      "Nie"
+      "Sob"
     ]
   },
   "title": {
     "1": "Wybierz datę",
     "2": "Wybierz bilety"
-  }
+  },
+  "totalPrice": "Suma"
 }

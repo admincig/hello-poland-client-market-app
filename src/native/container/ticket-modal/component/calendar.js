@@ -59,20 +59,22 @@ export default class TicketSelectDate extends Component {
   };
 
   componentDidMount() {
-    const { markedDates } = this.props;
-    const day = this.parseMarkedDatesToDay(markedDates);
+    const { markedDate } = this.props;
+    const day = this.parseMarkedDateToDay(markedDate);
+    const markedDates = this.parseDayToMarkedDates(day);
 
     this.setMarkedDates(markedDates);
-    this.daySelect(day);
+    this.handleDaySelect(day);
   }
 
-  setMarkedDates = (markedDates) => {
-    this.setState({
-      markedDates,
-    });
+  handleDayPress = (day) => {
+    const markedDates = this.parseDayToMarkedDates(day);
+
+    this.setMarkedDates(markedDates);
+    this.handleDaySelect(day);
   };
 
-  daySelect = (day) => {
+  handleDaySelect = (day) => {
     const { onDaySelect } = this.props;
 
     if (onDaySelect) {
@@ -81,33 +83,25 @@ export default class TicketSelectDate extends Component {
     }
   };
 
-  onDayPressHandler = (day) => {
-    const markedDates = this.parseDayToMarkedDates(day);
-
-    this.setMarkedDates(markedDates);
-    this.daySelect(day);
-  };
-
   parseDayToMarkedDates = (day) => ({
     [day.dateString]: {
       selected: true,
     },
   });
 
-  parseMarkedDatesToDay = (markedDates) => {
-    const date = Object.keys(markedDates)[0];
+  parseMarkedDateToDay = (markedDates) => ({
+    dateString: moment(markedDates).format('YYYY-MM-DD'),
+    timestamp: moment(markedDates).toDate().getTime() || 0,
+  });
 
-    return {
-      timestamp: moment(date).toDate().getTime() || 0,
-    };
-  };
+  setMarkedDates = (markedDates) => this.setState({ markedDates });
 
   render() {
     const { markedDates } = this.state;
 
     return (
       <Calendar
-        onDayPress={(day) => this.onDayPressHandler(day)}
+        onDayPress={(day) => this.handleDayPress(day)}
         markedDates={markedDates}
         style={styles.calendar}
         theme={theme}
@@ -117,16 +111,13 @@ export default class TicketSelectDate extends Component {
 }
 
 TicketSelectDate.propTypes = {
-  markedDates: PropTypes.shape({}),
+  markedDate: PropTypes.string,
   onDaySelect: PropTypes.func,
 };
 
 TicketSelectDate.defaultProps = {
-  markedDates: {
-    [moment().format('YYYY-MM-DD')]: {
-      selected: true,
-    },
-  },
+  markedDate: (new Date()).toISOString(),
+  onDaySelect: () => {},
 };
 
 LocaleConfig.locales['pl'] = i18n.calendar;

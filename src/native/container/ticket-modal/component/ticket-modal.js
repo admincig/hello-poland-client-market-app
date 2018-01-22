@@ -9,6 +9,7 @@ import HumongousButton from '../../../component/humongous-button';
 import BackButton from '../../back-button/back-button';
 import Calendar from './calendar';
 import Details from './details';
+import Picker from './picker';
 import i18n from '../i18n/pl';
 
 const variables = {
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     backgroundColor: variables.backgroundColor,
   },
   content: {
-    paddingBottom: 64,
+    paddingBottom: 74,
   },
   header: {
     backgroundColor: variables.secondaryColor,
@@ -44,18 +45,16 @@ export default class TicketSelectModal extends Component {
     totalSteps: 2,
   };
 
-  componentDidMount() {
-    const { city, sightId, sightName } = this.props;
+  componentWillReceiveProps(nextProps) {
+    this.mapPropsToState(nextProps);
+  }
 
-    this.setStateData({
-      city,
-      sightId,
-      sightName,
-    });
+  componentDidMount() {
+    this.mapPropsToState(this.props);
   }
 
   addToCart = () => {
-    console.log('added to cart');
+    console.log('added to cart', this.state.data);
   };
 
   getBackButtonComponent = (step) => {
@@ -75,12 +74,48 @@ export default class TicketSelectModal extends Component {
     return i18n.buttonLabel[key];
   };
 
+  getDate = (entries) => {
+    const date = this.getISODate(entries);
+
+    return moment(date).format('DD MMMM YYYY');
+  };
+
+  getISODate = (entries) => {
+    let date = (new Date()).toISOString();
+
+    if (entries && entries[0].date) {
+      date = entries[0].date;
+    }
+
+    return date;
+  };
+
+  getLocation = (sight) => {
+    const city = sight.city ? `, ${sight.city}` : '';
+
+    return `${sight.name}${city}`;
+  };
+
   getStepComponent = (step) => {
+    const { data: { entries } } = this.state;
     let Component;
 
     switch (step) {
       case 1:
-        Component = <Calendar onDaySelect={(date) => this.setStateData({ date })} />;
+        Component = (
+          <Calendar
+            markedDate={this.getISODate(entries)}
+            onDaySelect={(date) => this.handleDateChange(date)}
+          />
+        );
+        break;
+      case 2:
+        Component = (
+          <Picker
+            onEntryChange={(entry) => this.handleEntryChange(entry)}
+            entries={entries}
+          />
+        );
         break;
       default:
         Component = null;
@@ -99,6 +134,19 @@ export default class TicketSelectModal extends Component {
     }
   };
 
+  handleDateChange = (date) => {
+    const { data: { entries: prevEntries } } = this.state;
+
+    const entries = prevEntries.map((entry) => ({
+      ...entry,
+      date,
+    }));
+
+    this.setStateData({
+      entries,
+    });
+  };
+
   handleRequestClose = () => {
     const { onRequestClose } = this.props;
 
@@ -110,6 +158,25 @@ export default class TicketSelectModal extends Component {
     }
   };
 
+  handleEntryChange = (entry) => {
+    const { data } = this.state;
+    const { entries: prevEntries } = data;
+    const entryIndex = prevEntries.findIndex((item) => item.id === entry.id);
+
+    const entries = [
+      ...prevEntries.slice(0, entryIndex),
+      {
+        ...prevEntries[entryIndex],
+        ...entry,
+      },
+      ...prevEntries.slice(entryIndex + 1, prevEntries.length)
+    ];
+
+    this.setStateData({
+      entries,
+    });
+  };
+
   setStateData = (nextData) => {
     const { data } = this.state;
 
@@ -117,35 +184,42 @@ export default class TicketSelectModal extends Component {
       data: {
         ...data,
         ...nextData,
-      }
+      },
     });
   };
 
   setStep = (step) => this.setState({ step });
 
+  mapPropsToState = (props) => {
+    const { sight, entries } = props;
+
+    this.setStateData({
+      ...sight,
+      entries,
+    });
+  };
+
   render() {
     const {
-      city,
-      sightName,
+      sight,
       ...rest
     } = this.props;
 
     const {
-      data,
+      data: { entries },
       step,
     } = this.state;
 
     moment.locale('pl');
 
-    const date = step !== 1 && data.date ? moment(data.date).format('Do MMMM YYYY') : '';
-    const location = `${sightName}${city ? ', ' + city : ''}`;
+    const date = step !== 1 ? this.getDate(entries) : '';
+    const location = this.getLocation(sight);
 
-    console.log('step:',step);
     return (
       <ModalContainer
         style={styles.container}
         {...rest}
-        onClosePress={() => this.handleRequestClose()}
+        onRequestClose={() => this.handleRequestClose()}
       >
         <ModalHeader
           leftComponent={this.getBackButtonComponent(step)}
@@ -174,10 +248,18 @@ export default class TicketSelectModal extends Component {
 };
 
 TicketSelectModal.propTypes = {
-  city: PropTypes.string.isRequired,
-  sightId: PropTypes.number.isRequired,
-  sightName: PropTypes.string.isRequired,
-  // tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  sight: PropTypes.shape({
+    city: PropTypes.string.isRequired,
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+  }).isRequired,
+  entries: PropTypes.arrayOf(PropTypes.shape({
+    date: PropTypes.string,
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+    quantity: PropTypes.number,
+  })).isRequired,
   visible: PropTypes.bool,
 };
 
