@@ -1,16 +1,27 @@
-import React from 'react';
-import { View } from 'react-native';
-import { Link } from 'react-router-native';
-import { Text } from 'native-base';
+import { bindActionCreators, compose } from 'redux';
+import { connect } from 'react-redux';
+import { actions as authActions } from '../../../shared/redux/auth';
+import { selectors as configSelectors } from '../../../shared/redux/config';
+import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
+import ViewComponent from './component/account-view';
 
-const AccountView = () => (
-  <View>
-    <Text>Account View</Text>
-    <Link to='/sights'>
-      <Text>Sights List</Text>
-    </Link>
-  </View>
-);
+const mapStateToProps = state => ({
+  googleConfig: configSelectors.getAppConfig(state).google,
+  facebookConfig: configSelectors.getAppConfig(state).facebook,
+});
 
-export default Layout({})(AccountView);
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    login: authActions.login,
+    setTitle: headerActions.setTitle,
+  }, dispatch),
+});
+
+export default compose(
+  connect(
+    mapStateToProps,
+    mapDispatchToProps,
+  ),
+  Layout({}),
+)(ViewComponent);

@@ -27,14 +27,15 @@ const login = options => ({
   },
 });
 
-const loginSuccess = () => ({
+const loginSuccess = data => ({
   type: LOGIN_SUCCESS,
+  data,
 });
 
 const logout = options => ({
   type: LOGOUT,
   payload: {
-    url: '/logout',
+    url: '/logout/socialMedia',
     method: 'get',
     ...options,
   },
@@ -54,10 +55,13 @@ const initialState = {
 
 const reducer = (state = initialState, action) => {
   const actions = {
-    [LOGIN_SUCCESS]: () => ({
+    [LOGIN_SUCCESS]: () => {
+      console.log('LOGIN_SUCCESS',action.data);
+      return {
       ...state,
       isLoggedUser: true,
-    }),
+      };
+    },
     [LOGOUT_SUCCESS]: () => ({
       ...state,
       isLoggedUser: false,
