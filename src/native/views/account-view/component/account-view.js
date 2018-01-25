@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { View } from 'react-native';
-import { Content, Text } from 'native-base';
+import { Button, Content, Text } from 'native-base';
 import LoginGoogle from './login-google/login-google';
 import LoginFacebook from './login-facebook/login-facebook';
 import i18n from '../i18n/pl';
@@ -10,6 +10,7 @@ class AccountView extends Component {
   state = {
     credentials: {},
   };
+
   componentWillMount() {
     this.setHeaderTitle(i18n.title, this.props);
   }
@@ -18,12 +19,21 @@ class AccountView extends Component {
     const { login } = this.props;
 
     if (credentials.type === 'success') {
-      console.log(credentials);
       login({data: credentials});
     }
 
     this.setState({
       credentials,
+    });
+  };
+
+  handleLogoutPress = () => {
+    const { logout } = this.props;
+
+    logout();
+
+    this.setState({
+      credentials: {},
     });
   };
 
@@ -52,6 +62,9 @@ class AccountView extends Component {
             config={facebookAuthConfig}
             onPress={(credentials) => this.handleLoginPress(credentials)}
           />
+          <Button onPress={() => this.handleLogoutPress()}>
+            <Text>Wyloguj</Text>
+          </Button>
         </View>
         <Text>{JSON.stringify(this.state.credentials, null, 2)}</Text>
       </Content>

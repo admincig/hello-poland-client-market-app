@@ -18,6 +18,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     login: authActions.login,
+    logout: authActions.logout,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });
