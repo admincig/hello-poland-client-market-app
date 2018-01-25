@@ -111,8 +111,8 @@ const updateSightEntries = (prevSightEntry, nextSightEntry) => ({
  */
 
 const initialState = {
-  // sightEntries: [],
-  sightEntries: emptyArray,
+  sightEntries: [],
+  // sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {
