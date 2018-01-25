@@ -1,16 +1,16 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Platform, StyleSheet, View } from 'react-native';
-import { Card, Text } from 'native-base';
+import { StyleSheet, View } from 'react-native';
+import { Card } from 'native-base';
 import moment from 'moment';
 import 'moment/locale/pl';
-import { ModalContainer, ModalContent, ModalHeader } from '../../../component/modal-view/index';
-import HumongousButton from '../../../component/humongous-button';
-import BackButton from '../../back-button/back-button';
+import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
+import HumongousButton from '../humongous-button';
+import BackButton from '../../container/back-button/back-button';
 import Calendar from './calendar';
 import Details from './details';
 import Picker from './picker';
-import i18n from '../i18n/pl';
+import i18n from './i18n/pl';
 
 const variables = {
   backgroundColor: '#fcfcfc',
@@ -46,15 +46,6 @@ export default class TicketSelectModal extends Component {
   componentWillMount() {
     this.mapPropsToState(this.props);
   }
-
-  addToCart = () => {
-    const { addTickets } = this.props;
-    const { data } = this.state;
-
-    addTickets(data);
-
-    this.handleRequestClose();
-  };
 
   getBackButtonComponent = (step) => {
     const Component = (
@@ -123,11 +114,20 @@ export default class TicketSelectModal extends Component {
     return Component;
   };
 
-  handleButtonClick = (nextStep) => {
+  handleActionButtonPress = () => {
+    const { onActionButtonPress } = this.props;
+    const { data } = this.state;
+
+    onActionButtonPress(data);
+
+    this.handleRequestClose();
+  };
+
+  handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
 
     if (nextStep > totalSteps) {
-      this.addToCart();
+      this.handleActionButtonPress();
     } else {
       this.setStep(nextStep);
     }
@@ -239,7 +239,7 @@ export default class TicketSelectModal extends Component {
         </ModalContent>
         <HumongousButton
           float
-          onPress={() => this.handleButtonClick(step + 1)}
+          onPress={() => this.handleButtonPress(step + 1)}
           text={this.getButtonLabel(step)}
         />
       </ModalContainer>
@@ -248,12 +248,6 @@ export default class TicketSelectModal extends Component {
 };
 
 TicketSelectModal.propTypes = {
-  addTickets: PropTypes.func.isRequired,
-  sight: PropTypes.shape({
-    city: PropTypes.string.isRequired,
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-  }).isRequired,
   entries: PropTypes.arrayOf(PropTypes.shape({
     date: PropTypes.string,
     id: PropTypes.number.isRequired,
@@ -261,9 +255,16 @@ TicketSelectModal.propTypes = {
     price: PropTypes.number.isRequired,
     quantity: PropTypes.number,
   })).isRequired,
+  onActionButtonPress: PropTypes.func,
+  sight: PropTypes.shape({
+    city: PropTypes.string.isRequired,
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+  }).isRequired,
   visible: PropTypes.bool,
 };
 
 TicketSelectModal.defaultProps = {
+  onActionButtonPress: () => {},
   visible: false,
 };

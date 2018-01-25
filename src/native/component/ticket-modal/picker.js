@@ -4,8 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { Card, CardItem, Left, Right, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
 import _isNumber from 'lodash/isNumber';
-import { priceToString } from '../../../../shared/utils/price';
-import i18n from '../i18n/pl';
+import { priceToString } from '../../../shared/utils/price';
+import i18n from './i18n/pl';
 
 const variables = {
   backgroundColor: '#fff',

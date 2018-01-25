@@ -29,8 +29,8 @@ const styles = StyleSheet.create({
 
 const ACTIONS = [
   {
-    text: i18n.menuOptions.EDIT,
-    type: 'EDIT',
+    text: i18n.menuOptions.UPDATE,
+    type: 'UPDATE',
   },
   {
     text: i18n.menuOptions.DELETE,
