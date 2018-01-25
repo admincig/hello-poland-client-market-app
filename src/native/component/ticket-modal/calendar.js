@@ -100,7 +100,6 @@ export default class TicketSelectDate extends Component {
     const { markedDates } = this.state;
     const minDate = moment().format('YYYY-MM-DD');
 
-    debugger;
     return (
       <Calendar
         onDayPress={(day) => this.handleDayPress(day)}
