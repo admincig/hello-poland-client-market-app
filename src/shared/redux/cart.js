@@ -57,7 +57,7 @@ const emptyArray = [
 
 /**
  * Removes old entries
- * 
+ *
  * @method
  * @param {object[]} entries - persisted entries
  * @param {object[]} prevEntries - entries to be deleted
@@ -119,8 +119,8 @@ const updateSightEntries = (prevSightEntry, nextSightEntry) => ({
  */
 
 const initialState = {
-  // sightEntries: [],
-  sightEntries: emptyArray,
+  sightEntries: [],
+  // sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {
