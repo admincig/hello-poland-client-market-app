@@ -13,7 +13,8 @@ export default {
       options: {
         permissions: [
           'email',
-          'public_profile'
+          'public_profile',
+          'user_location',
         ],
       },
     },
