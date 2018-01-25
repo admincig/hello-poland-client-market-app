@@ -21,7 +21,7 @@ const LOGOUT_SUCCESS = `${prefix}LOGOUT_SUCCESS`;
 const login = options => ({
   type: LOGIN,
   payload: {
-    url: '/login',
+    url: '/login/socialMedia',
     method: 'post',
     ...options,
   },
@@ -35,7 +35,7 @@ const loginSuccess = data => ({
 const logout = options => ({
   type: LOGOUT,
   payload: {
-    url: '/logout/socialMedia',
+    url: '/logout',
     method: 'get',
     ...options,
   },
