@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Container, Content } from 'native-base';
+import _cloneDeep from 'lodash/cloneDeep';
 import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
 import SightImages from './images';
@@ -11,7 +12,7 @@ import SightTickets from './tickets';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
-import TicketModal from '../../../container/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import { styles } from './styles';
 
 class SightView extends Component {
@@ -45,7 +46,9 @@ class SightView extends Component {
   };
 
   getLowestTicketPrice = (tickets) => {
-    const ticket = tickets.sort((a, b) => {
+    const ticketsCopy = _cloneDeep(tickets);
+
+    const ticket = ticketsCopy.sort((a, b) => {
       if (a.price < b.price) {
         return -1;
       }
@@ -62,6 +65,13 @@ class SightView extends Component {
     }
 
     return ticket.price;
+  };
+
+  handleTicketModalActionButtonPress = (sightEntry) => {
+    const { addSightEntries, cartViewConfig, history } = this.props;
+
+    addSightEntries(sightEntry);
+    history.push(cartViewConfig.path);
   };
 
   isReady = (data) => {
@@ -125,6 +135,7 @@ class SightView extends Component {
         />
         <TicketModal
           entries={sight.tickets}
+          onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{
             city: sight.location.city,
@@ -139,7 +150,9 @@ class SightView extends Component {
 }
 
 SightView.propTypes = {
+  addSightEntries: PropTypes.func.isRequired,
   baseURL: PropTypes.string.isRequired,
+  cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
   sight: PropTypes.shape({}).isRequired,

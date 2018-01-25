@@ -8,48 +8,65 @@ const debounceTime = 500;
 // use always the same empty array reference for shallow equality check
 const emptyArray = [
   {
-    id: 1,
-    name: 'Kolejkowo',
-    city: 'Wrocław',
-    entries: [
+    "id":1,
+    "name":"Kolejkowo",
+    "city":"Wrocław",
+    "entries":[
       {
-        id: 1,
-        name: 'Normalny',
-        price: 500,
-        quantity: 3,
-        date: '2018-01-18T01:00:00+01:00',
+        "id":1,
+        "name":"Normalny",
+        "price":500,
+        "date":"2018-01-23T01:00:00+01:00",
+        "quantity":5
       },
       {
-        id: 2,
-        name: 'Ulgowy',
-        price: 300,
-        quantity: 3,
-        date: '2018-01-18T01:00:00+01:00',
-      },
-      {
-        id: 1,
-        name: 'Normalny',
-        price: 500,
-        quantity: 10,
-        date: '2018-01-25T01:00:00+01:00',
-      },
-    ],
+        "id":1,
+        "name":"Normalny",
+        "price":500,
+        "date":"2018-01-30T01:00:00+01:00",
+        "quantity":1
+      }
+    ]
   },
   {
-    id: 2,
-    name: 'ZOO Wrocław',
-    city: 'Wrocław',
-    entries: [
+    "id":2,
+    "name":"ZOO Wrocław",
+    "city":"Wrocław",
+    "entries":[
       {
-        id: 1,
-        name: 'Normalny',
-        price: 2000,
-        quantity: 1,
-        date: '2018-01-20T01:00:00+01:00',
+        "id":2,
+        "name":"Normalny",
+        "price":4000,
+        "date":"2018-01-31T01:00:00+01:00",
+        "quantity":4
       },
-    ],
-  },
+      {
+        "id":3,
+        "name":"Ulgowy",
+        "price":2500,
+        "date":"2018-01-31T01:00:00+01:00",
+        "quantity":2
+      }
+    ]
+  }
 ];
+
+/*
+ * HELPERS
+ */
+
+function removeEntriesByDates(entries, prevEntries) {
+  return entries.reduce((next, entry) => {
+    const result = [...next];
+    const hasEntry = prevEntries.some((item) => item.date === entry.date);
+
+    if (!hasEntry) {
+      result.push(entry);
+    }
+
+    return result;
+  }, []);
+}
 
 
 /*
@@ -64,6 +81,14 @@ const UPDATE_SIGHT_ENTRIES = `${prefix}UPDATE_SIGHT_ENTRIES`;
  * ACTIONS
  */
 
+const addSightEntries = data => ({
+  type: UPDATE_SIGHT_ENTRIES,
+  data: {
+    nextSightEntry: data,
+    prevSightEntry: null,
+  },
+});
+
 const deleteSightEntries = (sightId, entries) => ({
   type: DELETE_SIGHT_ENTRIES,
   data: {
@@ -72,9 +97,12 @@ const deleteSightEntries = (sightId, entries) => ({
   },
 });
 
-const updateSightEntries = data => ({
+const updateSightEntries = (prevSightEntry, nextSightEntry) => ({
   type: UPDATE_SIGHT_ENTRIES,
-  data,
+  data: {
+    nextSightEntry,
+    prevSightEntry,
+  },
 });
 
 
@@ -90,25 +118,16 @@ const initialState = {
 function reducer(state = initialState, action) {
   const actions = {
     [DELETE_SIGHT_ENTRIES]: () => {
-      const { sightEntries: prevSightEntries } = state;
-      const sightEntries = [...prevSightEntries];
+      const { sightEntries: stateSightEntries } = state;
+      const sightEntries = [...stateSightEntries];
       const { data } = action;
 
-      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.sightId);
+      const entryIndex = stateSightEntries.findIndex((sight) => sight.id === data.sightId);
 
       if (entryIndex !== -1) {
         const sightEntry = sightEntries[entryIndex];
 
-        sightEntry.entries = sightEntry.entries.reduce((next, entry) => {
-          const result = [...next];
-          const hasEntry = data.entries.some((item) => item.date === entry.date);
-
-          if (!hasEntry) {
-            result.push(entry);
-          }
-
-          return result;
-        }, []);
+        sightEntry.entries = removeEntriesByDates(sightEntry.entries, data.entries);
       }
 
       return {
@@ -117,23 +136,39 @@ function reducer(state = initialState, action) {
       }
     },
     [UPDATE_SIGHT_ENTRIES]: () => {
-      const { sightEntries: prevSightEntries } = state;
-      const sightEntries = [...prevSightEntries];
-      const { data } = action;
+      const { sightEntries: stateSightEntries } = state;
+      const sightEntries = [...stateSightEntries];
+      const { data: { nextSightEntry, prevSightEntry} } = action;
 
-      const entryIndex = prevSightEntries.findIndex((sight) => sight.id === data.id);
+      const entryIndex = stateSightEntries.findIndex((sight) => sight.id === nextSightEntry.id);
 
-      const entries = data.entries.filter((entry) => entry.quantity && entry.quantity > 0);
+      // remove old entries
+      if (prevSightEntry && entryIndex !== -1) {
+        const sightEntry = sightEntries[entryIndex];
 
-      debugger;
+        sightEntry.entries = removeEntriesByDates(sightEntry.entries, prevSightEntry.entries);
+      }
+
+      // add new entries
+      const entries = nextSightEntry.entries.filter((entry) => entry.quantity && entry.quantity > 0);
+
       if (entryIndex !== -1) {
         sightEntries[entryIndex].entries.push(...entries);
       } else {
         sightEntries.push({
-          ...data,
+          ...nextSightEntry,
           entries,
         });
       }
+
+      // sort entries by date
+      sightEntries.forEach((sight) => {
+        sight.entries.sort((a, b) => {
+          const timestamp = (new Date(a.date)).getTime() - (new Date(b.date)).getTime();
+
+          return timestamp || a.id - b.id;
+        });
+      });
 
       return {
         ...state,
@@ -212,6 +247,7 @@ export const types = {
 };
 
 export const actions = {
+  addSightEntries,
   deleteSightEntries,
   updateSightEntries,
 };

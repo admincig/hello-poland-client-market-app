@@ -26,6 +26,7 @@ const mapDispatchToProps = dispatch => ({
     fetchRecommended: sightsActions.fetchList,
     fetchSight: sightsActions.fetchItem,
     setTitle: headerActions.setTitle,
+    updateSightEntries: cartActions.updateSightEntries,
   }, dispatch),
 });
 

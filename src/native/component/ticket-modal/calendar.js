@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import moment from 'moment';
-import i18n from '../i18n/pl';
+import i18n from './i18n/pl';
 
 const variables = {
   padding: 24,
@@ -98,11 +98,14 @@ export default class TicketSelectDate extends Component {
 
   render() {
     const { markedDates } = this.state;
+    const minDate = moment().format('YYYY-MM-DD');
 
+    debugger;
     return (
       <Calendar
         onDayPress={(day) => this.handleDayPress(day)}
         markedDates={markedDates}
+        minDate={minDate}
         style={styles.calendar}
         theme={theme}
       />

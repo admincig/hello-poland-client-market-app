@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Container, Content, DeckSwiper, Text } from 'native-base';
 import TicketCard from './ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
-import TicketModal from '../../../container/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import HumongousButton from "../../../component/humongous-button";
 import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
@@ -67,15 +67,15 @@ class CartView extends Component {
   componentWillReceiveProps(nextProps) {
     const { sight } = nextProps;
 
-    this.setSightWithEntriesQuantity(sight);
+    this.setSightWithUpdatedEntries(sight);
   }
 
-  calculatePriceFromTickets = (tickets) => {
+  calculateTotalPrice = (tickets) => {
     return tickets.reduce((next, ticket) => {
       return next + ticket.entries.reduce((next, entry) => {
         return next + entry.price * entry.quantity;
-      }, 0)
-    }, 0)
+      }, 0);
+    }, 0);
   };
 
   closeModal = () => {
@@ -115,6 +115,13 @@ class CartView extends Component {
     actions[methodName] && actions[methodName]();
   };
 
+  handleTicketModalActionButtonPress = (sightEntry) => {
+    const { updateSightEntries } = this.props;
+    const { ticket } = this.state;
+
+    updateSightEntries(ticket, sightEntry);
+  };
+
   openModal = () => {
     this.setState({
       modalVisible: true,
@@ -127,12 +134,11 @@ class CartView extends Component {
     setTitle(title);
   };
 
-  setSightWithEntriesQuantity = (nextSight) => {
+  setSightWithUpdatedEntries = (nextSight) => {
     const { ticket } = this.state;
     let sight = null;
 
-    debugger;
-    if (nextSight && Object.keys(nextSight).length) {
+    if (ticket && nextSight && Object.keys(nextSight).length) {
       sight = {
         ...nextSight,
       };
@@ -156,7 +162,7 @@ class CartView extends Component {
   render() {
     const { recommended, tickets } = this.props;
     const { modalVisible, sight } = this.state;
-    const totalPrice = this.calculatePriceFromTickets(tickets);
+    const totalPrice = this.calculateTotalPrice(tickets);
 
     return (
       <Container style={styles.container} >
@@ -199,9 +205,10 @@ class CartView extends Component {
           float
           text={i18n.button}
         />
-        {sight && Object.keys(sight).length ?
+        {modalVisible && sight && Object.keys(sight).length ?
           <TicketModal
             entries={sight.tickets}
+            onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal()}
             sight={{
               city: sight.location.city,
@@ -227,6 +234,7 @@ CartView.propTypes = {
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  updateSightEntries: PropTypes.func.isRequired,
 };
 
 CartView.defaultProps = {
