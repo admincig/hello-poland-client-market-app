@@ -25,9 +25,9 @@ export default {
       iosClientId: '876214520825-8q9p0e30b9t3c3h3i6dl5pp3emjegfr9.apps.googleusercontent.com',
       webClientId: '876214520825-1um0o7pplgtvifrrju5g21l3aknnckkh.apps.googleusercontent.com',
       scopes: [
+        'address',
         'email',
         'profile',
-        'https://www.googleapis.com/auth/plus.login',
       ],
     },
   },
