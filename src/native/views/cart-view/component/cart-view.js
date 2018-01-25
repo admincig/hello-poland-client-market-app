@@ -26,6 +26,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: variables.padding,
     paddingBottom: 730,
   },
+  emptyCart: {
+    paddingVertical: 20,
+    textAlign: 'center',
+  },
   price: {
     color: variables.primaryColor,
   },
@@ -167,7 +171,7 @@ class CartView extends Component {
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
-          {
+          {tickets.length ?
             tickets.map((ticket, index) => (
               <TicketCard
                 key={index}
@@ -175,18 +179,25 @@ class CartView extends Component {
                 ticket={ticket}
               />
             ))
+            :
+            <Text style={styles.emptyCart}>{i18n.cartIsEmpty}</Text>
           }
-          <View style={styles.summary} >
-            <Text style={styles.text} >{i18n.totalCost}</Text>
-            <Text
-              style={[
-                styles.text,
-                styles.price,
-              ]}
-            >
-              {`${priceToString(totalPrice)} zł`}
-            </Text>
-          </View>
+          {tickets.length ?
+            <View style={styles.summary} >
+              <Text style={styles.text} >{i18n.totalCost}</Text>
+              <Text
+                style={[
+                  styles.text,
+                  styles.price,
+                ]}
+              >
+                {`${priceToString(totalPrice)} zł`}
+              </Text>
+            </View>
+            :
+            null
+          }
+
           <Text style={styles.recommended} >{i18n.recommended}</Text>
             {recommended.length ?
               <DeckSwiper
@@ -202,6 +213,7 @@ class CartView extends Component {
             }
         </Content>
         <HumongousButton
+          disabled={tickets.length === 0}
           float
           text={i18n.button}
         />
