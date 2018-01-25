@@ -55,6 +55,14 @@ const emptyArray = [
  * HELPERS
  */
 
+/**
+ * Removes old entries
+ * 
+ * @method
+ * @param {object[]} entries - persisted entries
+ * @param {object[]} prevEntries - entries to be deleted
+ * @return {object[]} - remaining entries
+ */
 function removeEntriesByDates(entries, prevEntries) {
   return entries.reduce((next, entry) => {
     const result = [...next];
@@ -111,8 +119,8 @@ const updateSightEntries = (prevSightEntry, nextSightEntry) => ({
  */
 
 const initialState = {
-  sightEntries: [],
-  // sightEntries: emptyArray,
+  // sightEntries: [],
+  sightEntries: emptyArray,
 };
 
 function reducer(state = initialState, action) {
