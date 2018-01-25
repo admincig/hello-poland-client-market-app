@@ -18,9 +18,8 @@ class AccountView extends Component {
     const { login } = this.props;
 
     if (credentials.type === 'success') {
-      login({
-        idToken: credentials.idToken,
-      });
+      console.log(credentials);
+      login({data: credentials});
     }
 
     this.setState({
@@ -38,10 +37,12 @@ class AccountView extends Component {
     const {
       facebookConfig: { auth: facebookAuthConfig },
       googleConfig: { auth: googleAuthConfig },
+      isAuthorized,
     } = this.props;
 
     return (
       <Content>
+        <Text>{`isAuthorized: ${isAuthorized}`}</Text>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <LoginGoogle
             config={googleAuthConfig}
@@ -61,6 +62,7 @@ class AccountView extends Component {
 AccountView.propTypes = {
   facebookConfig: PropTypes.shape({}).isRequired,
   googleConfig: PropTypes.shape({}).isRequired,
+  isAuthorized: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
 };

@@ -3,8 +3,6 @@ import { createLogic } from 'redux-logic';
 export const name = 'auth';
 const prefix = `shared/${name}/`;
 
-const getState = state => state[name];
-
 /*
  * TYPES
  */
@@ -50,7 +48,7 @@ const logoutSuccess = () => ({
  */
 
 const initialState = {
-  isLoggedUser: false,
+  isAuthorized: false,
 };
 
 const reducer = (state = initialState, action) => {
@@ -58,13 +56,13 @@ const reducer = (state = initialState, action) => {
     [LOGIN_SUCCESS]: () => {
       console.log('LOGIN_SUCCESS',action.data);
       return {
-      ...state,
-      isLoggedUser: true,
+        ...state,
+        isAuthorized: true,
       };
     },
     [LOGOUT_SUCCESS]: () => ({
       ...state,
-      isLoggedUser: false,
+      isAuthorized: false,
     }),
   };
 
@@ -102,8 +100,9 @@ const logoutLogic = createLogic({
 /*
  * SELECTORS
  */
+const getState = state => state[name];
 
-const isAuthorized = state => getState(state).isLoggedUser;
+const isAuthorized = state => getState(state).isAuthorized;
 
 /*
  * EXPORTS
