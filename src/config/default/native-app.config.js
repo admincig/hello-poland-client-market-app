@@ -26,6 +26,7 @@ export default {
       webClientId: '876214520825-1um0o7pplgtvifrrju5g21l3aknnckkh.apps.googleusercontent.com',
       scopes: [
         'email',
+        'plus.login',
         'profile',
       ],
     },
