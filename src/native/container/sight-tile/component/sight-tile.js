@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
-import TicketModal from '../../../container/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import { priceToString } from "../../../../shared/utils/price";
 import { parseURL } from '../../../../shared/utils/router';
 import i18n from '../i18n/pl';
@@ -71,6 +71,13 @@ class SightTile extends Component {
     });
   };
 
+  handleTicketModalActionButtonPress = (sightEntry) => {
+    const { updateSightEntries } = this.props;
+    const { ticket } = this.state;
+
+    updateSightEntries(ticket, sightEntry);
+  };
+
   render() {
     const {
       baseURL,
@@ -128,6 +135,7 @@ class SightTile extends Component {
         {requestData.id === id ?
           <TicketModal
             entries={requestData.tickets}
+            onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal()}
             sight={{
               city: requestData.location.city,
@@ -157,6 +165,7 @@ SightTile.propTypes = {
     mainImage: PropTypes.string,
   }).isRequired,
   viewConfig: PropTypes.shape({}).isRequired,
+  updateSightEntries: PropTypes.func.isRequired,
 };
 
 SightTile.defaultProps = {

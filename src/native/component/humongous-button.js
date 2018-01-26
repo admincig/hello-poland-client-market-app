@@ -20,6 +20,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     margin: 8,
   },
+  disabled: {
+    backgroundColor: '#b5b5b5',
+  },
   floated: {
     position: 'absolute',
     right: 0,
@@ -69,6 +72,7 @@ class HumongousButton extends Component {
   render() {
     const {
       children,
+      disabled,
       float,
       invertColors,
       noShadow,
@@ -79,8 +83,10 @@ class HumongousButton extends Component {
 
     return (
       <Button
+        disabled={disabled}
         style={[
           styles.container,
+          disabled ? styles.disabled : null,
           float ? styles.floated : styles.stretched,
           noShadow ? styles.noShadow : styles.shadow,
           invertColors ? styles.invertedContainer : null,

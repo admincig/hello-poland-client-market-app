@@ -1,5 +1,7 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
+import { actions as cartActions } from '../../../shared/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {
@@ -12,11 +14,13 @@ import i18n from './i18n/pl';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
+  cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   sight: sightsSelectors.getSight(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    addSightEntries: cartActions.addSightEntries,
     clearItem: sightsActions.clearItem,
     fetchItem: sightsActions.fetchItem,
     setTitle: headerActions.setTitle,
@@ -24,6 +28,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 export default compose(
+  withRouter,
   connect(
     mapStateToProps,
     mapDispatchToProps,
