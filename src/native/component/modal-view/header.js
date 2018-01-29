@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 });
 
 // TODO: Add theme support
-// TODO: Fix  StatuBar color on Android
+// TODO: Fix  StatusBar color on Android
 class ModalHeader extends Component {
   handleClosePress = () => {
     const { onClosePress } = this.props;
@@ -45,7 +45,11 @@ class ModalHeader extends Component {
           {LeftComponent}
         </Left>
         <Body>
-          <Title>{title}</Title>
+          <Title style={{
+            color: '#000',
+          }}>
+            {title}
+          </Title>
         </Body>
         <Right>
           {RightComponent}
