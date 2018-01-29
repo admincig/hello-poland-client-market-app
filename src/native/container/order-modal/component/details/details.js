@@ -95,7 +95,7 @@ class OrderDetails extends Component {
     }
   }
 
-  getFormItem = ({ key, value }, callback) => {
+  getFormItem = ({ key, value }) => {
     const { [key]: validation } = this.state;
 
     return (
@@ -109,11 +109,7 @@ class OrderDetails extends Component {
           regular
         >
           <Input
-            onChangeText={(nextValue) => {
-              this.revalidate(key, nextValue, constraints[key]);
-
-              callback({[key]: nextValue});
-            }}
+            onChangeText={(nextValue) => this.handleChangeText(key, nextValue)}
             value={value}
           />
         </Item>
@@ -122,6 +118,14 @@ class OrderDetails extends Component {
         </Text>
       </View>
     );
+  };
+
+  handleChangeText = (key, value) => {
+    const { onChangeText } = this.props;
+
+    this.revalidate(key, value, constraints[key]);
+
+    onChangeText({ [key]: value });
   };
 
   handleValidate = (state) => {
@@ -140,14 +144,14 @@ class OrderDetails extends Component {
   };
 
   render() {
-    const { details, onChangeText } = this.props;
+    const { details } = this.props;
 
     return (
       <Form>
         {fields.map((key) => {
           const value = details[key];
 
-          return this.getFormItem({key, value}, onChangeText);
+          return this.getFormItem({key, value});
         })}
       </Form>
     );
