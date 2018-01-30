@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
     backgroundColor: variables.backgroundColor,
   },
   content: {
+    flexGrow: 1,
     paddingBottom: 84,
   },
   header: {
@@ -55,7 +56,12 @@ class OrderModal extends Component {
 
   getButtonLabel = (step) => {
     const { totalSteps } = this.state;
-    const key = step >= totalSteps ? 'last' : 'next';
+    const { orderError } = this.props;
+    let key = step >= totalSteps ? 'last' : 'next';
+
+    if (step === 2 && orderError) {
+      key = 'changeDate';
+    }
 
     return i18n.buttonLabel[key];
   };
@@ -103,11 +109,24 @@ class OrderModal extends Component {
     return Component;
   };
 
+  handleActionButtonPress = () => {
+    const { onActionButtonPress } = this.props;
+    const { data } = this.state;
+
+    onActionButtonPress(data);
+
+    this.handleRequestClose();
+  };
+
   handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
+    const { orderError } = this.props;
+    const step = nextStep - 1;
 
     if (nextStep > totalSteps) {
       this.handleActionButtonPress();
+    } else if (step === 2 && orderError) {
+      this.handleRequestClose();
     } else {
       this.setStep(nextStep);
     }

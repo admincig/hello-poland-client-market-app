@@ -1,10 +1,17 @@
 {
   "buttonLabel": {
+    "changeDate": "Zmień termin",
     "next": "Dalej"
   },
   "city": "Miasto",
   "country": "Kraj",
   "email": "Adres e-mail",
+  "error": {
+    "409": [
+      "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
+      "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
+    ]
+  },
   "firstName": "Imię",
   "lastName": "Nazwisko",
   "phone": "Numer telefonu",

@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Text } from 'native-base';
 import Loader from '../../../../component/loader/loader';
+import OrderPayment from '../payment/payment'
+import OrderError from '../error/error';
 
 class OrderAvailability extends Component {
   componentWillMount() {
@@ -24,7 +25,11 @@ class OrderAvailability extends Component {
       return <Loader />;
     }
 
-    return <Text>{hash ? hash : error.message}</Text>
+    if (error) {
+      return <OrderError error={error} />
+    }
+
+    return <OrderPayment hash={hash} />
   }
 }
 
