@@ -87,6 +87,12 @@ class OrderDetails extends Component {
     },
   };
 
+  componentDidMount() {
+    const { details } = this.props;
+
+    this.mapDetailsToState(details);
+  }
+
   componentDidUpdate(prevProps, prevState) {
     const state = this.state;
 
@@ -133,6 +139,14 @@ class OrderDetails extends Component {
     const isValid = Object.values(state).every((prop) => prop.valid === true);
 
     onValidate(isValid);
+  };
+
+  mapDetailsToState = (details) => {
+    const keys = Object.keys(details);
+
+    if (keys.length) {
+      keys.forEach((key) => this.revalidate(key, details[key], constraints[key]));
+    }
   };
 
   revalidate = (key, value, constraints) => {
