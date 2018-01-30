@@ -1,0 +1,18 @@
+{
+  "buttonLabel": {
+    "next": "Dalej"
+  },
+  "city": "Miasto",
+  "country": "Kraj",
+  "email": "Adres e-mail",
+  "firstName": "Imię",
+  "lastName": "Nazwisko",
+  "phone": "Numer telefonu",
+  "stepTitle": {
+    "1": "Dane kontaktowe",
+    "2": "Sprawdzanie dostępności biletów"
+  },
+  "validation": {
+    "error": "Niepoprawne dane"
+  }
+}

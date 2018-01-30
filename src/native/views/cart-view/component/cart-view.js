@@ -5,6 +5,7 @@ import { Container, Content, DeckSwiper, Text } from 'native-base';
 import TicketCard from './ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
 import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import OrderModal from '../../../container/order-modal/order-modal';
 import HumongousButton from "../../../component/humongous-button";
 import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
@@ -53,11 +54,17 @@ const styles = StyleSheet.create({
   },
 });
 
+const modalType = {
+  ORDER: 'ORDER',
+  TICKET: 'TICKET'
+};
+
 class CartView extends Component {
   state = {
-    modalVisible: false,
+    orderModalVisible: false,
     sight: null,
     ticket: null,
+    ticketModalVisible: false,
   };
 
   componentWillMount() {
@@ -82,12 +89,25 @@ class CartView extends Component {
     }, 0);
   };
 
-  closeModal = () => {
+  closeModal = (type) => {
+    const modalKey = `${type.toLowerCase()}ModalVisible`;
+    let stateAction = {};
+
+    if (type === modalType.TICKET) {
+      stateAction = {
+        sight: null,
+        ticket: null,
+      };
+    }
+
     this.setState({
-      modalVisible: false,
-      sight: null,
-      ticket: null,
+      [modalKey]: false,
+      ...stateAction,
     });
+  };
+
+  handlePaymentButtonPress = () => {
+    this.openModal(modalType.ORDER);
   };
 
   handleTicketCardActionPress = (action, ticket) => {
@@ -112,7 +132,7 @@ class CartView extends Component {
           ticket,
         });
 
-        this.openModal();
+        this.openModal(modalType.TICKET);
       },
     };
 
@@ -126,9 +146,11 @@ class CartView extends Component {
     updateSightEntries(ticket, sightEntry);
   };
 
-  openModal = () => {
+  openModal = (type) => {
+    const modalKey = `${type.toLowerCase()}ModalVisible`;
+
     this.setState({
-      modalVisible: true,
+      [modalKey]: true,
     });
   };
 
@@ -164,8 +186,8 @@ class CartView extends Component {
   };
 
   render() {
-    const { recommended, tickets } = this.props;
-    const { modalVisible, sight } = this.state;
+    const { recommended, sightEntries, tickets } = this.props;
+    const { orderModalVisible, sight, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
     return (
@@ -215,24 +237,33 @@ class CartView extends Component {
         <HumongousButton
           disabled={tickets.length === 0}
           float
+          onPress={() => this.handlePaymentButtonPress()}
           text={i18n.button}
         />
-        {modalVisible && sight && Object.keys(sight).length ?
+        {ticketModalVisible && sight && Object.keys(sight).length ?
           <TicketModal
             entries={sight.tickets}
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-            onRequestClose={() => this.closeModal()}
+            onRequestClose={() => this.closeModal(modalType.TICKET)}
             sight={{
               city: sight.location.city,
               id: sight.id,
               name: sight.name,
             }}
-            visible={modalVisible}
+            visible={ticketModalVisible}
           />
           :
           null
         }
-
+        {orderModalVisible ?
+          <OrderModal
+            entries={sightEntries}
+            onRequestClose={() => this.closeModal(modalType.ORDER)}
+            visible={orderModalVisible}
+          />
+          :
+          null
+        }
       </Container>
     );
   }
@@ -245,6 +276,7 @@ CartView.propTypes = {
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),
+  sightEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
 };
