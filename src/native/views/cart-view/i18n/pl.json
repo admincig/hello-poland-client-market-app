@@ -1,9 +1,10 @@
 {
   "button": "Przejdź do płatności",
+  "cartIsEmpty": "Koszyk jest pusty",
   "menuOptions": {
     "CANCEL": "Anuluj",
     "DELETE": "Usuń zakup",
-    "EDIT": "Edytuj"
+    "UPDATE": "Edytuj"
   },
   "title": "Koszyk",
   "totalCost": "Do zapłaty",
