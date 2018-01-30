@@ -17,6 +17,7 @@ const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
   recommended: sightsSelectors.getSights(state),
   sight: sightsSelectors.getSight(state),
+  sightEntries: cartSelectors.getSightEntries(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
