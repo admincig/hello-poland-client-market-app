@@ -10,7 +10,7 @@
   "phone": "Numer telefonu",
   "stepTitle": {
     "1": "Dane kontaktowe",
-    "2": "Sprawdzanie dostępności biletów"
+    "2": "Dostępność biletów"
   },
   "validation": {
     "error": "Niepoprawne dane"

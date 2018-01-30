@@ -18,6 +18,7 @@ const mapStateToProps = state => ({
   recommended: sightsSelectors.getSights(state),
   sight: sightsSelectors.getSight(state),
   sightEntries: cartSelectors.getSightEntries(state),
+  ticketEntries: cartSelectors.getTicketEntries(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
