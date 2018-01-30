@@ -8,7 +8,6 @@ export async function logInWithReadPermissionsAsync(appId, options) {
       ...options,
     });
 
-    debugger;
     if (result.type === 'success') {
       return result;
     }

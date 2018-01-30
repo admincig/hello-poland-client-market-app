@@ -53,13 +53,10 @@ const initialState = {
 
 const reducer = (state = initialState, action) => {
   const actions = {
-    [LOGIN_SUCCESS]: () => {
-      console.log('LOGIN_SUCCESS',action.data);
-      return {
-        ...state,
-        isAuthorized: true,
-      };
-    },
+    [LOGIN_SUCCESS]: () => ({
+      ...state,
+      isAuthorized: true,
+    }),
     [LOGOUT_SUCCESS]: () => ({
       ...state,
       isAuthorized: false,
@@ -77,7 +74,7 @@ const loginLogic = createLogic({
   type: LOGIN,
   process({ action: { payload }, httpClient }) {
     return httpClient(payload).then(({ status }) => {
-      if (status === 200) {
+      if (status === 200 || status === 204) {
         return loginSuccess();
       }
       return undefined;
@@ -89,7 +86,7 @@ const logoutLogic = createLogic({
   type: LOGOUT,
   process({ action: { payload }, httpClient }) {
     return httpClient(payload).then(({ status }) => {
-      if (status === 200) {
+      if (status === 200 || status === 204) {
         return logoutSuccess();
       }
       return undefined;

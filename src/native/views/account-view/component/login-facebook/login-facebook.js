@@ -10,7 +10,6 @@ class LoginFacebook extends Component {
       onPress,
     } = this.props;
 
-    debugger;
     const result = await logInWithReadPermissionsAsync(`${appId}`, options);
 
     onPress(result);
