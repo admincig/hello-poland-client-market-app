@@ -30,11 +30,12 @@ export default function createHttpClient(store, config = {}) {
   axios.interceptors.response.use(
     response => response,
     (error) => {
+      const { response: { data, status }} = error;
       // Do something with response error
-      if (error.response.status === 401) {
+      if (status === 401) {
         store.dispatch(actions.logoutSuccess());
         // eslint-disable-next-line no-console
-        console.log('[HTTPClient] Session expired.');
+        console.log(`[HTTPClient] - ${status} - Session expired.`, data);
       }
       return Promise.reject(error);
     },

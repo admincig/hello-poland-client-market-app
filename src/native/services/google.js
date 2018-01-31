@@ -1,17 +1,18 @@
 import Expo from 'expo';
 
-const Google = Expo.Google;
-
 export async function signInWithGoogleAsync(authConfig) {
-  try {
-    const result = await Google.logInAsync({
-      ...authConfig,
-    });
+  const Google = Expo.Google;
 
-    if (result.type === 'success') {
-      return result;
+  console.log('--2-->');
+  try {
+    const response = await Google.logInAsync(authConfig);
+
+    if (response.type === 'success') {
+      console.log('--3-->');
+      return response;
     }
   } catch(e) {
+    console.log('signInWithGoogleAsync', e);
     return { error: true };
   }
 

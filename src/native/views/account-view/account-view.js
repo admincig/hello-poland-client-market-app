@@ -1,5 +1,6 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
 import {
   actions as authActions,
   selectors as authSelectors,
@@ -10,23 +11,24 @@ import Layout from '../../container/layout';
 import ViewComponent from './component/account-view';
 
 const mapStateToProps = state => ({
-  isAuthorized: authSelectors.isAuthorized(state),
-  googleConfig: configSelectors.getAppConfig(state).google,
-  facebookConfig: configSelectors.getAppConfig(state).facebook,
+  isAuthenticated: authSelectors.isAuthenticated(state),
+  loginViewConfig: configSelectors.getViewByName(state, 'AccountLoginView'),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    login: authActions.login,
     logout: authActions.logout,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });
 
 export default compose(
+  withRouter,
   connect(
     mapStateToProps,
     mapDispatchToProps,
   ),
-  Layout({}),
+  Layout({
+    footer: true,
+  }),
 )(ViewComponent);

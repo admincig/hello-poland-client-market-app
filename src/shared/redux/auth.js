@@ -16,12 +16,13 @@ const LOGOUT_SUCCESS = `${prefix}LOGOUT_SUCCESS`;
  * ACTIONS
  */
 
-const login = options => ({
+const login = (data, options) => ({
   type: LOGIN,
   payload: {
     url: '/login/socialMedia',
     method: 'post',
     ...options,
+    data,
   },
 });
 
@@ -48,18 +49,18 @@ const logoutSuccess = () => ({
  */
 
 const initialState = {
-  isAuthorized: false,
+  isAuthenticated: false,
 };
 
 const reducer = (state = initialState, action) => {
   const actions = {
     [LOGIN_SUCCESS]: () => ({
       ...state,
-      isAuthorized: true,
+      isAuthenticated: true,
     }),
     [LOGOUT_SUCCESS]: () => ({
       ...state,
-      isAuthorized: false,
+      isAuthenticated: false,
     }),
   };
 
@@ -73,11 +74,12 @@ const reducer = (state = initialState, action) => {
 const loginLogic = createLogic({
   type: LOGIN,
   process({ action: { payload }, httpClient }) {
-    return httpClient(payload).then(({ status }) => {
+    return httpClient(payload).then(({ data, status }) => {
+      console.log('loginLogic',data);
       if (status === 200 || status === 204) {
         return loginSuccess();
       }
-      return undefined;
+      return null;
     });
   },
 });
@@ -89,7 +91,7 @@ const logoutLogic = createLogic({
       if (status === 200 || status === 204) {
         return logoutSuccess();
       }
-      return undefined;
+      return null;
     });
   },
 });
@@ -99,7 +101,7 @@ const logoutLogic = createLogic({
  */
 const getState = state => state[name];
 
-const isAuthorized = state => getState(state).isAuthorized;
+const isAuthenticated = state => getState(state).isAuthenticated;
 
 /*
  * EXPORTS
@@ -127,5 +129,5 @@ export const logic = {
 };
 
 export const selectors = {
-  isAuthorized,
+  isAuthenticated,
 };

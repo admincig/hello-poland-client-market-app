@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from "prop-types";
-import { Button, Text } from 'native-base';
 import { logInWithReadPermissionsAsync } from "../../../../services/facebook";
+import SocialLoginButton from '../../../../component/social-login-button';
+import Icon from './assets/icon-2x.png';
 
 class LoginFacebook extends Component {
   handleButtonPress = async () => {
@@ -17,9 +18,12 @@ class LoginFacebook extends Component {
 
   render() {
     return (
-      <Button onPress={() => this.handleButtonPress()}>
-        <Text>Facebook</Text>
-      </Button>
+      <SocialLoginButton
+        color='#4468b0'
+        icon={Icon}
+        onPress={() => this.handleButtonPress()}
+        text='Zaloguj się przez Facebook'
+      />
     );
   }
 }
