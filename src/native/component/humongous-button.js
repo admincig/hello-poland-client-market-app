@@ -55,8 +55,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: variables.secondaryFont,
     fontSize: 18,
-    lineHeight: Platform.OS === 'ios' ? 22 : 16,
-    paddingTop: Platform.OS === 'ios' ? 6 : 0,
+    lineHeight: 64,
   },
 });
 

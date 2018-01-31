@@ -34,8 +34,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'PalanquinDark_semibold',
     fontSize: Platform.OS === 'ios' ? 15 : 18,
-    lineHeight: 22,
-    paddingBottom: Platform.OS === 'ios' ? 0 : 8,
+    lineHeight: 60,
   },
 });
 

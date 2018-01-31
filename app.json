@@ -5,7 +5,7 @@
     "version": "0.1.10",
     "privacy": "unlisted",
     "icon": "./src/native/assets/kit-icon.png",
-    "sdkVersion": "24.0.0",
+    "sdkVersion": "25.0.0",
     "facebookScheme": "fb142205959799885",
     "primaryColor": "#f92c4f",
     "splash": {
