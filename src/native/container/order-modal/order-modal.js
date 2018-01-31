@@ -8,8 +8,9 @@ import ViewComponent from './component/order-modal';
 
 const mapStateToProps = state => ({
   // user: userSelectors.getProfile(state),
-  orderDetails: orderSelectors.getDetails(state),
-  orderEntries: orderSelectors.getEntries(state),
+  order: orderSelectors.getOrder(state),
+  orderError: orderSelectors.getError(state),
+  orderHash: orderSelectors.getHash(state),
 });
 
 const mapDispatchToProps = dispatch => ({
