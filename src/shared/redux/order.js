@@ -22,11 +22,11 @@ const UPDATE_ENTRIES = `${prefix}UPDATE_ENTRIES`;
  * ACTIONS
  */
 
-clearOrder = () => ({
+const clearOrder = () => ({
   type: CLEAR_ORDER,
 });
 
-sendOrder = (data, options) => ({
+const sendOrder = (data, options) => ({
   type: SEND_ORDER,
   payload: {
     url: '/orders',
@@ -36,17 +36,16 @@ sendOrder = (data, options) => ({
   },
 });
 
-sendOrderCancel = () => ({
+const sendOrderCancel = () => ({
   type: SEND_ORDER_CANCEL,
 });
 
-sendOrderFailure = (error, data) => ({
+const sendOrderFailure = data => ({
   type: SEND_ORDER_FAILURE,
   data,
-  error,
 });
 
-sendOrderSuccess = data => ({
+const sendOrderSuccess = data => ({
   type: SEND_ORDER_SUCCESS,
   data,
 });
@@ -69,8 +68,8 @@ const updateEntries = data => ({
 const initialState = {
   details: {},
   entries: [],
-  orderHash: '',
   error: null,
+  orderHash: null,
 };
 
 function reducer(state = initialState, action) {
@@ -78,15 +77,23 @@ function reducer(state = initialState, action) {
     [CLEAR_ORDER]: () => ({
       ...initialState,
     }),
-    [SEND_ORDER_FAILURE]: () => ({
-      ...state,
-      data: action.data,
-      error: action.error,
-    }),
-    [SEND_ORDER_SUCCESS]: () => ({
-      ...state,
-      orderHash: action.data,
-    }),
+    [SEND_ORDER_FAILURE]: () => {
+      return {
+        ...state,
+        error: {
+          ...action.data.data,
+          status: action.data.status,
+        },
+        hash: null,
+      };
+    },
+    [SEND_ORDER_SUCCESS]: () => {
+      return {
+        ...state,
+        error: null,
+        orderHash: action.data.hash,
+      };
+    },
     [UPDATE_DETAILS]: () => ({
       ...state,
       details: {
@@ -96,7 +103,11 @@ function reducer(state = initialState, action) {
     }),
     [UPDATE_ENTRIES]: () => ({
       ...state,
-      entries: action.data,
+      entries: action.data.map((entry) => ({
+        date: entry.date,
+        id: entry.id,
+        quantity: entry.quantity,
+      })),
     }),
   };
 
@@ -115,9 +126,12 @@ const sendOrderLogic = createLogic({
   ],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancelable(payload, cancelled$)
+    return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => sendOrderSuccess(data))
-      .catch(({ error, data }) => sendOrderFailure(error, data));
+      .catch(({ response }) => {
+        const { data, status } = response;
+        return sendOrderFailure({ data, status });
+      });
   },
 });
 
@@ -138,7 +152,18 @@ const getDetails = state => getState(state).details;
 
 const getEntries = state => getState(state).entries;
 
-const getOrder = state => getState(state);
+const getError = state => getState(state).error;
+
+const getHash = state => getState(state).orderHash;
+
+const getOrder = state => {
+  const { details, entries } = getState(state);
+
+  return {
+    details,
+    entries,
+  };
+};
 
 
 /*
@@ -158,6 +183,7 @@ export const types = {
 };
 
 export const actions = {
+  clearOrder,
   sendOrder,
   sendOrderCancel,
   sendOrderFailure,
@@ -173,6 +199,8 @@ export const logic = {
 export const selectors = {
   getDetails,
   getEntries,
+  getError,
+  getHash,
   getOrder,
   getState,
 };

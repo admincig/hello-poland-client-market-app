@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ModalContainer, ModalContent, ModalHeader } from '../../../component/modal-view/index';
 import BackButton from '../../back-button/back-button';
 import HumongousButton from '../../../component/humongous-button';
+import OrderAvailability from './availability/availability';
 import OrderDetails from './details/details';
 
 import i18n from '../i18n/pl';
@@ -21,6 +22,7 @@ const styles = StyleSheet.create({
     backgroundColor: variables.backgroundColor,
   },
   content: {
+    flexGrow: 1,
     paddingBottom: 84,
   },
   header: {
@@ -54,7 +56,12 @@ class OrderModal extends Component {
 
   getButtonLabel = (step) => {
     const { totalSteps } = this.state;
-    const key = step >= totalSteps ? 'last' : 'next';
+    const { orderError } = this.props;
+    let key = step >= totalSteps ? 'last' : 'next';
+
+    if (step === 2 && orderError) {
+      key = 'ticketsUnavailable';
+    }
 
     return i18n.buttonLabel[key];
   };
@@ -66,14 +73,34 @@ class OrderModal extends Component {
 
     switch (step) {
       case 1:
-        const { orderDetails } = this.props;
+        const { order: { details } } = this.props;
+
         Component = (
           <OrderDetails
-            details={orderDetails}
+            details={details}
             onChangeText={(data) => this.setDetails(data)}
             onValidate={(isValid) => this.handleDetailsValidation(isValid)}
           />
         );
+
+        break;
+      case 2:
+        const {
+          order,
+          orderError,
+          orderHash,
+          sendOrder,
+        } = this.props;
+
+        Component = (
+          <OrderAvailability
+            error={orderError}
+            hash={orderHash}
+            order={order}
+            sendOrder={sendOrder}
+          />
+        );
+
         break;
       default:
         Component = null;
@@ -82,11 +109,24 @@ class OrderModal extends Component {
     return Component;
   };
 
+  handleActionButtonPress = () => {
+    const { onActionButtonPress } = this.props;
+    const { data } = this.state;
+
+    onActionButtonPress(data);
+
+    this.handleRequestClose();
+  };
+
   handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
+    const { orderError } = this.props;
+    const step = nextStep - 1;
 
     if (nextStep > totalSteps) {
       this.handleActionButtonPress();
+    } else if (step === 2 && orderError) {
+      this.handleRequestClose();
     } else {
       this.setStep(nextStep);
     }
@@ -104,10 +144,21 @@ class OrderModal extends Component {
     }
   };
 
-  prepareDetails = () => {
-    const { orderDetails, user } = this.props;
+  isButtonDisabled = (step) => {
+    const { isDetailsValid } = this.state;
+    let isDisabled = false;
 
-    if (!Object.keys(orderDetails).length) {
+    if (step === 1 && !isDetailsValid) {
+      isDisabled = true;
+    }
+
+    return isDisabled;
+  };
+
+  prepareDetails = () => {
+    const { order: { details }, user } = this.props;
+
+    if (!Object.keys(details).length) {
       const details = {
         ...user,
       };
@@ -136,7 +187,6 @@ class OrderModal extends Component {
     } = this.props;
 
     const {
-      isDetailsValid,
       step,
     } = this.state;
 
@@ -158,7 +208,7 @@ class OrderModal extends Component {
           {this.getStepComponent(step)}
         </ModalContent>
         <HumongousButton
-          disabled={!isDetailsValid}
+          disabled={this.isButtonDisabled(step)}
           float
           onPress={() => this.handleButtonPress(step + 1)}
           text={this.getButtonLabel(step)}
@@ -169,8 +219,9 @@ class OrderModal extends Component {
 }
 
 OrderModal.propTypes = {
-  orderDetails: PropTypes.shape({}).isRequired,
-  orderEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  order: PropTypes.shape({}).isRequired,
+  orderError: PropTypes.shape({}),
+  orderHash: PropTypes.string,
   sendOrder: PropTypes.func.isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,
@@ -178,6 +229,8 @@ OrderModal.propTypes = {
 };
 
 OrderModal.defaultProps = {
+  orderError: {},
+  orderHash: '',
   user: {},
 };
 
