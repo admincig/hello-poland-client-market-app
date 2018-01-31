@@ -60,7 +60,7 @@ class OrderModal extends Component {
     let key = step >= totalSteps ? 'last' : 'next';
 
     if (step === 2 && orderError) {
-      key = 'changeDate';
+      key = 'ticketsUnavailable';
     }
 
     return i18n.buttonLabel[key];
