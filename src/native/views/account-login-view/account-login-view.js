@@ -4,20 +4,18 @@ import {
   actions as authActions,
   selectors as authSelectors,
 } from '../../../shared/redux/auth';
-import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
 import ViewComponent from './component/account-login-view';
 
 const mapStateToProps = state => ({
   isAuthenticated: authSelectors.isAuthenticated(state),
-  googleConfig: configSelectors.getAppConfig(state).google,
-  facebookConfig: configSelectors.getAppConfig(state).facebook,
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     login: authActions.login,
+    logout: authActions.logout,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });

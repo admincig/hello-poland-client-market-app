@@ -28,7 +28,7 @@ class AccountView extends Component {
   redirectToLoginView = (viewConfig) => {
     const { history } = this.props;
 
-    history.push(viewConfig.path);
+    history.replace(viewConfig.path);
 
     return null;
   };

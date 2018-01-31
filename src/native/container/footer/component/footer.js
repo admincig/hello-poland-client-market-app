@@ -90,7 +90,7 @@ class LayoutFooter extends Component {
           {
             menuItems.map(item => {
               let { path } = item.view;
-
+              console.log(path)
               return (
                 <NavLink
                   key={item.component}

@@ -4,15 +4,18 @@ const Facebook = Expo.Facebook;
 
 export async function logInWithReadPermissionsAsync(appId, options) {
   try {
-    const result = await Facebook.logInWithReadPermissionsAsync(appId, {
+    const response = await Facebook.logInWithReadPermissionsAsync(appId, {
       ...options,
     });
 
-    if (result.type === 'success') {
-      return result;
+    if (response.type === 'success') {
+      return response;
     }
   } catch (e) {
-    return { error: true };
+    return {
+      error: true,
+      message: e,
+    };
   }
 
   return { cancelled: true };

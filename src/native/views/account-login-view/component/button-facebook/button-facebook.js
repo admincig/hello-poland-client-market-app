@@ -1,19 +1,22 @@
 import React, { Component } from 'react';
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { selectors as configSelectors } from '../../../../../shared/redux/config';
 import { logInWithReadPermissionsAsync } from "../../../../services/facebook";
 import SocialLoginButton from '../../../../component/social-login-button';
 import Icon from './assets/icon-2x.png';
+import i18n from './i18n/pl';
 
 class LoginFacebook extends Component {
   handleButtonPress = async () => {
     const {
-      config: { appId, options },
+      config: { auth: authConfig },
       onPress,
     } = this.props;
 
-    const result = await logInWithReadPermissionsAsync(`${appId}`, options);
+    const response = await logInWithReadPermissionsAsync(authConfig.appId, authConfig.options);
 
-    onPress(result);
+    onPress(response);
   };
 
   render() {
@@ -22,7 +25,7 @@ class LoginFacebook extends Component {
         color='#4468b0'
         icon={Icon}
         onPress={() => this.handleButtonPress()}
-        text='Zaloguj się przez Facebook'
+        text={i18n.label}
       />
     );
   }
@@ -37,4 +40,8 @@ LoginFacebook.defaultProps = {
   onPress: () => {},
 };
 
-export default LoginFacebook;
+const mapStateToProps = state => ({
+  config: configSelectors.getAppConfig(state).facebook,
+});
+
+export default connect(mapStateToProps)(LoginFacebook);

@@ -13,7 +13,10 @@ export async function signInWithGoogleAsync(authConfig) {
     }
   } catch(e) {
     console.log('signInWithGoogleAsync', e);
-    return { error: true };
+    return {
+      error: true,
+      message: e,
+    };
   }
 
   return { cancelled: true };
