@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { actions } from '../redux/auth';
+import { actions } from '../redux/user';
 
 export const createCancellableRequest = httpClient => (options, cancelled$) => {
   if (!cancelled$) {

@@ -6,7 +6,7 @@ export const bindSelectors = (slicer, selectors) => Object.keys(selectors)
 
 export const getInitialState = (config, isAuthenticated) => ({
   config,
-  auth: {
+  user: {
     isAuthenticated,
   },
 });

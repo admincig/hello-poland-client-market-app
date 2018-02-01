@@ -4,7 +4,7 @@ import { withRouter } from 'react-router';
 import {
   actions as authActions,
   selectors as authSelectors,
-} from '../../../shared/redux/auth';
+} from '../../../shared/redux/user';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';

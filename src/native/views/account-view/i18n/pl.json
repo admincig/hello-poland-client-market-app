@@ -1,3 +1,6 @@
 {
+  "buttons": {
+    "logout": "Wyloguj się"
+  },
   "title": "Profil"
 }
