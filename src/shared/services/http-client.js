@@ -20,7 +20,6 @@ export default function createHttpClient(store, config = {}) {
   if (__DEV__) {
     axios.interceptors.request.use(
       config => {
-        console.log(config);
         return config;
       },
       error => Promise.reject(error)

@@ -14,11 +14,11 @@ class LoginGoogle extends Component {
       onPress,
     } = this.props;
 
-    console.log('--1-->');
-    console.log('handleButtonPress',authConfig);
     const response = await signInWithGoogleAsync(authConfig);
+    // signInWithGoogleAsync(authConfig).then((response) => {
+    //   onPress(response);
+    // }).catch((error) => console.log('--4--> error ', error));
 
-    console.log('--4-->');
     onPress(response);
   };
 

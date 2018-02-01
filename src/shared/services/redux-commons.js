@@ -8,6 +8,7 @@ export const getInitialState = (config, isAuthenticated) => ({
   config,
   user: {
     isAuthenticated,
+    user: null,
   },
 });
 

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Button, Content, Text } from 'native-base';
 import UserInfo from '../../../component/user-info'
+import Loader from '../../../component/loader/loader';
 import i18n from '../i18n/pl';
 
 const styles = StyleSheet.create({
@@ -20,13 +21,19 @@ const styles = StyleSheet.create({
 });
 
 class AccountView extends Component {
+  componentWillReceiveProps({ isAuthenticated, loginViewConfig}) {
+    if (!isAuthenticated) {
+      this.redirectToLoginView(loginViewConfig);
+    }
+  }
+
   componentWillMount() {
     const { isAuthenticated, loginViewConfig } = this.props;
 
     this.setHeaderTitle(i18n.title, this.props);
 
     if (!isAuthenticated) {
-      this.redirectToLoginView(loginViewConfig)
+      this.redirectToLoginView(loginViewConfig);
     }
   }
 
@@ -49,11 +56,19 @@ class AccountView extends Component {
   };
 
   render() {
+    const { user } = this.props;
+
+    if (!user) {
+      return <Loader />
+    }
+
+    const { name, picture } = user;
+
     return (
       <Content contentContainerStyle={styles.content} >
         <UserInfo
-          label='Janusz Przybylski'
-          image='https://cdn.pixabay.com/photo/2016/03/31/19/56/avatar-1295395_960_720.png'
+          label={name}
+          image={picture || ''}
         />
         <View style={styles.menu} >
           <Button
@@ -70,6 +85,7 @@ class AccountView extends Component {
 
 AccountView.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
+  fetchUser: PropTypes.func.isRequired,
   loginViewConfig: PropTypes.shape({}).isRequired,
   logout: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,

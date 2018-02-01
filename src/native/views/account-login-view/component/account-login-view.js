@@ -25,20 +25,28 @@ const styles = StyleSheet.create({
 });
 
 class AccountView extends Component {
+  componentWillReceiveProps({ isAuthenticated, viewConfig }) {
+    if (isAuthenticated) {
+      this.redirectToAccountView(viewConfig)
+    }
+  }
+
   componentWillMount() {
     this.setHeaderTitle(i18n.title, this.props);
   }
 
-  handleLoginPress = (credentials) => {
+  handleLoginPress = async (credentials) => {
     const { login } = this.props;
-    console.log('--5-->');
 
     if (credentials.type === 'success') {
-      console.log('--6-->');
-      console.log(JSON.stringify(credentials, null, 2));
       login(credentials);
-
     }
+  };
+
+  redirectToAccountView = (viewConfig) => {
+    const { history } = this.props;
+
+    history.replace(viewConfig.path);
   };
 
   setHeaderTitle = (title, props) => {

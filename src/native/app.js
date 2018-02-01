@@ -1,16 +1,18 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
+import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { Container } from 'native-base';
 import { selectors as configSelectors } from '../shared/redux/config';
+import { actions as userActions } from '../shared/redux/user';
 import createRoutes from './services/router-native';
 
 class App extends Component {
   componentWillMount() {
-    const { redirects, views } = this.props;
+    const { fetchUser, redirects, views } = this.props;
     this.generateRoutes(views, redirects);
+    fetchUser();
   }
 
   componentWillReceiveProps({ redirects, views }) {
@@ -41,6 +43,7 @@ class App extends Component {
 }
 
 App.propTypes = {
+  fetchUser: PropTypes.func.isRequired,
   redirects: PropTypes.arrayOf(PropTypes.object).isRequired,
   views: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
@@ -52,10 +55,19 @@ function mapStateToProps(state) {
   };
 }
 
+function mapDispatchToProps(dispatch) {
+  return {
+    ...bindActionCreators({
+    fetchUser: userActions.fetchUser,
+  }, dispatch),
+  };
+}
+
 export default compose(
   withRouter,
   connect(
     mapStateToProps,
+    mapDispatchToProps,
   ),
 )(App);
 
