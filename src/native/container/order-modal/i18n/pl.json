@@ -1,16 +1,23 @@
 {
   "buttonLabel": {
+    "ticketsUnavailable": "Wróć do koszyka",
     "next": "Dalej"
   },
   "city": "Miasto",
   "country": "Kraj",
   "email": "Adres e-mail",
+  "error": {
+    "409": [
+      "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
+      "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
+    ]
+  },
   "firstName": "Imię",
   "lastName": "Nazwisko",
   "phone": "Numer telefonu",
   "stepTitle": {
     "1": "Dane kontaktowe",
-    "2": "Sprawdzanie dostępności biletów"
+    "2": "Dostępność biletów"
   },
   "validation": {
     "error": "Niepoprawne dane"

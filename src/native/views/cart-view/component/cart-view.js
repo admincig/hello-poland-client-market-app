@@ -186,7 +186,7 @@ class CartView extends Component {
   };
 
   render() {
-    const { recommended, sightEntries, tickets } = this.props;
+    const { recommended, ticketEntries, tickets } = this.props;
     const { orderModalVisible, sight, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
@@ -257,7 +257,7 @@ class CartView extends Component {
         }
         {orderModalVisible ?
           <OrderModal
-            entries={sightEntries}
+            entries={ticketEntries}
             onRequestClose={() => this.closeModal(modalType.ORDER)}
             visible={orderModalVisible}
           />
@@ -277,6 +277,7 @@ CartView.propTypes = {
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),
   sightEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
 };

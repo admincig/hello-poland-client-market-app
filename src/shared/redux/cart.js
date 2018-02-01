@@ -16,14 +16,14 @@ const emptyArray = [
         "id":1,
         "name":"Normalny",
         "price":500,
-        "date":"2018-01-23T01:00:00+01:00",
+        "date":"2018-01-30T01:00:00+01:00",
         "quantity":5
       },
       {
         "id":1,
         "name":"Normalny",
         "price":500,
-        "date":"2018-01-30T01:00:00+01:00",
+        "date":"2018-01-31T01:00:00+01:00",
         "quantity":1
       }
     ]
@@ -241,6 +241,17 @@ const getSightEntriesAsTickets = state => {
   }, []);
 };
 
+const getTicketEntries = (state) => {
+  const sightEntries = getSightEntries(state);
+
+  return sightEntries.reduce((next, sight) => {
+    return [
+      ...next,
+      ...sight.entries,
+    ];
+  }, []);
+};
+
 const getTicketsQuantity = (state) => getSightEntriesAsTickets(state).length;
 
 /*
@@ -268,5 +279,6 @@ export const selectors = {
   getSightEntries,
   getSightEntriesAsTickets,
   getState,
+  getTicketEntries,
   getTicketsQuantity,
 };
