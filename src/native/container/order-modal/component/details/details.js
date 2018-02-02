@@ -95,8 +95,12 @@ class OrderDetails extends Component {
 
   componentDidUpdate(prevProps, prevState) {
     const state = this.state;
+    const { details } = this.props;
+    const { details: prevDetails } = prevProps;
 
-    if (!_isEqual(state, prevState)) {
+    if (!_isEqual(details, prevDetails)) {
+      this.mapDetailsToState(details);
+    } else if (!_isEqual(state, prevState)) {
       this.handleValidate(this.state);
     }
   }
