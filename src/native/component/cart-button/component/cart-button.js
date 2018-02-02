@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
-import { Platform, StyleSheet, TouchableOpacity } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 import { Badge, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
 
@@ -9,6 +9,7 @@ const styles = StyleSheet.create({
   badge: {
     backgroundColor: '#f92c4f',
     height: 14,
+    paddingTop: 0,
     paddingRight: 0,
     paddingLeft: 0,
     width: 14,
@@ -19,20 +20,14 @@ const styles = StyleSheet.create({
   text: {
     backgroundColor: 'transparent',
     fontSize: 10,
-    lineHeight: 10,
-    paddingTop: Platform.OS === 'android' ? 1 : 0,
-  },
-  quantity: {
-    paddingTop: Platform.OS === 'android' ? 3 : 2,
+    lineHeight: 14,
   },
 });
 
 class CartButton extends Component {
   getCartLink = (viewConfig, quantity) => quantity > 0 ? viewConfig.path : '#';
 
-  getNormalizedQuantityStyle = (quantity) => quantity > 9 ? styles.quantity : null;
-
-  getNormalizedQuantityText = (quantity) => quantity > 9 ? '*' : quantity;
+  getNormalizedQuantity = (quantity) => quantity > 9 ? '*' : quantity;
 
   render() {
     const { quantity, viewConfig, ...rest } = this.props;
@@ -52,13 +47,8 @@ class CartButton extends Component {
             primary
             style={styles.badge}
           >
-            <Text
-              style={[
-                styles.text,
-                this.getNormalizedQuantityStyle(quantity),
-              ]}
-            >
-              {this.getNormalizedQuantityText(quantity)}
+            <Text style={styles.text} >
+              {this.getNormalizedQuantity(quantity)}
             </Text>
           </Badge>
           :
