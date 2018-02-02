@@ -1,5 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
+import { types as userTypes } from './user'
 
 export const name = 'order';
 const prefix = `shared/${name}/`;
@@ -119,21 +120,33 @@ function reducer(state = initialState, action) {
  * LOGIC
  */
 
+const clearOrderLogic = createLogic({
+  type: [
+    userTypes.LOGIN_SUCCESS,
+    userTypes.LOGOUT_SUCCESS,
+  ],
+  process() {
+    return clearOrder();
+  },
+});
+
 const sendOrderLogic = createLogic({
   type: SEND_ORDER,
   cancelType: [
     SEND_ORDER_CANCEL,
   ],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => sendOrderSuccess(data))
-      .catch(({ response }) => {
-        const { data, status } = response;
-        return sendOrderFailure({ data, status });
-      });
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data, status } = await httpClient.cancellable(payload, cancelled$);
+
+    if (status === 200) {
+      return sendOrderSuccess(data)
+    }
+
+    return sendOrderFailure({ data, status });
   },
 });
+
 
 /*
  * SELECTORS
@@ -193,6 +206,7 @@ export const actions = {
 };
 
 export const logic = {
+  clearOrderLogic,
   sendOrderLogic,
 };
 
