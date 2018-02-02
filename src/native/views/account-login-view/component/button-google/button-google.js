@@ -15,9 +15,6 @@ class LoginGoogle extends Component {
     } = this.props;
 
     const response = await signInWithGoogleAsync(authConfig);
-    // signInWithGoogleAsync(authConfig).then((response) => {
-    //   onPress(response);
-    // }).catch((error) => console.log('--4--> error ', error));
 
     onPress(response);
   };
