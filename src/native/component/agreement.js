@@ -48,7 +48,7 @@ class Agreement extends Component {
 
     return (
       <Button
-        onPress={(event) => this.handlePress(event, { isChecked, onPress })}
+        onPress={(event) => this.handlePress(event, { isChecked, callback: onPress })}
         style={styles.container}
         transparent
         {...rest}
@@ -56,7 +56,7 @@ class Agreement extends Component {
         <CheckBox
           checked={isChecked}
           color={color}
-          onPress={(event) => this.handlePress(event, { isChecked, onPress })}
+          onPress={(event) => this.handlePress(event, { isChecked, callback: onPress })}
           style={styles.checkbox}
         />
         <Body style={styles.body}>

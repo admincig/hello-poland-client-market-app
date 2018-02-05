@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Body, Button, CheckBox, Text } from 'native-base';
+import { Text } from 'native-base';
 import Agreement from '../agreement';
 import Hyperlink from '../hyperlink';
 
@@ -63,8 +63,8 @@ class TicketAgreements extends Component {
         <View style={styles.container} >
           {
             items.map((item, index) => {
-              const { linkText, linkURL, text } = item;
-              const Hyperlink = this.getHyperlink(linkText, linkURL);
+              const { linkText, linkUrl, text } = item;
+              const Hyperlink = this.getHyperlink(linkText, linkUrl);
               const agreementBody = this.getAgreementBody(text, Hyperlink);
 
               return (
@@ -86,7 +86,7 @@ class TicketAgreements extends Component {
 TicketAgreements.propTypes = {
   items: PropTypes.arrayOf(PropTypes.shape({
     linkText: PropTypes.string,
-    linkURL: PropTypes.string,
+    linkUrl: PropTypes.string,
     text: PropTypes.string.isRequired,
   })).isRequired,
   onChange: PropTypes.func,

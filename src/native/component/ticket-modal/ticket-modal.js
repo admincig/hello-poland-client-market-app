@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
 
 export default class TicketSelectModal extends Component {
   state = {
+    agreements: [],
     data: {},
     step: 1,
     totalSteps: 2,
@@ -124,6 +125,20 @@ export default class TicketSelectModal extends Component {
     this.handleRequestClose();
   };
 
+  handleAgreementChange = (vo) => {
+    const { agreements: prevAgreements } = this.state;
+    const agreements = [...prevAgreements];
+    const agreementIndex = agreements.findIndex((item) => item.key === vo.key);
+
+    if (agreementIndex !== -1) {
+      agreements[agreementIndex].value = vo.value;
+    } else {
+      agreements.push(vo);
+    }
+
+    this.setState({ agreements });
+  };
+
   handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
 
@@ -179,12 +194,31 @@ export default class TicketSelectModal extends Component {
     });
   };
 
-  mapPropsToState = (props) => {
-    const { sight, entries } = props;
+  isActionButtonDisabled = () => {
+    const {
+      agreements,
+      data: { entries },
+      step,
+      totalSteps
+    } = this.state;
 
-    this.setStateData({
-      ...sight,
-      entries,
+    const isLastStep = step === totalSteps;
+    const hasCheckedAgreements = agreements.every(({ value }) => value === true);
+    const hasSelectedTickets = entries.some(({ quantity }) => quantity > 0);
+
+    return isLastStep && !(hasCheckedAgreements && hasSelectedTickets);
+  };
+
+  mapPropsToState = (props) => {
+    const { agreements: propAgreements, sight, entries } = props;
+    const agreements = propAgreements.map((item, index) => ({ key: index })) || [];
+
+    this.setState({
+      agreements,
+      data: {
+        ...sight,
+        entries,
+      },
     });
   };
 
@@ -203,6 +237,7 @@ export default class TicketSelectModal extends Component {
 
   render() {
     const {
+      agreements,
       sight,
       ...rest
     } = this.props;
@@ -217,19 +252,6 @@ export default class TicketSelectModal extends Component {
 
     const date = step !== 1 ? this.getDate(entries) : '';
     const location = this.getLocation(sight);
-    const agreements = [
-      {
-        text: 'Oddam nerki i wątrobę'
-      },
-      {
-        linkText: 'regulamin',
-        linkURL: 'http://hello-poland.com.pl/regulamin/',
-        text: 'Akceptuję {link} obiektu.'
-      },
-      {
-        text: 'Wszystkie stringi swiata laczcie sie w swiatlosci'
-      }
-    ];
 
     return (
       <ModalContainer
@@ -251,13 +273,17 @@ export default class TicketSelectModal extends Component {
             title={i18n.title[step]}
           />
           {this.getStepComponent(step)}
-          {step === totalSteps ?
-            <Agreements items={agreements} />
+          {agreements && agreements.length && step === totalSteps ?
+            <Agreements
+              items={agreements}
+              onChange={(key, value) => this.handleAgreementChange({ key, value })}
+            />
             :
             null
           }
         </ModalContent>
         <HumongousButton
+          disabled={this.isActionButtonDisabled()}
           float
           onPress={() => this.handleButtonPress(step + 1)}
           text={this.getButtonLabel(step)}
@@ -268,6 +294,7 @@ export default class TicketSelectModal extends Component {
 };
 
 TicketSelectModal.propTypes = {
+  agreements: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   entries: PropTypes.arrayOf(PropTypes.shape({
     date: PropTypes.string,
     id: PropTypes.number.isRequired,

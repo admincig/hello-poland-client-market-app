@@ -145,9 +145,10 @@ const fetchItemLogic = createLogic({
   type: FETCH_ITEM,
   cancelType: [FETCH_ITEM_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchItemSuccess(data));
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data } = await httpClient.cancellable(payload, cancelled$);
+
+    return fetchItemSuccess(data);
   },
 });
 
@@ -155,9 +156,10 @@ const fetchListLogic = createLogic({
   type: FETCH_LIST,
   cancelType: [FETCH_LIST_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchListSuccess(data));
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data } = await httpClient.cancellable(payload, cancelled$);
+
+    return fetchListSuccess(data);
   },
 });
 
@@ -165,9 +167,10 @@ const fetchSearchResultsLogic = createLogic({
   type: FETCH_SEARCH_RESULTS,
   cancelType: [FETCH_SEARCH_RESULTS_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchSearchResultsSuccess(data));
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data } = await httpClient.cancellable(payload, cancelled$);
+
+     return fetchSearchResultsSuccess(data);
   },
 });
 

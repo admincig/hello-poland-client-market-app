@@ -134,6 +134,7 @@ class SightView extends Component {
           price={this.getLowestTicketPrice(sight.tickets)}
         />
         <TicketModal
+          agreements={sight.agreements}
           entries={sight.tickets}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
