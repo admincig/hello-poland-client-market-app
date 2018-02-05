@@ -7,6 +7,7 @@ import 'moment/locale/pl';
 import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
 import HumongousButton from '../humongous-button';
 import BackButton from '../../container/back-button/back-button';
+import Agreements from './agreements';
 import Calendar from './calendar';
 import Details from './details';
 import Picker from './picker';
@@ -209,12 +210,26 @@ export default class TicketSelectModal extends Component {
     const {
       data: { entries },
       step,
+      totalSteps,
     } = this.state;
 
     moment.locale('pl');
 
     const date = step !== 1 ? this.getDate(entries) : '';
     const location = this.getLocation(sight);
+    const agreements = [
+      {
+        text: 'Oddam nerki i wątrobę'
+      },
+      {
+        linkText: 'regulamin',
+        linkURL: 'http://hello-poland.com.pl/regulamin/',
+        text: 'Akceptuję {link} obiektu.'
+      },
+      {
+        text: 'Wszystkie stringi swiata laczcie sie w swiatlosci'
+      }
+    ];
 
     return (
       <ModalContainer
@@ -236,6 +251,11 @@ export default class TicketSelectModal extends Component {
             title={i18n.title[step]}
           />
           {this.getStepComponent(step)}
+          {step === totalSteps ?
+            <Agreements items={agreements} />
+            :
+            null
+          }
         </ModalContent>
         <HumongousButton
           float
