@@ -19,15 +19,30 @@ export const createCancellableRequest = httpClient => (options, cancelled$) => {
 export default function createHttpClient(store, config = {}) {
   if (__DEV__) {
     axios.interceptors.request.use(
-      config => {
+      (config) => {
+        console.log(`[Request] - ${config.baseURL + config.url}`, config);
         return config;
       },
-      error => Promise.reject(error)
+      (error) => {
+        console.log(`[Request]`, error);
+        return Promise.reject(error);
+      }
     );
+
+    axios.interceptors.response.use(
+      (response) => {
+        console.log(`[Response] - ${response.config.url}`, response);
+        return response;
+      },
+      (error) => {
+        console.log(`[Response]`, error);
+        return Promise.reject(error);
+      },
+    )
   }
 
   axios.interceptors.response.use(
-    response => response,
+    (response) => response,
     (error) => {
       const { response: { data, status }} = error;
       // Do something with response error

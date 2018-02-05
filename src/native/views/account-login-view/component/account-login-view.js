@@ -1,9 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Body, Button, CheckBox, Content, Text } from 'native-base';
-import UserInfo from '../../../component/user-info'
+import Agreement from '../../../component/agreement';
 import Hyperlink from '../../../component/hyperlink';
+import UserInfo from '../../../component/user-info'
 import LoginGoogle from './button-google/button-google';
 import LoginFacebook from './button-facebook/button-facebook';
 import i18n from '../i18n/pl';
@@ -54,9 +55,7 @@ class AccountLoginView extends Component {
   handleCheckboxPress = (vo) => {
     const key = Object.keys(vo)[0];
 
-    this.setState({
-      [key]: !vo[key],
-    });
+    this.setState({ [key]: vo[key] });
   };
 
   redirectToAccountView = (viewConfig) => {
@@ -93,23 +92,17 @@ class AccountLoginView extends Component {
             disabled={!isTOSAccepted}
             onPress={(credentials) => this.handleLoginPress(credentials)}
           />
-          <Button
-            onPress={() => this.handleCheckboxPress({ isTOSAccepted })}
-            style={styles.consent}
-            transparent
-          >
-            <CheckBox
-              checked={isTOSAccepted}
-              color='#f92c4f'
-            />
-            <Body>
+          <View style={styles.consent} >
+            <Agreement
+              onPress={(event, isTOSAccepted) => this.handleCheckboxPress({ isTOSAccepted })}
+            >
               <Text>
                 Akceptuję
                 <Hyperlink url='http://hello-poland.com.pl/regulamin/'> regulamin </Hyperlink>
                 HelloPoland
               </Text>
-            </Body>
-          </Button>
+            </Agreement>
+          </View>
         </View>
       </Content>
     );
