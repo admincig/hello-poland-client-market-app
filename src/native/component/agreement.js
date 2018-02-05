@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
   },
   checkbox: {
     alignSelf: 'flex-start',
+    paddingTop: 3,
   },
   container: {
     flexDirection: 'row',
