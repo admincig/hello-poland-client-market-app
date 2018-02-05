@@ -20,8 +20,11 @@ class LoginGoogle extends Component {
   };
 
   render() {
+    const { ...rest } = this.props;
+
     return (
       <SocialLoginButton
+        {...rest}
         color='#f92c4f'
         icon={Icon}
         onPress={() => this.handleButtonPress()}

@@ -19,6 +19,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowRadius: 15,
   },
+  disabled: {
+    backgroundColor: '#b5b5b5',
+  },
   icon: {
     height: 26,
     width: 26,
@@ -38,10 +41,11 @@ const styles = StyleSheet.create({
   },
 });
 
-const SocialLoginButton = ({ color, icon, style, text, theme, ...rest }) => {
+const SocialLoginButton = ({ color, disabled, icon, style, text, theme, ...rest }) => {
   const buttonStyles = [
     styles.button,
     color ? { backgroundColor: color } : null,
+    disabled ? styles.disabled : null,
     theme.button,
   ];
 
@@ -57,6 +61,7 @@ const SocialLoginButton = ({ color, icon, style, text, theme, ...rest }) => {
 
   return (
     <Button
+      disabled={!!disabled}
       style={buttonStyles}
       {...rest}
     >
