@@ -20,8 +20,11 @@ class LoginFacebook extends Component {
   };
 
   render() {
+    const { ...rest } = this.props;
+
     return (
       <SocialLoginButton
+        {...rest}
         color='#4468b0'
         icon={Icon}
         onPress={() => this.handleButtonPress()}
