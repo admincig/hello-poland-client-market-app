@@ -34,6 +34,7 @@ export default compose(
     mapDispatchToProps,
   ),
   Layout({
+    footer: true,
     title: i18n.title,
   }),
 )(SightsView);
