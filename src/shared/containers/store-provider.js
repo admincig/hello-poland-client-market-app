@@ -8,8 +8,8 @@ import config from '../../config/native.config';
 class StoreProvider extends Component {
   componentWillMount() {
     // TODO: refactor when user authenthication will be reqired
-    const isAuthorized = config.isAuthorized || false;
-    const initialState = getInitialState(config, isAuthorized);
+    const isAuthenticated = config.isAuthenticated || false;
+    const initialState = getInitialState(config, isAuthenticated);
     this.store = configureStore(initialState);
   }
   render() {

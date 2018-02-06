@@ -2,10 +2,11 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "hello-poland",
-    "version": "0.1.11",
+    "version": "0.1.12",
     "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
-    "sdkVersion": "24.0.0",
+    "sdkVersion": "25.0.0",
+    "facebookScheme": "fb142205959799885",
     "primaryColor": "#f92c4f",
     "splash": {
       "resizeMode": "contain",

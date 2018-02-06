@@ -38,9 +38,20 @@ class OrderModal extends Component {
   };
 
   componentDidMount() {
-    const { entries } = this.props;
+    const {
+      isAuthenticated,
+      entries,
+      order: { details },
+      user
+    } = this.props;
 
-    this.prepareDetails();
+    const orderDetails = this.prepareDetails({
+      isAuthenticated,
+      details,
+      user,
+    });
+
+    this.setDetails(orderDetails);
     this.setEntries(entries);
   }
 
@@ -64,6 +75,43 @@ class OrderModal extends Component {
     }
 
     return i18n.buttonLabel[key];
+  };
+
+  getDetailsFromUser = (user) => {
+    const {
+      email,
+      // firstName,
+      // lastName,
+      location,
+      name,
+      phone,
+    } = user;
+
+    const {
+      city,
+      country
+    } = location || {};
+
+    let { firstName, lastName } = user;
+
+    // TODO: this logic should be removed after changes made to the API
+    if (!firstName && !lastName && name) {
+      const nameArray = name.split(' ');
+
+      if (nameArray.length === 2) {
+        firstName = nameArray[0];
+        lastName = nameArray[1];
+      }
+    }
+
+    return {
+      city,
+      country,
+      email,
+      firstName,
+      lastName,
+      phone,
+    };
   };
 
   getHeaderTitle = (step) => i18n.stepTitle[step] ? i18n.stepTitle[step] : '';
@@ -155,16 +203,12 @@ class OrderModal extends Component {
     return isDisabled;
   };
 
-  prepareDetails = () => {
-    const { order: { details }, user } = this.props;
-
-    if (!Object.keys(details).length) {
-      const details = {
-        ...user,
-      };
-
-      this.setDetails(details);
+  prepareDetails = ({ isAuthenticated, details, user}) => {
+    if (isAuthenticated && !Object.keys(details).length) {
+      return this.getDetailsFromUser(user);
     }
+
+    return details;
   };
 
   setDetails = (details) => {
@@ -219,6 +263,7 @@ class OrderModal extends Component {
 }
 
 OrderModal.propTypes = {
+  isAuthenticated: PropTypes.bool.isRequired,
   order: PropTypes.shape({}).isRequired,
   orderError: PropTypes.shape({}),
   orderHash: PropTypes.string,

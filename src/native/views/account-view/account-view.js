@@ -1,16 +1,36 @@
-import React from 'react';
-import { View } from 'react-native';
-import { Link } from 'react-router-native';
-import { Text } from 'native-base';
+import { bindActionCreators, compose } from 'redux';
+import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
+import {
+  actions as userActions,
+  selectors as userSelectors,
+} from '../../../shared/redux/user';
+import { selectors as configSelectors } from '../../../shared/redux/config';
+import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
+import ViewComponent from './component/account-view';
 
-const AccountView = () => (
-  <View>
-    <Text>Account View</Text>
-    <Link to='/sights'>
-      <Text>Sights List</Text>
-    </Link>
-  </View>
-);
+const mapStateToProps = state => ({
+  isAuthenticated: userSelectors.isAuthenticated(state),
+  loginViewConfig: configSelectors.getViewByName(state, 'AccountLoginView'),
+  user: userSelectors.getUser(state),
+});
 
-export default Layout({})(AccountView);
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    fetchUser: userActions.fetchUser,
+    logout: userActions.logout,
+    setTitle: headerActions.setTitle,
+  }, dispatch),
+});
+
+export default compose(
+  withRouter,
+  connect(
+    mapStateToProps,
+    mapDispatchToProps,
+  ),
+  Layout({
+    footer: true,
+  }),
+)(ViewComponent);

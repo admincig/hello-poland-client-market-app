@@ -134,6 +134,7 @@ class SightTile extends Component {
         }
         {requestData.id === id ?
           <TicketModal
+            agreements={requestData.agreements}
             entries={requestData.tickets}
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal()}

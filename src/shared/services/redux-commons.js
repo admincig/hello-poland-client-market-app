@@ -4,10 +4,11 @@ export const bindSelectors = (slicer, selectors) => Object.keys(selectors)
     [key]: (state, ...args) => selectors[key](slicer(state), ...args),
   }), {});
 
-export const getInitialState = (config, isAuthorized) => ({
+export const getInitialState = (config, isAuthenticated) => ({
   config,
-  auth: {
-    isAuthorized,
+  user: {
+    isAuthenticated,
+    user: null,
   },
 });
 

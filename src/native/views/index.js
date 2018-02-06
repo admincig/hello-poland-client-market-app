@@ -1,9 +1,11 @@
 import AccountView from './account-view/account-view';
+import AccountLoginView from './account-login-view/account-login-view';
 import CartView from './cart-view/cart-view';
 import SightsList from './sights-list/sights-list';
 import SightsView from './sights-view/sights-view';
 
 export default {
+  AccountLoginView,
   AccountView,
   CartView,
   SightsList,
