@@ -36,6 +36,8 @@ export const styles = {
     color: variables.primaryColor,
     fontFamily: variables.palanquinDark,
     fontSize: 32,
+    lineHeight: 36,
+    paddingTop: 2,
   },
   image: {
     flex: 1,

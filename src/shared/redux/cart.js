@@ -1,5 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
+import { types as userTypes } from './user';
 
 export const name = 'cart';
 const prefix = `shared/${name}/`;
@@ -81,6 +82,7 @@ function removeEntriesByDates(entries, prevEntries) {
  * TYPES
  */
 
+const CLEAR_SIGHT_ENTRIES = `${prefix}CLEAR_SIGHT_ENTRIES`;
 const DELETE_SIGHT_ENTRIES = `${prefix}DELETE_SIGHT_ENTRIES`;
 const UPDATE_SIGHT_ENTRIES = `${prefix}UPDATE_SIGHT_ENTRIES`;
 
@@ -95,6 +97,10 @@ const addSightEntries = data => ({
     nextSightEntry: data,
     prevSightEntry: null,
   },
+});
+
+const clearSightEntries = () => ({
+  type: CLEAR_SIGHT_ENTRIES,
 });
 
 const deleteSightEntries = (sightId, entries) => ({
@@ -125,6 +131,9 @@ const initialState = {
 
 function reducer(state = initialState, action) {
   const actions = {
+    [CLEAR_SIGHT_ENTRIES]: () => ({
+      ...initialState,
+    }),
     [DELETE_SIGHT_ENTRIES]: () => {
       const { sightEntries: stateSightEntries } = state;
       const sightEntries = [...stateSightEntries];
@@ -193,6 +202,15 @@ function reducer(state = initialState, action) {
  * LOGIC
  */
 
+const clearSightEntriesLogic = createLogic({
+  type: [
+    userTypes.LOGIN_SUCCESS,
+    userTypes.LOGOUT_SUCCESS,
+  ],
+  process() {
+    return clearSightEntries();
+  },
+});
 
 /*
  * SELECTORS
@@ -261,6 +279,7 @@ const getTicketsQuantity = (state) => getSightEntriesAsTickets(state).length;
 export default reducer;
 
 export const types = {
+  CLEAR_SIGHT_ENTRIES,
   DELETE_SIGHT_ENTRIES,
   UPDATE_SIGHT_ENTRIES,
 };
@@ -272,7 +291,7 @@ export const actions = {
 };
 
 export const logic = {
-
+  clearSightEntriesLogic,
 };
 
 export const selectors = {

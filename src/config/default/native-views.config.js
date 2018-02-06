@@ -20,6 +20,13 @@ export default {
     subviews: [],
     elements: [],
   },
+  209: {
+    id: 209,
+    component: 'AccountLoginView',
+    path: '/login',
+    subviews: [],
+    elements: [],
+  },
   210: {
     id: 210,
     component: 'AccountView',

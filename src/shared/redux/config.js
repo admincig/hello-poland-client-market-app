@@ -5,7 +5,7 @@ import _isEqual from 'lodash/isEqual';
 import _isNumber from 'lodash/isNumber';
 import _isString from 'lodash/isString';
 
-import { types as authTypes } from './auth';
+import { types as authTypes } from './user';
 
 export const name = 'config';
 const prefix = `shared/${name}/`;
@@ -116,9 +116,10 @@ const fetchConfigLogic = createLogic({
   type: FETCH_CONFIG,
   cancelType: [FETCH_CONFIG_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchConfigSuccess(data));
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data } = await httpClient.cancellable(payload, cancelled$);
+
+    return fetchConfigSuccess(data);
   },
 });
 
@@ -126,9 +127,10 @@ const fetchViewsLogic = createLogic({
   type: FETCH_VIEWS,
   cancelType: [FETCH_VIEWS_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchViewsSuccess(data));
+  async process({ action: { payload }, httpClient, cancelled$ }) {
+    const { data } = await httpClient.cancellable(payload, cancelled$);
+
+    return fetchViewsSuccess(data);
   },
 });
 

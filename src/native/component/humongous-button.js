@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import {Platform, StyleSheet} from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { Button, Text } from 'native-base';
 import _isNumber from "lodash/isNumber";
 
@@ -55,8 +55,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: variables.secondaryFont,
     fontSize: 18,
-    lineHeight: Platform.OS === 'ios' ? 22 : 16,
-    paddingTop: Platform.OS === 'ios' ? 6 : 0,
+    lineHeight: 64,
   },
 });
 
