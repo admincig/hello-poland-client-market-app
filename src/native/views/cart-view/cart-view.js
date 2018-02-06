@@ -38,6 +38,6 @@ export default compose(
     mapDispatchToProps,
   ),
   Layout({
-
+    footer: true,
   }),
 )(CartView);
