@@ -55,12 +55,6 @@ class LayoutHeader extends Component {
           <Title style={styles.title}>{title}</Title>
         </Body>
         <Right style={styles.element}>
-          <Icon
-            color='#000'
-            name='filter'
-            size={20}
-            style={styles.icon}
-          />
           <CartButton
             color='#000'
             size={20}
