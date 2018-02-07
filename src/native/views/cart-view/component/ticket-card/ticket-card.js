@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { ActionSheet, Card, CardItem, Text } from 'native-base';
+import IconButton from '../../../../component/icon-button';
 import TicketCardDate from './ticket-card-date';
 import TicketCardEntries from './ticket-card-entries';
 import MoreIcon from '../../../../../shared/assets/images/more-vertical.png';
@@ -17,8 +18,10 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   image: {
-    height: 30,
+    height: 22,
     overflow: 'visible',
+    paddingHorizontal: 11,
+    paddingVertical: 4,
     resizeMode: 'contain',
     width: 5,
   },
@@ -61,12 +64,12 @@ class TicketCard extends Component {
           style={styles.item}
         >
           <Text style={styles.header}>{`${name}, ${city}`}</Text>
-          <TouchableOpacity onPress={() => this.handleMenuPress()}>
-            <Image
-              source={MoreIcon}
-              style={styles.image}
-            />
-          </TouchableOpacity>
+          <IconButton
+            iconComponent={Image}
+            onPress={() => this.handleMenuPress()}
+            source={MoreIcon}
+            style={styles.image}
+          />
         </CardItem>
         <TicketCardDate date={getDateFromEntries(entries)} />
         <TicketCardEntries entries={entries} />
