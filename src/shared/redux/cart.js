@@ -286,6 +286,7 @@ export const types = {
 
 export const actions = {
   addSightEntries,
+  clearSightEntries,
   deleteSightEntries,
   updateSightEntries,
 };

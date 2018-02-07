@@ -1,7 +1,8 @@
 {
   "buttonLabel": {
-    "ticketsUnavailable": "Wróć do koszyka",
-    "next": "Dalej"
+    "last": "Zamknij",
+    "next": "Dalej",
+    "ticketsUnavailable": "Wróć do koszyka"
   },
   "city": "Miasto",
   "country": "Kraj",

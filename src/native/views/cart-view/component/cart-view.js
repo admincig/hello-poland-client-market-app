@@ -139,6 +139,13 @@ class CartView extends Component {
     actions[methodName] && actions[methodName]();
   };
 
+  handleOrderModalActionButtonPress = (data) => {
+    const { clearOrder, clearSightEntries } = this.props;
+
+    clearOrder();
+    clearSightEntries();
+  };
+
   handleTicketModalActionButtonPress = (sightEntry) => {
     const { updateSightEntries } = this.props;
     const { ticket } = this.state;
@@ -242,6 +249,7 @@ class CartView extends Component {
         />
         {ticketModalVisible && sight && Object.keys(sight).length ?
           <TicketModal
+            agreements={sight.agreements}
             entries={sight.tickets}
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal(modalType.TICKET)}
@@ -258,6 +266,7 @@ class CartView extends Component {
         {orderModalVisible ?
           <OrderModal
             entries={ticketEntries}
+            onActionButtonPress={(data) => this.handleOrderModalActionButtonPress(data)}
             onRequestClose={() => this.closeModal(modalType.ORDER)}
             visible={orderModalVisible}
           />
@@ -270,6 +279,8 @@ class CartView extends Component {
 }
 
 CartView.propTypes = {
+  clearOrder: PropTypes.func.isRequired,
+  clearSightEntries: PropTypes.func.isRequired,
   deleteSightEntries: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func.isRequired,
   fetchSight: PropTypes.func.isRequired,
