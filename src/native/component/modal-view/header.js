@@ -2,7 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import { Body, Header, Left, Right, Title } from 'native-base';
-import Icon from 'react-native-vector-icons/Feather';
+import IconButton from '../../component/icon-button';
+
 import { parseStyles } from './utils';
 
 const styles = StyleSheet.create({
@@ -54,11 +55,11 @@ class ModalHeader extends Component {
         <Right>
           {RightComponent}
           {onClosePress &&
-            <Icon
+            <IconButton
               color='#000'
               onPress={() => this.handleClosePress()}
               name='x'
-              size={20}
+              size={22}
             />
           }
         </Right>

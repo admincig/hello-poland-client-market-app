@@ -118,15 +118,15 @@ class SightTile extends Component {
         {expanded ?
           <CardItem style={styles.actions}>
             <HumongousButton
-              noShadow
-              onPress={() => this.handleBuyTicketPress(id)}
-              text={i18n.buyTicket}
-            />
-            <HumongousButton
               invertColors
               noShadow
               onPress={() => history.push(parseURL(path, { id }))}
               text={i18n.learnMore}
+            />
+            <HumongousButton
+              noShadow
+              onPress={() => this.handleBuyTicketPress(id)}
+              text={i18n.buyTicket}
             />
           </CardItem>
           :

@@ -34,7 +34,7 @@ class OrderModal extends Component {
   state = {
     isDetailsValid: false,
     step: 1,
-    totalSteps: 3,
+    totalSteps: 2,
   };
 
   componentDidMount() {
@@ -161,7 +161,9 @@ class OrderModal extends Component {
     const { onActionButtonPress } = this.props;
     const { data } = this.state;
 
-    onActionButtonPress(data);
+    if (onActionButtonPress) {
+      onActionButtonPress(data);
+    }
 
     this.handleRequestClose();
   };
@@ -171,10 +173,10 @@ class OrderModal extends Component {
     const { orderError } = this.props;
     const step = nextStep - 1;
 
-    if (nextStep > totalSteps) {
-      this.handleActionButtonPress();
-    } else if (step === 2 && orderError) {
+    if (step === 2 && orderError) {
       this.handleRequestClose();
+    } else if (nextStep > totalSteps) {
+      this.handleActionButtonPress();
     } else {
       this.setStep(nextStep);
     }

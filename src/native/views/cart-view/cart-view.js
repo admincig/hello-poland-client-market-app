@@ -2,6 +2,7 @@ import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
+import { actions as orderActions } from '../../../shared/redux/order';
 import {
   actions as cartActions,
   selectors as cartSelectors,
@@ -24,6 +25,8 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    clearOrder: orderActions.clearOrder,
+    clearSightEntries: cartActions.clearSightEntries,
     deleteSightEntries: cartActions.deleteSightEntries,
     fetchRecommended: sightsActions.fetchList,
     fetchSight: sightsActions.fetchItem,

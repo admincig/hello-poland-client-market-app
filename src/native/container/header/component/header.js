@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Body, Header, Left, Right, Title } from 'native-base';
 import { Platform, StyleSheet }from 'react-native';
-import Icon from 'react-native-vector-icons/Feather';
 import BackButton from '../../back-button/back-button';
 import CartButton from '../../../component/cart-button/cart-button';
 
@@ -22,12 +21,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomColor: '#fff',
     height: isAndroid ? 76 : 56,
-    paddingTop: isAndroid ? 26 : 0,
+    paddingTop: isAndroid ? 26 : 10,
   },
   element: {
   },
   icon: {
-    marginLeft: 12,
     shadowOpacity: 0,
   },
   title: {
@@ -55,15 +53,9 @@ class LayoutHeader extends Component {
           <Title style={styles.title}>{title}</Title>
         </Body>
         <Right style={styles.element}>
-          <Icon
-            color='#000'
-            name='filter'
-            size={20}
-            style={styles.icon}
-          />
           <CartButton
             color='#000'
-            size={20}
+            size={22}
             style={styles.icon}
           />
         </Right>

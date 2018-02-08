@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
 import { StyleSheet, TouchableOpacity } from "react-native";
 import { Badge, Text } from 'native-base';
-import Icon from 'react-native-vector-icons/Feather';
+import IconButton from '../../../component/icon-button';
 
 const styles = StyleSheet.create({
   badge: {
@@ -37,8 +37,9 @@ class CartButton extends Component {
       <Link
         component={TouchableOpacity}
         to={path}
+        activeOpacity={1}
       >
-        <Icon
+        <IconButton
           name='shopping-cart'
           {...rest}
         />

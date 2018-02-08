@@ -3,6 +3,7 @@ import AccountLoginView from './account-login-view/account-login-view';
 import CartView from './cart-view/cart-view';
 import SightsList from './sights-list/sights-list';
 import SightsView from './sights-view/sights-view';
+import TicketsList from './tickets-list/tickets-list';
 
 export default {
   AccountLoginView,
@@ -10,4 +11,5 @@ export default {
   CartView,
   SightsList,
   SightsView,
+  TicketsList,
 };
