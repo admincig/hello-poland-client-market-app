@@ -2,8 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Card, CardItem, Left, Right, Text } from 'native-base';
-import Icon from 'react-native-vector-icons/Feather';
 import _isNumber from 'lodash/isNumber';
+import IconButton from '../../component/icon-button';
 import { priceToString } from '../../../shared/utils/price';
 import i18n from './i18n/pl';
 
@@ -120,15 +120,15 @@ class Picker extends Component {
         </View>
         <View style={styles.border} />
         <View style={styles.buttons} >
-          <Icon
-            color='#c1c1c1'
+          <IconButton
+            color={variables.primaryColor}
             name='minus-circle'
             onPress={() => this.handleQuantityDecrease(entry.id, entry.quantity)}
             size={28}
             style={styles.icon}
           />
           <Text style={styles.quantity} >{entry.quantity || 0}</Text>
-          <Icon
+          <IconButton
             color={variables.primaryColor}
             name='plus-circle'
             onPress={() => this.handleQuantityIncrease(entry.id, entry.quantity)}

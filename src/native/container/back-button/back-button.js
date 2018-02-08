@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'react-router-native';
-import Icon from 'react-native-vector-icons/Feather';
+import IconButton from '../../component/icon-button';
 
 // store reference for comparison
-onPressDefault = () => {};
+const onPressDefault = () => {};
 
 class BackButton extends Component {
   handlePress = () => {
@@ -21,7 +21,7 @@ class BackButton extends Component {
     const { color, size } = this.props;
 
     return (
-      <Icon
+      <IconButton
         color={color}
         onPress={() => this.handlePress()}
         name='arrow-left'
