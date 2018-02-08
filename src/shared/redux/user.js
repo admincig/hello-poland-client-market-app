@@ -3,23 +3,43 @@ import { createLogic } from 'redux-logic';
 export const name = 'user';
 const prefix = `shared/${name}/`;
 
+
 /*
  * TYPES
  */
 
+const ERROR_UNAUTHORIZED = `${prefix}ERROR_UNAUTHORIZED`;
 const FETCH_USER = `${prefix}FETCH_USER`;
 const FETCH_USER_CANCEL = `${prefix}FETCH_USER_CANCEL`;
 const FETCH_USER_FAILURE = `${prefix}FETCH_USER_FAILURE`;
 const FETCH_USER_SUCCESS = `${prefix}FETCH_USER_SUCCESS`;
 const LOGIN = `${prefix}LOGIN`;
+const LOGIN_FAILURE = `${prefix}LOGIN_FAILURE`;
 const LOGIN_SUCCESS = `${prefix}LOGIN_SUCCESS`;
 const LOGOUT = `${prefix}LOGOUT`;
 const LOGOUT_SUCCESS = `${prefix}LOGOUT_SUCCESS`;
+
+export const types = {
+  ERROR_UNAUTHORIZED,
+  FETCH_USER,
+  FETCH_USER_CANCEL,
+  FETCH_USER_FAILURE,
+  FETCH_USER_SUCCESS,
+  LOGIN,
+  LOGIN_FAILURE,
+  LOGIN_SUCCESS,
+  LOGOUT_SUCCESS,
+  LOGOUT,
+};
 
 
 /*
  * ACTIONS
  */
+
+const errorUnauthorized = () => ({
+  type: ERROR_UNAUTHORIZED,
+});
 
 const fetchUser = () => ({
   type: FETCH_USER,
@@ -52,6 +72,11 @@ const login = (data, options) => ({
   },
 });
 
+const loginFailure = data => ({
+  type: LOGIN_FAILURE,
+  data,
+});
+
 const loginSuccess = data => ({
   type: LOGIN_SUCCESS,
   data,
@@ -69,6 +94,36 @@ const logout = options => ({
 const logoutSuccess = () => ({
   type: LOGOUT_SUCCESS,
 });
+
+export const actions = {
+  errorUnauthorized,
+  fetchUser,
+  fetchUserCancel,
+  fetchUserFailure,
+  fetchUserSuccess,
+  login,
+  loginFailure,
+  loginSuccess,
+  logout,
+  logoutSuccess,
+};
+
+
+/*
+ * SELECTORS
+ */
+
+const getState = state => state[name];
+
+const getUser = state => getState(state).user;
+
+const isAuthenticated = state => getState(state).isAuthenticated;
+
+export const selectors = {
+  getState,
+  getUser,
+  isAuthenticated,
+};
 
 
 /*
@@ -101,6 +156,8 @@ const reducer = (state = initialState, action) => {
   return (actions[action.type] && actions[action.type]()) || state;
 };
 
+export default reducer;
+
 
 /*
  * LOGIC
@@ -121,7 +178,7 @@ const fetchUserLogic = createLogic({
   },
 });
 
-const fetchUserOnLogoutLogic = createLogic({
+const fetchUserOnLoginLogic = createLogic({
   type: [
     LOGIN_SUCCESS,
   ],
@@ -163,54 +220,29 @@ const logoutLogic = createLogic({
   },
 });
 
+const unauthorizedLogic = createLogic({
+  type: [
+    ERROR_UNAUTHORIZED,
+  ],
+  process({ getState }, dispatch, done) {
+    const state = getState();
+    const isUserAuthenticated = isAuthenticated(state);
 
-/*
- * SELECTORS
- */
-const getState = state => state[name];
-
-const getUser = state => getState(state).user;
-
-const isAuthenticated = state => getState(state).isAuthenticated;
-
-
-/*
- * EXPORTS
- */
-
-export default reducer;
-
-export const types = {
-  FETCH_USER,
-  FETCH_USER_CANCEL,
-  FETCH_USER_FAILURE,
-  FETCH_USER_SUCCESS,
-  LOGIN,
-  LOGIN_SUCCESS,
-  LOGOUT_SUCCESS,
-  LOGOUT,
-};
-
-export const actions = {
-  fetchUser,
-  fetchUserCancel,
-  fetchUserFailure,
-  fetchUserSuccess,
-  login,
-  loginSuccess,
-  logout,
-  logoutSuccess,
-};
+    // TODO: internal logout?
+    // if user is not authenticated on the server it could return 401 error.
+    // adding internal logout would ensure, that there's no user data left.
+    if (isUserAuthenticated) {
+      dispatch(LOGOUT);
+    }
+    done();
+  },
+});
 
 export const logic = {
   fetchUserLogic,
-  fetchUserOnLogoutLogic,
+  fetchUserOnLoginLogic,
   loginLogic,
   logoutLogic,
+  unauthorizedLogic,
 };
 
-export const selectors = {
-  getState,
-  getUser,
-  isAuthenticated,
-};

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { actions } from '../redux/user';
+import { actions as userActions } from '../redux/user';
 
 export const createCancellableRequest = httpClient => (options, cancelled$) => {
   if (!cancelled$) {
@@ -47,7 +47,7 @@ export default function createHttpClient(store, config = {}) {
       const { response: { data, status }} = error;
       // Do something with response error
       if (status === 401) {
-        store.dispatch(actions.logoutSuccess());
+        store.dispatch(userActions.errorUnauthorized());
         // eslint-disable-next-line no-console
         console.log(`[HTTPClient] - ${status} - Session expired.`, data);
       }

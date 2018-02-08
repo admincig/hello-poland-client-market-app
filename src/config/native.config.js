@@ -15,6 +15,10 @@ if (__DEV__) {
 
   app.host = host;
   app.http.baseURL = `${host}/api/v1`;
+
+  app.google.auth.androidClientId = '876214520825-se50aq1jerrri6m50eieijobbs9ji4ij.apps.googleusercontent.com';
+  app.google.auth.iosClientId = '876214520825-8q9p0e30b9t3c3h3i6dl5pp3emjegfr9.apps.googleusercontent.com';
+  app.google.auth.webClientId = '876214520825-1um0o7pplgtvifrrju5g21l3aknnckkh.apps.googleusercontent.com';
 }
 
 export default {
