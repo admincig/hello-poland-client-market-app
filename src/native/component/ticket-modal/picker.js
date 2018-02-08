@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Card, CardItem, Left, Right, Text } from 'native-base';
 import _isNumber from 'lodash/isNumber';
 import IconButton from '../../component/icon-button';
+import SystemMessage from '../../component/error-message';
 import { priceToString } from '../../../shared/utils/price';
 import i18n from './i18n/pl';
 
@@ -105,6 +106,10 @@ class Picker extends Component {
     }
   };
 
+  hasSelectedEntries = (entries) => {
+    return entries.some(({ quantity }) => quantity && quantity > 0);
+  };
+
   renderEntry = (entry) => (
     <Card
       key={entry.id}
@@ -143,12 +148,22 @@ class Picker extends Component {
   render() {
     const { entries } = this.props;
     const totalPrice = this.calculateTotalPrice(entries);
+    const hasSelectedEntries = this.hasSelectedEntries(entries);
 
     return (
       <View>
         {entries.length
           ? entries.map((entry) => this.renderEntry(entry))
           : null
+        }
+        {!hasSelectedEntries ?
+          <SystemMessage
+            error
+            text={i18n.selectTicket}
+            style={{ paddingHorizontal: variables.padding }}
+          />
+          :
+          null
         }
         <View
           style={[
