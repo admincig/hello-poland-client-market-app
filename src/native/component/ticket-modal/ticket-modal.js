@@ -7,7 +7,7 @@ import 'moment/locale/pl';
 import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
 import HumongousButton from '../humongous-button';
 import BackButton from '../../container/back-button/back-button';
-import SystemMessage from '../../component/error-message';
+import ValidationMessage from '../validation-message';
 import Agreements from './agreements';
 import Calendar from './calendar';
 import Details from './details';
@@ -288,7 +288,7 @@ export default class TicketSelectModal extends Component {
             null
           }
           {step === totalSteps && !this.hasCheckedAgreements(checkedAgreements) ?
-            <SystemMessage
+            <ValidationMessage
               error
               text={i18n.chceckAgreements}
               style={{ paddingHorizontal: variables.padding }}

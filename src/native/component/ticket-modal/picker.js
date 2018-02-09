@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Card, CardItem, Left, Right, Text } from 'native-base';
 import _isNumber from 'lodash/isNumber';
 import IconButton from '../../component/icon-button';
-import SystemMessage from '../../component/error-message';
+import ValidationMessage from '../validation-message';
 import { priceToString } from '../../../shared/utils/price';
 import i18n from './i18n/pl';
 
@@ -157,7 +157,7 @@ class Picker extends Component {
           : null
         }
         {!hasSelectedEntries ?
-          <SystemMessage
+          <ValidationMessage
             error
             text={i18n.selectTicket}
             style={{ paddingHorizontal: variables.padding }}

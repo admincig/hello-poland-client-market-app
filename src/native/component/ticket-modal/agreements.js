@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from 'native-base';
 import Agreement from '../agreement';
 import Hyperlink from '../hyperlink';
-import SystemMessage from '../error-message';
 
 const styles = StyleSheet.create({
   container: {

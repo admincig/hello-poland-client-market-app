@@ -28,7 +28,7 @@ function getMessageType(props) {
   return type || '';
 }
 
-const SystemMessage = ({ children, style, text, ...rest }) => {
+const ValidationMessage = ({ children, style, text, ...rest }) => {
   const messageType = getMessageType(rest);
 
   return (
@@ -38,14 +38,14 @@ const SystemMessage = ({ children, style, text, ...rest }) => {
   );
 };
 
-SystemMessage.propTypes = {
+ValidationMessage.propTypes = {
   error: PropTypes.bool,
   text: PropTypes.string,
 };
 
-SystemMessage.defaultProps = {
+ValidationMessage.defaultProps = {
   error: false,
   text: '',
 };
 
-export default SystemMessage;
+export default ValidationMessage;

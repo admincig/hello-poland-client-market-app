@@ -5,15 +5,9 @@ import { Form, Input, Item, Label, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
+import ValidationMessage from '../../../../component/validation-message';
 
 const styles = StyleSheet.create({
-  error: {
-    color: '#f92c4f',
-    fontFamily: 'OpenSans',
-    fontSize: 12,
-    height: 17,
-    textAlign: 'right',
-  },
   item: {
     backgroundColor: '#fff',
     borderRadius: 4,
@@ -107,6 +101,7 @@ class OrderDetails extends Component {
 
   getFormItem = ({ key, value }) => {
     const { [key]: validation } = this.state;
+    const validationMessage = validation && validation.messages[0] || '';
 
     return (
       <View
@@ -123,9 +118,7 @@ class OrderDetails extends Component {
             value={value}
           />
         </Item>
-        <Text style={styles.error}>
-          {validation && validation.messages[0]}
-        </Text>
+        <ValidationMessage error text={validationMessage} />
       </View>
     );
   };
