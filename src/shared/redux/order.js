@@ -140,7 +140,7 @@ const sendOrderLogic = createLogic({
     const { data, status } = await httpClient.cancellable(payload, cancelled$);
 
     if (status === 200) {
-      return sendOrderSuccess(data)
+      return sendOrderSuccess(data);
     }
 
     return sendOrderFailure({ data, status });
