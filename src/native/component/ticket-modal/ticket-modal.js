@@ -291,7 +291,7 @@ export default class TicketSelectModal extends Component {
             <ValidationMessage
               error
               text={i18n.chceckAgreements}
-              style={{ paddingHorizontal: variables.padding }}
+              style={{ paddingHorizontal: 12 }}
             />
             :
             null

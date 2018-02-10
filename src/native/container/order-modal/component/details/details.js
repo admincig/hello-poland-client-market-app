@@ -68,15 +68,15 @@ const constraints = {
 class OrderDetails extends Component {
   state = {
     email: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
     firstName: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
     lastName: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
   };
