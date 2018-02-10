@@ -35,7 +35,6 @@ export default function createHttpClient(store, config = {}) {
         return response;
       },
       (error) => {
-        console.log(1);
         console.log(`[Response]`, error);
         return Promise.reject(error);
       },

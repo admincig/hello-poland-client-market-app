@@ -21,7 +21,6 @@ class OrderAvailability extends Component {
       hash,
     } = this.props;
 
-    console.log(5);
     if (!error && !hash) {
       return <Loader />;
     }

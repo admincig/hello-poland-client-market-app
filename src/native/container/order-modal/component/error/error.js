@@ -27,7 +27,6 @@ const styles = StyleSheet.create({
 const OrderError = ({ error }) => {
   const { status } = error;
 
-  console.log(6);
   return (
     <Content contentContainerStyle={styles.content} >
       <Image

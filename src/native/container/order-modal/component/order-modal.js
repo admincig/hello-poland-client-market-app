@@ -140,7 +140,6 @@ class OrderModal extends Component {
           sendOrder,
         } = this.props;
 
-        console.log(4);
         Component = (
           <OrderAvailability
             error={orderError}
