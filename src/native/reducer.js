@@ -4,8 +4,8 @@ import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
 import order, { name as orderName } from '../shared/redux/order';
 import sights, { name as sightsName } from '../shared/redux/sights';
+import tickets, { name as ticketsName } from '../shared/redux/tickets';
 import user, { name as userName } from '../shared/redux/user';
-import unauthorized, { name as unauthorizedName } from '../shared/redux/unauthorized';
 
 const reducer = combineReducers({
   [cartName]: cart,
@@ -13,8 +13,8 @@ const reducer = combineReducers({
   [headerName]: header,
   [orderName]: order,
   [sightsName]: sights,
+  [ticketsName]: tickets,
   [userName]: user,
-  [unauthorizedName]: unauthorized,
 });
 
 export default reducer;
