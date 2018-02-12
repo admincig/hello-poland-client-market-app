@@ -1,19 +1,13 @@
-import React, { Component } from 'react'
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Form, Input, Item, Label, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
+import ValidationMessage from '../../../../component/validation-message';
 
 const styles = StyleSheet.create({
-  error: {
-    color: '#f92c4f',
-    fontFamily: 'OpenSans',
-    fontSize: 12,
-    height: 17,
-    textAlign: 'right',
-  },
   item: {
     backgroundColor: '#fff',
     borderRadius: 4,
@@ -74,15 +68,15 @@ const constraints = {
 class OrderDetails extends Component {
   state = {
     email: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
     firstName: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
     lastName: {
-      messages: [],
+      messages: [requiredConstr.required.message],
       valid: false,
     },
   };
@@ -93,20 +87,19 @@ class OrderDetails extends Component {
     this.mapDetailsToState(details);
   }
 
-  componentDidUpdate(prevProps, prevState) {
-    const state = this.state;
+  componentDidUpdate(prevProps) {
     const { details } = this.props;
     const { details: prevDetails } = prevProps;
 
     if (!_isEqual(details, prevDetails)) {
       this.mapDetailsToState(details);
-    } else if (!_isEqual(state, prevState)) {
-      this.handleValidate(this.state);
     }
   }
 
   getFormItem = ({ key, value }) => {
     const { [key]: validation } = this.state;
+    const { onChangeText } = this.props;
+    const validationMessage = validation && validation.messages[0] || '';
 
     return (
       <View
@@ -119,28 +112,26 @@ class OrderDetails extends Component {
           regular
         >
           <Input
-            onChangeText={(nextValue) => this.handleChangeText(key, nextValue)}
+            onChangeText={(nextValue) => this.handleChangeText(key, nextValue, onChangeText)}
             value={value}
           />
         </Item>
-        <Text style={styles.error}>
-          {validation && validation.messages[0]}
-        </Text>
+        <ValidationMessage error text={validationMessage} />
       </View>
     );
   };
 
-  handleChangeText = (key, value) => {
-    const { onChangeText } = this.props;
-
+  handleChangeText = (key, value, callback) => {
     this.revalidate(key, value, constraints[key]);
 
-    onChangeText({ [key]: value });
+    if (callback) {
+      callback({ [key]: value });
+    }
   };
 
   handleValidate = (state) => {
     const { onValidate } = this.props;
-    const isValid = Object.values(state).every((prop) => prop.valid === true);
+    const isValid = Object.values(state).every(({ valid }) => valid === true);
 
     onValidate(isValid);
   };
@@ -154,11 +145,14 @@ class OrderDetails extends Component {
   };
 
   revalidate = (key, value, constraints) => {
+    const prevResult = this.state[key];
     const result = validate(value, constraints);
 
-    this.setState({
-      [key]: result,
-    });
+    if (!_isEqual(prevResult, result)) {
+      this.setState({
+        [key]: result,
+      }, () => this.handleValidate(this.state));
+    }
   };
 
   render() {

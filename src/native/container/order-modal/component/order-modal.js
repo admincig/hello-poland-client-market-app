@@ -80,29 +80,16 @@ class OrderModal extends Component {
   getDetailsFromUser = (user) => {
     const {
       email,
-      // firstName,
-      // lastName,
+      firstName,
+      lastName,
       location,
-      name,
       phone,
     } = user;
 
     const {
       city,
-      country
+      country,
     } = location || {};
-
-    let { firstName, lastName } = user;
-
-    // TODO: this logic should be removed after changes made to the API
-    if (!firstName && !lastName && name) {
-      const nameArray = name.split(' ');
-
-      if (nameArray.length === 2) {
-        firstName = nameArray[0];
-        lastName = nameArray[1];
-      }
-    }
 
     return {
       city,
@@ -127,7 +114,9 @@ class OrderModal extends Component {
           <OrderDetails
             details={details}
             onChangeText={(data) => this.setDetails(data)}
-            onValidate={(isValid) => this.handleDetailsValidation(isValid)}
+            onValidate={(isValid) => {
+              this.handleDetailsValidation(isValid)
+            }}
           />
         );
 
