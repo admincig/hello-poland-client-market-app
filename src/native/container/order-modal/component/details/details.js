@@ -133,7 +133,6 @@ class OrderDetails extends Component {
     const { onValidate } = this.props;
     const isValid = Object.values(state).every(({ valid }) => valid === true);
 
-    debugger;
     onValidate(isValid);
   };
 
@@ -149,9 +148,11 @@ class OrderDetails extends Component {
     const prevResult = this.state[key];
     const result = validate(value, constraints);
 
-    this.setState({
-      [key]: result,
-    });
+    if (!_isEqual(prevResult, result)) {
+      this.setState({
+        [key]: result,
+      }, () => this.handleValidate(this.state));
+    }
   };
 
   render() {
