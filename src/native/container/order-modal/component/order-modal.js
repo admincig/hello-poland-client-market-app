@@ -108,11 +108,15 @@ class OrderModal extends Component {
 
     switch (step) {
       case 1:
-        const { order: { details } } = this.props;
+        const {
+          isAuthenticated,
+          order: { details }
+        } = this.props;
 
         Component = (
           <OrderDetails
             details={details}
+            hasLoginHelper={!isAuthenticated}
             onChangeText={(data) => this.setDetails(data)}
             onValidate={(isValid) => {
               this.handleDetailsValidation(isValid)

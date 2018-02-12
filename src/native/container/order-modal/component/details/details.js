@@ -157,11 +157,17 @@ class OrderDetails extends Component {
   };
 
   render() {
-    const { details } = this.props;
+    const {
+      details,
+      hasLoginHelper,
+    } = this.props;
 
     return (
       <Form>
-        <LoginHelper />
+        {hasLoginHelper
+          ? <LoginHelper />
+          : null
+        }
         {fields.map((key) => {
           const value = details[key];
 
@@ -174,11 +180,13 @@ class OrderDetails extends Component {
 
 OrderDetails.propTypes = {
   details: PropTypes.shape({}),
+  hasLoginHelper: PropTypes.bool,
   onValidate: PropTypes.func,
 };
 
 OrderDetails.defaultProps = {
   details: {},
+  hasLoginHelper: false,
   onValidate: () => {},
 };
 
