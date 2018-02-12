@@ -18,8 +18,11 @@ const IconButton = ({
       <IconComponent
         {...rest}
         style={[
-          style,
-          { padding: 4 }
+          {
+            paddingHorizontal: 4,
+            paddingVertical: 4,
+          },
+          style
         ]}
       />
     </TouchableComponent>

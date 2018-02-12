@@ -1,9 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Container, Content, DeckSwiper, Text } from 'native-base';
+import { Container, Content, Text } from 'native-base';
 import TicketCard from './ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
+import CardSwipe from '../../../component/card-swipe';
 import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import OrderModal from '../../../container/order-modal/order-modal';
 import HumongousButton from "../../../component/humongous-button";
@@ -25,7 +26,7 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: 1.5 * variables.padding,
     paddingHorizontal: variables.padding,
-    paddingBottom: 730,
+    paddingBottom: 80,
   },
   emptyCart: {
     paddingVertical: 20,
@@ -38,6 +39,7 @@ const styles = StyleSheet.create({
     color: variables.secondaryColor,
     fontFamily: variables.secondaryFont,
     fontSize: 32,
+    lineHeight: 38,
   },
   summary: {
     flexDirection: 'row',
@@ -229,8 +231,8 @@ class CartView extends Component {
 
           <Text style={styles.recommended} >{i18n.recommended}</Text>
             {recommended.length ?
-              <DeckSwiper
-                style={{flex: 1}}
+              <CardSwipe
+                // style={{flex: 1}}
                 dataSource={recommended}
                 renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
                 renderItem={(sight) => {

@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-native';
+import { withRouter } from 'react-router-native';
 import { StyleSheet, TouchableOpacity } from "react-native";
 import { Badge, Text } from 'native-base';
 import IconButton from '../../../component/icon-button';
@@ -29,18 +29,24 @@ class CartButton extends Component {
 
   getNormalizedQuantity = (quantity) => quantity > 9 ? '*' : quantity;
 
+  handleButtonPress = (path) => {
+    const { history } = this.props;
+
+    history.push(path);
+  };
+
   render() {
     const { quantity, viewConfig, ...rest } = this.props;
     const path = this.getCartLink(viewConfig, quantity);
 
     return (
-      <Link
-        component={TouchableOpacity}
-        to={path}
+      <TouchableOpacity
         activeOpacity={1}
+        onPress={() => this.handleButtonPress(path)}
       >
         <IconButton
           name='shopping-cart'
+          onPress={() => this.handleButtonPress(path)}
           {...rest}
         />
         {quantity ?
@@ -55,7 +61,7 @@ class CartButton extends Component {
           :
           null
         }
-      </Link>
+      </TouchableOpacity>
     );
   }
 }
@@ -69,4 +75,4 @@ CartButton.defaultProps = {
   quantity: 0,
 };
 
-export default CartButton;
+export default withRouter(CartButton);
