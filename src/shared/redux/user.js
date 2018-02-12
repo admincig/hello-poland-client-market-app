@@ -195,9 +195,9 @@ const loginLogic = createLogic({
     LOGIN,
   ],
   async process({ action: { payload }, httpClient }) {
-    const { status } = await httpClient(payload);
+    const axios = await httpClient(payload);
 
-    if (status === 200 || status === 204) {
+    if (axios.status === 200 || status === 204) {
       return loginSuccess();
     }
 

@@ -7,6 +7,7 @@ import 'moment/locale/pl';
 import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
 import HumongousButton from '../humongous-button';
 import BackButton from '../../container/back-button/back-button';
+import ValidationMessage from '../validation-message';
 import Agreements from './agreements';
 import Calendar from './calendar';
 import Details from './details';
@@ -194,6 +195,10 @@ export default class TicketSelectModal extends Component {
     });
   };
 
+  hasCheckedAgreements = (agreements) => agreements.every(({ value }) => value === true);
+
+  hasSelectedTickets = (entries) => entries.some(({ quantity }) => quantity > 0);
+
   isActionButtonDisabled = () => {
     const {
       agreements,
@@ -203,8 +208,8 @@ export default class TicketSelectModal extends Component {
     } = this.state;
 
     const isLastStep = step === totalSteps;
-    const hasCheckedAgreements = agreements.every(({ value }) => value === true);
-    const hasSelectedTickets = entries.some(({ quantity }) => quantity > 0);
+    const hasCheckedAgreements = this.hasCheckedAgreements(agreements);
+    const hasSelectedTickets = this.hasSelectedTickets(entries);
 
     return isLastStep && !(hasCheckedAgreements && hasSelectedTickets);
   };
@@ -243,6 +248,7 @@ export default class TicketSelectModal extends Component {
     } = this.props;
 
     const {
+      agreements: checkedAgreements,
       data: { entries },
       step,
       totalSteps,
@@ -277,6 +283,15 @@ export default class TicketSelectModal extends Component {
             <Agreements
               items={agreements}
               onChange={(key, value) => this.handleAgreementChange({ key, value })}
+            />
+            :
+            null
+          }
+          {step === totalSteps && !this.hasCheckedAgreements(checkedAgreements) ?
+            <ValidationMessage
+              error
+              text={i18n.chceckAgreements}
+              style={{ paddingHorizontal: 12 }}
             />
             :
             null
