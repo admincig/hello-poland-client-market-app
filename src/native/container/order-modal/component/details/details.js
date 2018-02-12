@@ -93,15 +93,12 @@ class OrderDetails extends Component {
     this.mapDetailsToState(details);
   }
 
-  componentDidUpdate(prevProps, prevState) {
-    const state = this.state;
+  componentDidUpdate(prevProps) {
     const { details } = this.props;
     const { details: prevDetails } = prevProps;
 
     if (!_isEqual(details, prevDetails)) {
       this.mapDetailsToState(details);
-    } else if (!_isEqual(state, prevState)) {
-      // this.handleValidate(this.state);
     }
   }
 
@@ -156,9 +153,12 @@ class OrderDetails extends Component {
   };
 
   revalidate = (key, value, constraints) => {
+    const prevResult = this.state[key];
     const result = validate(value, constraints);
 
-    this.setState({ [key]: result });
+    this.setState({
+      [key]: result,
+    });
   };
 
   render() {

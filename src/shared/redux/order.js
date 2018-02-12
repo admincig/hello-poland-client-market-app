@@ -41,9 +41,10 @@ const sendOrderCancel = () => ({
   type: SEND_ORDER_CANCEL,
 });
 
-const sendOrderFailure = data => ({
+const sendOrderFailure = (data, status) => ({
   type: SEND_ORDER_FAILURE,
   data,
+  status,
 });
 
 const sendOrderSuccess = data => ({
@@ -78,23 +79,19 @@ function reducer(state = initialState, action) {
     [CLEAR_ORDER]: () => ({
       ...initialState,
     }),
-    [SEND_ORDER_FAILURE]: () => {
-      return {
-        ...state,
-        error: {
-          ...action.data.data,
-          status: action.data.status,
-        },
-        hash: null,
-      };
-    },
-    [SEND_ORDER_SUCCESS]: () => {
-      return {
-        ...state,
-        error: null,
-        orderHash: action.data.hash,
-      };
-    },
+    [SEND_ORDER_FAILURE]: () => ({
+      ...state,
+      error: {
+        ...action.data,
+        status: action.status,
+      },
+      hash: null,
+    }),
+    [SEND_ORDER_SUCCESS]: () => ({
+      ...state,
+      error: null,
+      orderHash: action.data.hash,
+    }),
     [UPDATE_DETAILS]: () => ({
       ...state,
       details: {
@@ -136,14 +133,10 @@ const sendOrderLogic = createLogic({
     SEND_ORDER_CANCEL,
   ],
   latest: true,
-  async process({ action: { payload }, httpClient, cancelled$ }) {
-    const { data, status } = await httpClient.cancellable(payload, cancelled$);
-
-    if (status === 200) {
-      return sendOrderSuccess(data)
-    }
-
-    return sendOrderFailure({ data, status });
+  process({ action: { payload }, httpClient, cancelled$ }) {
+    return httpClient.cancellable(payload, cancelled$)
+      .then(({ data }) => sendOrderSuccess(data))
+      .catch(({ response: { data, status } }) => sendOrderFailure(data, status));
   },
 });
 

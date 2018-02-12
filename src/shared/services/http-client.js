@@ -38,7 +38,7 @@ export default function createHttpClient(store, config = {}) {
         console.log(`[Response]`, error);
         return Promise.reject(error);
       },
-    )
+    );
   }
 
   axios.interceptors.response.use(
