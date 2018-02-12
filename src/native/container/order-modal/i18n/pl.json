@@ -15,7 +15,9 @@
   },
   "firstName": "Imię",
   "lastName": "Nazwisko",
+  "login": "Zaloguj się",
   "phone": "Numer telefonu",
+  "pleaseLogin": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
   "stepTitle": {
     "1": "Dane kontaktowe",
     "2": "Dostępność biletów"

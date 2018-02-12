@@ -1,10 +1,11 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Form, Input, Item, Label, Text } from 'native-base';
+import { Button, Form, Input, Item, Label, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
+import LoginHelper from './login';
 
 const styles = StyleSheet.create({
   error: {
@@ -166,6 +167,7 @@ class OrderDetails extends Component {
 
     return (
       <Form>
+        <LoginHelper />
         {fields.map((key) => {
           const value = details[key];
 
