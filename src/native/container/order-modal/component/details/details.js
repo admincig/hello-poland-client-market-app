@@ -1,10 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Form, Input, Item, Label, Text } from 'native-base';
+import { Button, Form, Input, Item, Label, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
+import LoginHelper from './login';
 import ValidationMessage from '../../../../component/validation-message';
 
 const styles = StyleSheet.create({
@@ -156,10 +157,17 @@ class OrderDetails extends Component {
   };
 
   render() {
-    const { details } = this.props;
+    const {
+      details,
+      hasLoginHelper,
+    } = this.props;
 
     return (
       <Form>
+        {hasLoginHelper
+          ? <LoginHelper />
+          : null
+        }
         {fields.map((key) => {
           const value = details[key];
 
@@ -172,11 +180,13 @@ class OrderDetails extends Component {
 
 OrderDetails.propTypes = {
   details: PropTypes.shape({}),
+  hasLoginHelper: PropTypes.bool,
   onValidate: PropTypes.func,
 };
 
 OrderDetails.defaultProps = {
   details: {},
+  hasLoginHelper: false,
   onValidate: () => {},
 };
 
