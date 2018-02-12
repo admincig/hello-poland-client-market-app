@@ -68,6 +68,7 @@ const mock = [
  * TYPES
  */
 
+const CLEAR_TICKETS = `${prefix}CLEAR_TICKETS`
 const DELETE_TICKET = `${prefix}DELETE_TICKET`;
 const DELETE_TICKET_CANCEL = `${prefix}DELETE_TICKET_CANCEL`;
 const DELETE_TICKET_FAILURE = `${prefix}DELETE_TICKET_FAILURE`;
@@ -78,6 +79,7 @@ const FETCH_TICKETS_FAILURE = `${prefix}FETCH_TICKETS_FAILURE`;
 const FETCH_TICKETS_SUCCESS = `${prefix}FETCH_TICKETS_SUCCESS`;
 
 export const types = {
+  CLEAR_TICKETS,
   DELETE_TICKET,
   DELETE_TICKET_CANCEL,
   DELETE_TICKET_FAILURE,
@@ -91,6 +93,10 @@ export const types = {
 /*
  * ACTIONS
  */
+
+const clearTickets = () => ({
+  type: CLEAR_TICKETS,
+});
 
 const deleteTicket = data => ({
   type: DELETE_TICKET,
@@ -139,6 +145,7 @@ const fetchTicketsSuccess = data => ({
 });
 
 export const actions = {
+  clearTickets,
   deleteTicket,
   deleteTicketCancel,
   deleteTicketFailure,
@@ -195,6 +202,15 @@ export const selectors = {
  * LOGIC
  */
 
+const clearTicketsLogic = createLogic({
+  type: [
+    userTypes.LOGOUT_SUCCESS,
+  ],
+  process() {
+    return clearTickets();
+  },
+});
+
 const deleteTicketEntriesLogic = createLogic({
   type: [
     DELETE_TICKET,
@@ -231,6 +247,7 @@ const fetchTicketsLogic = createLogic({
 });
 
 export const logic = {
+  clearTicketsLogic,
   deleteTicketEntriesLogic,
   fetchTicketsLogic,
 };
@@ -247,6 +264,9 @@ const initialState = {
 
 const reducer = (state = initialState, action) => {
   const actions = {
+    [CLEAR_TICKETS]: () => ({
+      ...initialState,
+    }),
     [FETCH_TICKETS_SUCCESS]: () => ({
       ...state,
       tickets: action.data,
