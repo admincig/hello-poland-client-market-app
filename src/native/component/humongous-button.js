@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   },
   disabled: {
     backgroundColor: '#b5b5b5',
+    shadowColor: 'rgba(181, 181, 181, 0.35)',
   },
   floated: {
     position: 'absolute',
@@ -85,10 +86,10 @@ class HumongousButton extends Component {
         disabled={disabled}
         style={[
           styles.container,
-          disabled ? styles.disabled : null,
           float ? styles.floated : styles.stretched,
           noShadow ? styles.noShadow : styles.shadow,
           invertColors ? styles.invertedContainer : null,
+          disabled ? styles.disabled : null,
           ...this.parseStyles(style),
         ]}
         {...rest}

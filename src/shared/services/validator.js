@@ -1,5 +1,5 @@
 const hasValue = (value) => {
-  return value != null && value.toString().length;
+  return !!(value != null && value.toString().length);
 };
 
 export default function validate(value, constraints = {}) {
