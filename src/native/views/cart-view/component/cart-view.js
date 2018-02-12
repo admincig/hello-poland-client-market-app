@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Container, Content, Text } from 'native-base';
-import TicketCard from './ticket-card/ticket-card';
+import TicketCard from '../../../component/ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
 import CardSwipe from '../../../component/card-swipe';
 import TicketModal from '../../../component/ticket-modal/ticket-modal';
@@ -60,6 +60,21 @@ const modalType = {
   ORDER: 'ORDER',
   TICKET: 'TICKET'
 };
+
+const ACTIONS = [
+  {
+    text: i18n.menuOptions.UPDATE,
+    type: 'UPDATE',
+  },
+  {
+    text: i18n.menuOptions.DELETE,
+    type: 'DELETE',
+  },
+  {
+    text: i18n.menuOptions.CANCEL,
+    type: 'CANCEL',
+  },
+];
 
 class CartView extends Component {
   state = {
@@ -205,6 +220,7 @@ class CartView extends Component {
           {tickets.length ?
             tickets.map((ticket, index) => (
               <TicketCard
+                actions={ACTIONS}
                 key={index}
                 onActionPress={(action) => this.handleTicketCardActionPress(action, ticket)}
                 ticket={ticket}
