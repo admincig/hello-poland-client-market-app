@@ -1,9 +1,67 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
 import { types as userTypes } from './user';
+import ticketsCommons from './commons/tickets.commons';
 
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
+
+const mock = [
+  {
+    "id":1,
+    "name":"Kolejkowo",
+    "city":"Wrocław",
+    "entries":[
+      {
+        "id":1,
+        "name":"Normalny",
+        "numbers":[
+          1234
+        ],
+        "date":"2018-01-30T01:00:00+01:00",
+        "quantity":5,
+        "price":500,
+      },
+      {
+        "id":1,
+        "name":"Normalny",
+        "numbers":[
+          1234
+        ],
+        "date":"2018-01-31T01:00:00+01:00",
+        "quantity":1,
+        "price":500,
+      }
+    ]
+  },
+  {
+    "id":2,
+    "name":"ZOO Wrocław",
+    "city":"Wrocław",
+    "entries":[
+      {
+        "id":2,
+        "name":"Normalny",
+        "numbers":[
+          1234
+        ],
+        "date":"2018-01-31T01:00:00+01:00",
+        "quantity":4,
+        "price":500,
+      },
+      {
+        "id":3,
+        "name":"Ulgowy",
+        "numbers":[
+          1234
+        ],
+        "date":"2018-01-31T01:00:00+01:00",
+        "quantity":2,
+        "price":500,
+      }
+    ]
+  }
+];
 
 
 /*
@@ -95,6 +153,13 @@ export const actions = {
  * SELECTORS
  */
 
+/**
+ * Returns state
+ *
+ * @method
+ * @param {object} state
+ * @return {object}
+ */
 const getState = state => state[name];
 
 const getTicketByEntryId = (state, entryId) => {
@@ -106,10 +171,14 @@ const getTicketByEntryId = (state, entryId) => {
 const getTickets = state => getState(state).tickets;
 
 const getTicketsAsList = state => {
-  return [];
+  const tickets = getTickets(state);
+
+  return ticketsCommons.getTicketsAsList(tickets);
 };
 
 const getTicketsByDate = (state, date) => {
+  const tickets = getTickets(state);
+
   return {};
 };
 
@@ -156,7 +225,7 @@ const fetchTicketsLogic = createLogic({
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then((axios) => { console.log(axios); fetchTicketsSuccess(axios.data)})
+      .then(({ data }) => fetchTicketsSuccess(data))
       .catch(({ response: { data, status }}) => fetchTicketsFailure(data, status));
   },
 });
@@ -173,6 +242,7 @@ export const logic = {
 
 const initialState = {
   tickets: [],
+  // tickets: mock,
 };
 
 const reducer = (state = initialState, action) => {

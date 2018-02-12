@@ -1,0 +1,8 @@
+{
+  "emptyList": "Brak kupionych biletów",
+  "menuOptions": {
+    "CANCEL": "Anuluj",
+    "DELETE": "Usuń zakup"
+  },
+  "title": "Bilety"
+}

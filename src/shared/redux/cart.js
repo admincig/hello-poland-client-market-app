@@ -1,6 +1,7 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
-import { types as userTypes } from './user';
+import { types as userTypes } from './user'
+import ticketsCommons from './commons/tickets.commons';
 
 export const name = 'cart';
 const prefix = `shared/${name}/`;
@@ -227,35 +228,9 @@ const getState = state => state[name];
 const getSightEntries = state => getState(state).sightEntries;
 
 const getSightEntriesAsTickets = state => {
-  const sightEntries = getSightEntries(state);
+  const tickets = getSightEntries(state);
 
-  return sightEntries.reduce((next, sight) => {
-    const { city, id, name } = sight;
-
-    const tickets = sight.entries.reduce((next, entry) => {
-      let result = {...next};
-
-      if (next[entry.date]) {
-        result[entry.date].push(entry);
-      } else {
-        result[entry.date] = [entry];
-      }
-
-      return result;
-    }, {});
-
-    const result = Object.values(tickets).map((entries) => ({
-      city,
-      entries,
-      id,
-      name,
-    }));
-
-    return [
-      ...next,
-      ...result,
-    ];
-  }, []);
+  return ticketsCommons.getTicketsAsList(tickets);
 };
 
 const getTicketEntries = (state) => {
