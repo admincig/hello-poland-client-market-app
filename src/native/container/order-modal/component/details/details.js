@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Form, Input, Item, Label, Text } from 'native-base';
@@ -104,6 +104,7 @@ class OrderDetails extends Component {
 
   getFormItem = ({ key, value }) => {
     const { [key]: validation } = this.state;
+    const { onChangeText } = this.props;
 
     return (
       <View
@@ -116,7 +117,7 @@ class OrderDetails extends Component {
           regular
         >
           <Input
-            onChangeText={(nextValue) => this.handleChangeText(key, nextValue)}
+            onChangeText={(nextValue) => this.handleChangeText(key, nextValue, onChangeText)}
             value={value}
           />
         </Item>
@@ -127,18 +128,19 @@ class OrderDetails extends Component {
     );
   };
 
-  handleChangeText = (key, value) => {
-    const { onChangeText } = this.props;
-
+  handleChangeText = (key, value, callback) => {
     this.revalidate(key, value, constraints[key]);
 
-    onChangeText({ [key]: value });
+    if (callback) {
+      callback({ [key]: value });
+    }
   };
 
   handleValidate = (state) => {
     const { onValidate } = this.props;
-    const isValid = Object.values(state).every((prop) => prop.valid === true);
+    const isValid = Object.values(state).every(({ valid }) => valid === true);
 
+    debugger;
     onValidate(isValid);
   };
 
@@ -154,11 +156,9 @@ class OrderDetails extends Component {
     const prevResult = this.state[key];
     const result = validate(value, constraints);
 
-    if (!_isEqual(prevResult, result)) {
-      this.setState({
-        [key]: result,
-      }, () => this.handleValidate(this.state));
-    }
+    this.setState({
+      [key]: result,
+    });
   };
 
   render() {
