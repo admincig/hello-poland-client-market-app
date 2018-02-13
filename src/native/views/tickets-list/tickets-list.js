@@ -18,7 +18,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     deleteTicket: ticketActions.deleteTicket,
-    fetchTickets: ticketActions.fetchTickets,
+    fetchTicketsList: ticketActions.fetchTicketsList,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });

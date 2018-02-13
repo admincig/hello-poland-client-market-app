@@ -25,12 +25,12 @@ const TicketCardBuyer = ({ name }) => (
   </CardItem>
 );
 
-TicketCardDate.propTypes = {
+TicketCardBuyer.propTypes = {
   name: PropTypes.string,
 };
 
-TicketCardDate.defaultProps = {
+TicketCardBuyer.defaultProps = {
   name: '',
 };
 
-export default TicketCardDate;
+export default TicketCardBuyer;

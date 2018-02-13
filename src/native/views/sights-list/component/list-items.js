@@ -13,7 +13,11 @@ const ListItems = ({ fetchList, items }) => items.length ?
     <List
       dataArray={items}
       renderRow={(item) => (
-        <Link component={TouchableOpacity} to={`/sights/${item.id}`}>
+        <Link
+          activeOpacity={1}
+          component={TouchableOpacity}
+          to={`/sights/${item.id}`}
+        >
           <SightTile sight={item} />
         </Link>
       )}

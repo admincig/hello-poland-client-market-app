@@ -43,22 +43,20 @@ const ACTIONS = [
 
 class TicketsList extends Component {
   componentWillMount() {
-    const { fetchTickets, setTitle } = this.props;
+    const { fetchTicketsList, setTitle } = this.props;
 
-    fetchTickets();
+    fetchTicketsList();
     setTitle(i18n.title);
   }
 
-  getViewURL = (viewConfig, params) => {
-    let { path } = viewConfig;
-
+  getViewURL = (path, params) => {
     return Object.keys(params).reduce((next, key) => {
       return next.replace(`:${key}`, params[key]);
     }, path);
   };
 
   render() {
-    const { tickets, ticketsViewConfig } = this.props;
+    const { tickets, ticketsViewConfig: { path } } = this.props;
 
     return (
       <Container style={styles.container} >
@@ -69,7 +67,7 @@ class TicketsList extends Component {
                 activeOpacity={1}
                 component={TouchableOpacity}
                 key={index}
-                to={this.getViewURL(ticketsViewConfig, { id: ticket.id })}
+                to={this.getViewURL(path, { id: ticket.id })}
               >
                 <TicketGroup ticket={ticket} />
               </Link>
@@ -87,7 +85,7 @@ class TicketsList extends Component {
 
 TicketsList.propTypes = {
   deleteTicket: PropTypes.func.isRequired,
-  fetchTickets: PropTypes.func.isRequired,
+  fetchTicketsList: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number.isRequired,

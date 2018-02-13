@@ -4,7 +4,7 @@ import CartView from './cart-view/cart-view';
 import SightsList from './sights-list/sights-list';
 import SightsView from './sights-view/sights-view';
 import TicketsList from './tickets-list/tickets-list';
-import TicketsView from './sights-view/sights-view';
+import TicketsView from './tickets-view/tickets-view';
 
 export default {
   AccountLoginView,
