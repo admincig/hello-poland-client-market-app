@@ -6,61 +6,70 @@ import ticketsCommons from './commons/tickets.commons';
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
 
-const mock = [
+const ticketsMock = [
   {
     "id":1,
-    "name":"Kolejkowo",
-    "city":"Wrocław",
+    "date":"2018-01-30T01:00:00+01:00",
     "entries":[
       {
         "id":1,
         "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-30T01:00:00+01:00",
         "quantity":5,
-        "price":500,
       },
       {
-        "id":1,
-        "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
+        "id":2,
+        "name":"Ulgowy",
         "quantity":1,
-        "price":500,
       }
-    ]
+    ],
+    "sight": {
+      "id":1,
+      "city":"Wrocław",
+      "name":"Kolejkowo",
+    }
   },
   {
     "id":2,
-    "name":"ZOO Wrocław",
-    "city":"Wrocław",
+    "date":"2018-02-02T01:00:00+01:00",
     "entries":[
       {
-        "id":2,
+        "id":1,
         "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
-        "quantity":4,
-        "price":500,
+        "quantity":5,
       },
       {
-        "id":3,
+        "id":2,
         "name":"Ulgowy",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
-        "quantity":2,
-        "price":500,
+        "quantity":1,
       }
-    ]
-  }
+    ],
+    "sight": {
+      "id":1,
+      "city":"Wrocław",
+      "name":"Kolejkowo",
+    }
+  },
+  {
+    "id":3,
+    "date":"2018-02-02T01:00:00+01:00",
+    "entries":[
+      {
+        "id":1,
+        "name":"Normalny",
+        "quantity":5,
+      },
+      {
+        "id":2,
+        "name":"Ulgowy",
+        "quantity":1,
+      }
+    ],
+    "sight": {
+      "id":1,
+      "city":"Wrocław",
+      "name":"ZOO Wrocław",
+    }
+  },
 ];
 
 
@@ -258,8 +267,10 @@ export const logic = {
  */
 
 const initialState = {
+  ticket: {},
+  // ticket: ticketMock,
   tickets: [],
-  // tickets: mock,
+  // tickets: ticketsMock,
 };
 
 const reducer = (state = initialState, action) => {

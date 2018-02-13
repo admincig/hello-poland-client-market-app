@@ -1,6 +1,8 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
 import { actions as headerActions } from '../../container/header/redux/header';
+import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
   actions as ticketActions,
   selectors as ticketSelectors,
@@ -9,7 +11,8 @@ import Layout from '../../container/layout';
 import ViewComponent from './component/tickets-list';
 
 const mapStateToProps = state => ({
-  tickets: ticketSelectors.getTicketsAsList(state),
+  tickets: ticketSelectors.getTickets(state),
+  ticketsViewConfig: configSelectors.getViewByName(state, 'TicketsView'),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -21,6 +24,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 export default compose(
+  withRouter,
   connect(
     mapStateToProps,
     mapDispatchToProps,
