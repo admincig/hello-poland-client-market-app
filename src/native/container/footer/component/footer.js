@@ -51,6 +51,10 @@ class LayoutFooter extends Component {
       },
       {
         component: 'AccountView',
+        altProps: {
+          icon: 'log-in',
+          label: i18n.loginView,
+        },
         props: {
           icon: 'user',
           label: i18n.profileView,
@@ -68,11 +72,15 @@ class LayoutFooter extends Component {
   }
 
   prepareMenuItems = () => {
-    const { views } = this.props;
+    const { isAuthenticated, views } = this.props;
     const { menuItems } = this.state;
 
     return menuItems.map((item) => {
       const view = views.find((view) => view.component === item.component);
+
+      if (item.component === 'AccountView') {
+        item.isAlt = !isAuthenticated;
+      }
 
       return {
         ...item,
@@ -90,13 +98,14 @@ class LayoutFooter extends Component {
           {
             menuItems.map(item => {
               let { path } = item.view;
+              const props = item.isAlt ? item.altProps : item.props;
 
               return (
                 <NavLink
                   key={item.component}
                   to={path || '/'}
                   component={NavButton}
-                  {...item.props}
+                  {...props}
                 />
               )
             })
@@ -108,6 +117,7 @@ class LayoutFooter extends Component {
 }
 
 LayoutFooter.propTypes = {
+  isAuthenticated: PropTypes.bool.isRequired,
   views: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
