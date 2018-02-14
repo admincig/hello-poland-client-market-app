@@ -29,7 +29,7 @@ class TicketDetails extends Component {
           <TicketCardItem iconName='map-pin' text={address} />
         </View>
         <View>
-          <BarCode value={name} />
+          <BarCode value={name} size={160} />
         </View>
       </TicketCard>
     );

@@ -17,6 +17,8 @@
   "dependencies": {
     "@expo/vector-icons": "^6.2.2",
     "axios": "^0.17.1",
+    "btoa": "^1.1.2",
+    "buffer": "^5.0.8",
     "expo": "^25.0.0",
     "lodash": "^4.17.4",
     "moment": "^2.20.1",
