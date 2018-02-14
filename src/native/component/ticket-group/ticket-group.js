@@ -2,14 +2,15 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { getFormattedDate } from '../../../shared/utils/date';
 import TicketCard from '../ticket-card-new/ticket-card';
-import TicketCardDate from '../ticket-card-new/ticket-card-date';
 import TicketCardHeader from '../ticket-card-new/ticket-card-header';
+import TicketCardItem from '../ticket-card-new/ticket-card-item';
 import TicketCardEntries from '../ticket-card-new/ticket-card-entries';
 
 class TicketGroup extends Component {
   render() {
     const { actions, onActionPress, ticket } = this.props;
-    const { date, entries, sight: { city, name } } = ticket;
+    const { date, entries, sight: { location, name } } = ticket;
+    const { city } = location;
 
     return (
       <TicketCard>
@@ -19,7 +20,7 @@ class TicketGroup extends Component {
             : null
           }
         </TicketCardHeader>
-        <TicketCardDate date={getFormattedDate(date)}/>
+        <TicketCardItem iconName='calendar' text={getFormattedDate(date)} />
         <TicketCardEntries entries={entries} />
       </TicketCard>
     );
@@ -38,7 +39,9 @@ TicketGroup.propTypes = {
     })).isRequired,
     sight: PropTypes.shape({
       id: PropTypes.number,
-      city: PropTypes.string.isRequired,
+      location: PropTypes.shape({
+        city: PropTypes.string.isRequired,
+      }).isRequired,
       name: PropTypes.string.isRequired,
     }).isRequired,
   }).isRequired,

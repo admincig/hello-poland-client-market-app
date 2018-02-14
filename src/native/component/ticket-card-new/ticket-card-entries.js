@@ -8,12 +8,14 @@ import { priceToString } from '../../../shared/utils/price';
 const styles = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
+    paddingTop: 6,
+    paddingBottom: 6,
   },
   image: {
-    height: 30,
+    height: 28,
     marginRight: 15,
     marginLeft: 3,
-    width: 25,
+    width: 23,
   },
   list: {
     flex: 1,

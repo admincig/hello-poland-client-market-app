@@ -6,72 +6,6 @@ import ticketsCommons from './commons/tickets.commons';
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
 
-const ticketsMock = [
-  {
-    "id":1,
-    "date":"2018-01-30T01:00:00+01:00",
-    "entries":[
-      {
-        "id":1,
-        "name":"Normalny",
-        "quantity":5,
-      },
-      {
-        "id":2,
-        "name":"Ulgowy",
-        "quantity":1,
-      }
-    ],
-    "sight": {
-      "id":1,
-      "city":"Wrocław",
-      "name":"Kolejkowo",
-    }
-  },
-  {
-    "id":2,
-    "date":"2018-02-02T01:00:00+01:00",
-    "entries":[
-      {
-        "id":1,
-        "name":"Normalny",
-        "quantity":5,
-      },
-      {
-        "id":2,
-        "name":"Ulgowy",
-        "quantity":1,
-      }
-    ],
-    "sight": {
-      "id":1,
-      "city":"Wrocław",
-      "name":"Kolejkowo",
-    }
-  },
-  {
-    "id":3,
-    "date":"2018-02-02T01:00:00+01:00",
-    "entries":[
-      {
-        "id":1,
-        "name":"Normalny",
-        "quantity":5,
-      },
-      {
-        "id":2,
-        "name":"Ulgowy",
-        "quantity":1,
-      }
-    ],
-    "sight": {
-      "id":1,
-      "city":"Wrocław",
-      "name":"ZOO Wrocław",
-    }
-  },
-];
-
 
 /*
  * TYPES
@@ -310,9 +244,7 @@ export const logic = {
 
 const initialState = {
   ticket: {},
-  // ticket: ticketMock,
   tickets: [],
-  // tickets: ticketsMock,
 };
 
 const reducer = (state = initialState, action) => {

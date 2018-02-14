@@ -96,7 +96,9 @@ TicketsList.propTypes = {
     })).isRequired,
     sight: PropTypes.shape({
       id: PropTypes.number,
-      city: PropTypes.string.isRequired,
+      location: PropTypes.shape({
+        city: PropTypes.string.isRequired,
+      }).isRequired,
       name: PropTypes.string.isRequired,
     }).isRequired,
   })).isRequired,
