@@ -4,6 +4,12 @@ import { Image, StyleSheet, Text } from 'react-native';
 import axios from 'axios';
 const Buffer = require('buffer').Buffer; // Expo doesn't support WorkerGlobalScope outside DevTools
 
+const styles = StyleSheet.create({
+  image: {
+    margin: 18,
+  },
+});
+
 class BarCode extends Component {
   state = {
     image: null,
@@ -14,8 +20,8 @@ class BarCode extends Component {
     this.setImage({ size, value });
   }
 
-  componentWillUpdate(nextProps) {
-    // this.setImage(nextProps);
+  componentWillReceiveProps(nextProps) {
+    this.setImage(nextProps);
   }
 
   getImageAsBase64 = async (value, size) => {
@@ -57,7 +63,8 @@ class BarCode extends Component {
       <Image
         source={{uri: image}}
         style={[
-          {height: size, width: size},
+          { height: size, width: size },
+          styles.image,
           style,
         ]}
         {...rest}

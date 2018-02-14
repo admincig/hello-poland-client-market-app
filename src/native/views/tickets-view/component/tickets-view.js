@@ -1,9 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
-import { Container, Content } from 'native-base';
+import { StyleSheet, View } from 'react-native';
+import { Container, Content, Text } from 'native-base';
 import TicketDetails from '../../../component/ticket-details/ticket-details';
 import Loader from '../../../component/loader/loader';
+import CardSwipe from '../../../component/card-swipe';
 
 const variables = {
   backgroundColor: '#fcfcfc',
@@ -22,14 +23,39 @@ const styles = StyleSheet.create({
     paddingHorizontal: variables.padding,
     paddingVertical: 1.5 * variables.padding,
   },
+  counter: {
+    alignSelf: 'center',
+    backgroundColor: variables.primaryColor,
+    borderRadius: 50,
+    color: '#fff',
+    fontFamily: variables.secondaryFont,
+    marginBottom: 15,
+    paddingHorizontal: 14,
+    paddingBottom: 2,
+    textAlign: 'center',
+  }
 });
 
 class TicketsView extends Component {
+  state = {
+    mappedEntries: [],
+    selectedEntry: 0,
+    totalEntries: 0,
+  };
   componentWillMount() {
     const { fetchTicketItem, match } = this.props;
     const { params: { id }} = match;
 
     fetchTicketItem(id);
+  }
+
+  componentWillReceiveProps(nextProps) {
+    const { ticket } = nextProps;
+
+    if (Object.keys(ticket).length) {
+      const { entries } = ticket;
+      this.mapEntriesToState(entries);
+    }
   }
 
   componentWillUnmount() {
@@ -38,7 +64,26 @@ class TicketsView extends Component {
     clearTicketItem();
   }
 
+  handleCardChange = (selectedEntry) => this.setState({ selectedEntry });
+
+  mapEntriesToState = (entries) => {
+    const result = entries.map((entry) => {
+      return entry.numbers.map((value) => ({
+        name: entry.name,
+        value,
+      }));
+    });
+
+    const mappedEntries = [].concat(...result);
+
+    this.setState({
+      mappedEntries,
+      totalEntries: mappedEntries.length,
+    });
+  };
+
   render() {
+    const { mappedEntries, selectedEntry, totalEntries } = this.state;
     const { ticket } = this.props;
 
     if (!Object.keys(ticket).length) {
@@ -48,7 +93,14 @@ class TicketsView extends Component {
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
-          <TicketDetails ticket={ticket}/>
+          <View>
+            <Text style={styles.counter}>{`${selectedEntry+1} / ${totalEntries}`}</Text>
+            <CardSwipe
+              dataSource={mappedEntries}
+              onChange={(selectedItem) => this.handleCardChange(selectedItem)}
+              renderItem={(entry) => <TicketDetails entry={entry} ticket={ticket}/>}
+            />
+          </View>
         </Content>
       </Container>
     );
