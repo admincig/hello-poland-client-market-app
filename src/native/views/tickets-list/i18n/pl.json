@@ -1,4 +1,7 @@
 {
+  "cancel": "Anuluj",
+  "delete": "Usuń",
+  "deleteText": "Czy na pewno usunąć bilet?",
   "emptyList": "Brak kupionych biletów",
   "menuOptions": {
     "CANCEL": "Anuluj",
