@@ -248,7 +248,6 @@ class CartView extends Component {
           <Text style={styles.recommended} >{i18n.recommended}</Text>
             {recommended.length ?
               <CardSwipe
-                // style={{flex: 1}}
                 dataSource={recommended}
                 renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
                 renderItem={(sight) => {

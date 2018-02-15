@@ -8,8 +8,13 @@ export const getISODateFromEntries = (entries) => {
   return null;
 };
 
-export const getDateFromEntries = (entries, { format = 'DD MMMM YYYY' } = {}) => {
+export const getDateFromEntries = (entries, options) => {
   const date = getISODateFromEntries(entries);
 
+  return getFormattedDate(date, options);
+};
+
+
+export const getFormattedDate = (date, { format = 'DD MMMM YYYY' } = {}) => {
   return date && moment(date).format(format) || null;
 };
