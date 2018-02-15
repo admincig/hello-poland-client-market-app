@@ -26,10 +26,11 @@ const styles = StyleSheet.create({
   counter: {
     alignSelf: 'center',
     backgroundColor: variables.primaryColor,
-    borderRadius: 50,
+    borderRadius: 16,
     color: '#fff',
     fontFamily: variables.secondaryFont,
     marginBottom: 15,
+    overflow: 'hidden',
     paddingHorizontal: 14,
     paddingBottom: 2,
     textAlign: 'center',
