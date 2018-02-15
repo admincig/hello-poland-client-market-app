@@ -1,0 +1,131 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { StyleSheet, View } from 'react-native';
+import { Container, Content, Text } from 'native-base';
+import TicketDetails from '../../../component/ticket-details/ticket-details';
+import Loader from '../../../component/loader/loader';
+import CardSwipe from '../../../component/card-swipe';
+
+const variables = {
+  backgroundColor: '#fcfcfc',
+  padding: 12,
+  primaryColor: '#f92c4f',
+  secondaryColor: '#3e3e3e',
+  secondaryFont: 'PalanquinDark_semibold',
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+  },
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: variables.padding,
+    paddingVertical: 1.5 * variables.padding,
+  },
+  counter: {
+    alignSelf: 'center',
+    backgroundColor: variables.primaryColor,
+    borderRadius: 16,
+    color: '#fff',
+    fontFamily: variables.secondaryFont,
+    marginBottom: 15,
+    overflow: 'hidden',
+    paddingHorizontal: 14,
+    paddingBottom: 2,
+    textAlign: 'center',
+  }
+});
+
+class TicketsView extends Component {
+  state = {
+    mappedEntries: [],
+    selectedEntry: 0,
+    totalEntries: 0,
+  };
+  componentWillMount() {
+    const { fetchTicketItem, match } = this.props;
+    const { params: { id }} = match;
+
+    fetchTicketItem(id);
+  }
+
+  componentWillReceiveProps(nextProps) {
+    const { ticket } = nextProps;
+
+    if (Object.keys(ticket).length) {
+      const { entries } = ticket;
+      this.mapEntriesToState(entries);
+    }
+  }
+
+  componentWillUnmount() {
+    const { clearTicketItem } = this.props;
+
+    clearTicketItem();
+  }
+
+  handleCardChange = (selectedEntry) => this.setState({ selectedEntry });
+
+  mapEntriesToState = (entries) => {
+    const result = entries.map((entry) => {
+      return entry.numbers.map((value) => ({
+        name: entry.name,
+        value,
+      }));
+    });
+
+    const mappedEntries = [].concat(...result);
+
+    this.setState({
+      mappedEntries,
+      totalEntries: mappedEntries.length,
+    });
+  };
+
+  render() {
+    const { mappedEntries, selectedEntry, totalEntries } = this.state;
+    const { ticket } = this.props;
+
+    if (!Object.keys(ticket).length) {
+      return <Loader />
+    }
+
+    return (
+      <Container style={styles.container} >
+        <Content contentContainerStyle={styles.content} >
+          <View>
+            <Text style={styles.counter}>{`${selectedEntry+1} / ${totalEntries}`}</Text>
+            <CardSwipe
+              dataSource={mappedEntries}
+              onChange={(selectedItem) => this.handleCardChange(selectedItem)}
+              renderItem={(entry) => <TicketDetails entry={entry} ticket={ticket}/>}
+            />
+          </View>
+        </Content>
+      </Container>
+    );
+  }
+}
+
+TicketsView.propTypes = {
+  clearTicketItem: PropTypes.func.isRequired,
+  fetchTicketItem: PropTypes.func.isRequired,
+  ticket: PropTypes.shape({
+    id: PropTypes.number,
+    buyer: PropTypes.string,
+    date: PropTypes.string,
+    entries: PropTypes.arrayOf(PropTypes.shape({
+      name: PropTypes.string,
+      numbers: PropTypes.arrayOf(PropTypes.string),
+      quantity: PropTypes.number,
+    })),
+    sight: PropTypes.shape({
+      id: PropTypes.number,
+      city: PropTypes.string,
+      name: PropTypes.string,
+    }),
+  }).isRequired,
+};
+
+export default TicketsView;

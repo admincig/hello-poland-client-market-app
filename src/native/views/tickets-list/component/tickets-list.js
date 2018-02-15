@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
+import { Link } from 'react-router-native';
+import {StyleSheet, TouchableOpacity} from 'react-native';
 import { Container, Content, Text, View } from 'native-base';
-import TicketCard from '../../../component/ticket-card/ticket-card';
+import TicketGroup from '../../../component/ticket-group/ticket-group';
 import i18n from '../i18n/pl';
 
 const variables = {
@@ -42,24 +43,34 @@ const ACTIONS = [
 
 class TicketsList extends Component {
   componentWillMount() {
-    const { fetchTickets, setTitle } = this.props;
+    const { fetchTicketsList, setTitle } = this.props;
 
-    fetchTickets();
+    fetchTicketsList();
     setTitle(i18n.title);
   }
 
+  getViewURL = (path, params) => {
+    return Object.keys(params).reduce((next, key) => {
+      return next.replace(`:${key}`, params[key]);
+    }, path);
+  };
+
   render() {
-    const { tickets } = this.props;
+    const { tickets, ticketsViewConfig: { path } } = this.props;
 
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
           {tickets.length ?
             tickets.map((ticket, index) => (
-              <TicketCard
+              <Link
+                activeOpacity={1}
+                component={TouchableOpacity}
                 key={index}
-                ticket={ticket}
-              />
+                to={this.getViewURL(path, { id: ticket.id })}
+              >
+                <TicketGroup ticket={ticket} />
+              </Link>
             ))
             :
             <View style={styles.emptyList}>
@@ -74,18 +85,24 @@ class TicketsList extends Component {
 
 TicketsList.propTypes = {
   deleteTicket: PropTypes.func.isRequired,
-  fetchTickets: PropTypes.func.isRequired,
+  fetchTicketsList: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({
-    city: PropTypes.string.isRequired,
+    id: PropTypes.number.isRequired,
+    date: PropTypes.string.isRequired,
     entries: PropTypes.arrayOf(PropTypes.shape({
-      date: PropTypes.string.isRequired,
       name: PropTypes.string.isRequired,
-      numbers: PropTypes.arrayOf(PropTypes.string).isRequired,
       quantity: PropTypes.number.isRequired,
     })).isRequired,
-    name: PropTypes.string.isRequired,
-  })).isRequired
+    sight: PropTypes.shape({
+      id: PropTypes.number,
+      location: PropTypes.shape({
+        city: PropTypes.string.isRequired,
+      }).isRequired,
+      name: PropTypes.string.isRequired,
+    }).isRequired,
+  })).isRequired,
+  ticketsViewConfig: PropTypes.shape({}).isRequired,
 };
 
 export default TicketsList;

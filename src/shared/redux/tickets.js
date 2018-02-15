@@ -6,77 +6,25 @@ import ticketsCommons from './commons/tickets.commons';
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
 
-const mock = [
-  {
-    "id":1,
-    "name":"Kolejkowo",
-    "city":"Wrocław",
-    "entries":[
-      {
-        "id":1,
-        "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-30T01:00:00+01:00",
-        "quantity":5,
-        "price":500,
-      },
-      {
-        "id":1,
-        "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
-        "quantity":1,
-        "price":500,
-      }
-    ]
-  },
-  {
-    "id":2,
-    "name":"ZOO Wrocław",
-    "city":"Wrocław",
-    "entries":[
-      {
-        "id":2,
-        "name":"Normalny",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
-        "quantity":4,
-        "price":500,
-      },
-      {
-        "id":3,
-        "name":"Ulgowy",
-        "numbers":[
-          1234
-        ],
-        "date":"2018-01-31T01:00:00+01:00",
-        "quantity":2,
-        "price":500,
-      }
-    ]
-  }
-];
-
 
 /*
  * TYPES
  */
 
-const CLEAR_TICKETS = `${prefix}CLEAR_TICKETS`
+const CLEAR_ITEM = `${prefix}CLEAR_ITEM`;
+const CLEAR_TICKETS = `${prefix}CLEAR_TICKETS`;
 const DELETE_TICKET = `${prefix}DELETE_TICKET`;
 const DELETE_TICKET_CANCEL = `${prefix}DELETE_TICKET_CANCEL`;
 const DELETE_TICKET_FAILURE = `${prefix}DELETE_TICKET_FAILURE`;
 const DELETE_TICKET_SUCCESS = `${prefix}DELETE_TICKET_SUCCESS`;
-const FETCH_TICKETS = `${prefix}FETCH_TICKETS`;
-const FETCH_TICKETS_CANCEL = `${prefix}FETCH_TICKETS_CANCEL`;
-const FETCH_TICKETS_FAILURE = `${prefix}FETCH_TICKETS_FAILURE`;
-const FETCH_TICKETS_SUCCESS = `${prefix}FETCH_TICKETS_SUCCESS`;
+const FETCH_ITEM = `${prefix}FETCH_ITEM`;
+const FETCH_ITEM_CANCEL = `${prefix}FETCH_ITEM_CANCEL`;
+const FETCH_ITEM_FAILURE = `${prefix}FETCH_ITEM_FAILURE`;
+const FETCH_ITEM_SUCCESS = `${prefix}FETCH_ITEM_SUCCESS`;
+const FETCH_LIST = `${prefix}FETCH_LIST`;
+const FETCH_LIST_CANCEL = `${prefix}FETCH_LIST_CANCEL`;
+const FETCH_LIST_FAILURE = `${prefix}FETCH_LIST_FAILURE`;
+const FETCH_LIST_SUCCESS = `${prefix}FETCH_LIST_SUCCESS`;
 
 export const types = {
   CLEAR_TICKETS,
@@ -84,15 +32,24 @@ export const types = {
   DELETE_TICKET_CANCEL,
   DELETE_TICKET_FAILURE,
   DELETE_TICKET_SUCCESS,
-  FETCH_TICKETS,
-  FETCH_TICKETS_FAILURE,
-  FETCH_TICKETS_SUCCESS,
+  FETCH_ITEM,
+  FETCH_ITEM_CANCEL,
+  FETCH_ITEM_FAILURE,
+  FETCH_ITEM_SUCCESS,
+  FETCH_LIST,
+  FETCH_LIST_CANCEL,
+  FETCH_LIST_FAILURE,
+  FETCH_LIST_SUCCESS,
 };
 
 
 /*
  * ACTIONS
  */
+
+const clearTicketItem = () => ({
+  type: CLEAR_ITEM,
+});
 
 const clearTickets = () => ({
   type: CLEAR_TICKETS,
@@ -121,38 +78,67 @@ const deleteTicketSuccess = () => ({
   type: DELETE_TICKET_SUCCESS,
 });
 
-const fetchTickets = () => ({
-  type: FETCH_TICKETS,
+const fetchTicketItem = (id) => ({
+  type: FETCH_ITEM,
+  payload: {
+    url: `/tickets/${id}`,
+    method: 'get',
+  },
+});
+
+const fetchTicketItemCancel = () => ({
+  type: FETCH_ITEM_CANCEL,
+});
+
+const fetchTicketItemFailure = (data, status) => ({
+  type: FETCH_ITEM_FAILURE,
+  data,
+  status,
+});
+
+const fetchTicketItemSuccess = data => ({
+  type: FETCH_ITEM_SUCCESS,
+  data,
+});
+
+const fetchTicketsList = () => ({
+  type: FETCH_LIST,
   payload: {
     url: '/tickets',
     method: 'get',
   },
 });
 
-const fetchTicketsCancel = () => ({
-  type: FETCH_TICKETS_CANCEL,
+const fetchTicketsListCancel = () => ({
+  type: FETCH_LIST_CANCEL,
 });
 
-const fetchTicketsFailure = (data, status) => ({
-  type: FETCH_TICKETS_FAILURE,
+const fetchTicketsListFailure = (data, status) => ({
+  type: FETCH_LIST_FAILURE,
   data,
   status,
 });
 
-const fetchTicketsSuccess = data => ({
-  type: FETCH_TICKETS_SUCCESS,
+const fetchTicketsListSuccess = data => ({
+  type: FETCH_LIST_SUCCESS,
   data,
 });
 
 export const actions = {
+  clearTicketItem,
   clearTickets,
   deleteTicket,
   deleteTicketCancel,
   deleteTicketFailure,
   deleteTicketSuccess,
-  fetchTickets,
-  fetchTicketsFailure,
-  fetchTicketsSuccess,
+  fetchTicketItem,
+  fetchTicketItemCancel,
+  fetchTicketItemFailure,
+  fetchTicketItemSuccess,
+  fetchTicketsList,
+  fetchTicketsListCancel,
+  fetchTicketsListFailure,
+  fetchTicketsListSuccess,
 };
 
 
@@ -169,32 +155,14 @@ export const actions = {
  */
 const getState = state => state[name];
 
-const getTicketByEntryId = (state, entryId) => {
-  const tickets = getTickets(state);
-
-  return {};
-};
+const getTicket = state => getState(state).ticket;
 
 const getTickets = state => getState(state).tickets;
 
-const getTicketsAsList = state => {
-  const tickets = getTickets(state);
-
-  return ticketsCommons.getTicketsAsList(tickets);
-};
-
-const getTicketsByDate = (state, date) => {
-  const tickets = getTickets(state);
-
-  return {};
-};
-
 export const selectors = {
   getState,
-  getTicketByEntryId,
+  getTicket,
   getTickets,
-  getTicketsAsList,
-  getTicketsByDate,
 };
 
 
@@ -211,7 +179,7 @@ const clearTicketsLogic = createLogic({
   },
 });
 
-const deleteTicketEntriesLogic = createLogic({
+const deleteTicketLogic = createLogic({
   type: [
     DELETE_TICKET,
   ],
@@ -229,27 +197,44 @@ const deleteTicketEntriesLogic = createLogic({
   },
 });
 
-const fetchTicketsLogic = createLogic({
+const fetchTicketsItemLogic = createLogic({
   type: [
-    FETCH_TICKETS,
-    DELETE_TICKET_SUCCESS,
+    FETCH_ITEM,
   ],
   cancelType: [
-    FETCH_TICKETS_CANCEL,
-    userTypes.LOGOUT,
+    FETCH_ITEM_CANCEL,
+    userTypes.LOGOUT_SUCCESS,
   ],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchTicketsSuccess(data))
-      .catch(({ response: { data, status }}) => fetchTicketsFailure(data, status));
+      .then(({ data }) => fetchTicketItemSuccess(data))
+      .catch(({ response: { data, status }}) => fetchTicketItemFailure(data, status));
+  },
+});
+
+const fetchTicketsListLogic = createLogic({
+  type: [
+    FETCH_LIST,
+    DELETE_TICKET_SUCCESS,
+  ],
+  cancelType: [
+    FETCH_LIST_CANCEL,
+    userTypes.LOGOUT_SUCCESS,
+  ],
+  latest: true,
+  process({ action: { payload }, httpClient, cancelled$ }) {
+    return httpClient.cancellable(payload, cancelled$)
+      .then(({ data }) => fetchTicketsListSuccess(data))
+      .catch(({ response: { data, status }}) => fetchTicketsListFailure(data, status));
   },
 });
 
 export const logic = {
   clearTicketsLogic,
-  deleteTicketEntriesLogic,
-  fetchTicketsLogic,
+  deleteTicketLogic,
+  fetchTicketsItemLogic,
+  fetchTicketsListLogic,
 };
 
 
@@ -258,16 +243,24 @@ export const logic = {
  */
 
 const initialState = {
+  ticket: {},
   tickets: [],
-  // tickets: mock,
 };
 
 const reducer = (state = initialState, action) => {
   const actions = {
+    [CLEAR_ITEM]: () => ({
+      ...state,
+      ticket: {},
+    }),
     [CLEAR_TICKETS]: () => ({
       ...initialState,
     }),
-    [FETCH_TICKETS_SUCCESS]: () => ({
+    [FETCH_ITEM_SUCCESS]: () => ({
+      ...state,
+      ticket: action.data,
+    }),
+    [FETCH_LIST_SUCCESS]: () => ({
       ...state,
       tickets: action.data,
     }),

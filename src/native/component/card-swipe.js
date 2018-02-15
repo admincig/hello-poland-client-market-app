@@ -23,6 +23,7 @@ class CardSwipe extends Component {
   setSelectedItem = (selectedItem) => this.setState({ selectedItem });
 
   handleItemToggle = (index, sourceSize) => {
+    const { onChange } = this.props;
     let selectedItem = index;
 
     if (index < 0) {
@@ -32,6 +33,7 @@ class CardSwipe extends Component {
     }
 
     this.setSelectedItem(selectedItem);
+    onChange(selectedItem);
   };
 
   render() {
@@ -66,11 +68,13 @@ class CardSwipe extends Component {
 
 CardSwipe.propTypes = {
   dataSource: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  onChange: PropTypes.func,
   renderItem: PropTypes.func.isRequired,
   renderEmpty: PropTypes.func,
 };
 
 CardSwipe.defaultProps = {
+  onChange: () => {},
   renderEmpty: () => {},
 };
 

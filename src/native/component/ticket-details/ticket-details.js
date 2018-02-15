@@ -1,0 +1,60 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { StyleSheet, View } from 'react-native';
+import { getFormattedDate } from '../../../shared/utils/date';
+import TicketCard from '../ticket-card-new/ticket-card';
+import TicketCardHeader from '../ticket-card-new/ticket-card-header';
+import TicketCardItem from '../ticket-card-new/ticket-card-item';
+import TicketDetailsBarcode from './ticket-details-barcode';
+
+const styles = StyleSheet.create({
+  card: {
+    justifyContent: 'space-between',
+  },
+});
+
+class TicketDetails extends Component {
+  render() {
+    const { entry, ticket } = this.props;
+    const { buyer, date, sight: { location, name } } = ticket;
+    const { city, street, zipCode } = location;
+
+    const address = `${street}\n${zipCode} ${city}`;
+
+    return (
+      <TicketCard style={styles.card}>
+        <View>
+          <TicketCardHeader large title={name} />
+          <TicketCardItem iconName='calendar' text={getFormattedDate(date)} />
+          <TicketCardItem iconName='user' text={buyer} />
+          <TicketCardItem iconName='map-pin' text={address} />
+        </View>
+        <TicketDetailsBarcode name={entry.name} value={entry.value} />
+      </TicketCard>
+    );
+  }
+}
+
+TicketDetails.propTypes = {
+  entry: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    value: PropTypes.string.isRequired,
+  }).isRequired,
+  ticket: PropTypes.shape({
+    id: PropTypes.number,
+    buyer: PropTypes.string.isRequired,
+    date: PropTypes.string.isRequired,
+    entries: PropTypes.arrayOf(PropTypes.shape({})),
+    sight: PropTypes.shape({
+      id: PropTypes.number,
+      location: PropTypes.shape({
+        city: PropTypes.string.isRequired,
+        street: PropTypes.string.isRequired,
+        zipCode: PropTypes.string,
+      }).isRequired,
+      name: PropTypes.string.isRequired,
+    }).isRequired,
+  }).isRequired,
+};
+
+export default TicketDetails;
