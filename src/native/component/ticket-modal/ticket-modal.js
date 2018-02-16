@@ -319,7 +319,7 @@ TicketSelectModal.propTypes = {
   })).isRequired,
   onActionButtonPress: PropTypes.func,
   sight: PropTypes.shape({
-    city: PropTypes.string.isRequired,
+    city: PropTypes.string,
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
   }).isRequired,

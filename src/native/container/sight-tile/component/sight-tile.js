@@ -41,9 +41,15 @@ const styles = StyleSheet.create({
     color: '#3e3e3e',
     fontFamily: variables.secondaryFont,
     fontSize: 18,
+    lineHeight: 24,
+    marginTop: 5,
   },
   price: {
     color: variables.primaryColor,
+    paddingLeft: 15,
+  },
+  title: {
+    flexShrink: 1,
   },
 });
 
@@ -101,7 +107,7 @@ class SightTile extends Component {
           />
         </CardItem>
         <CardItem style={styles.header} >
-          <Text style={styles.heading}>{name}</Text>
+          <Text style={[styles.heading, styles.title]}>{name}</Text>
           <Text style={[styles.heading, styles.price]}>
             {`${i18n.pricePrefix} ${price} zł`}
           </Text>
@@ -139,7 +145,7 @@ class SightTile extends Component {
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal()}
             sight={{
-              city: requestData.location.city,
+              city: requestData.location ? requestData.location.city : '',
               id: requestData.id,
               name: requestData.name,
             }}
