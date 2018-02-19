@@ -57,7 +57,9 @@ export default class TicketSelectModal extends Component {
       />
     );
 
-    return step > 1 ? Component : <View />;
+    const hasButton = !this.isPredefinedDate() && step > 1;
+
+    return hasButton ? Component : <View />;
   };
 
   getButtonLabel = (step) => {
@@ -86,7 +88,7 @@ export default class TicketSelectModal extends Component {
   getLocation = (sight) => {
     const city = sight.city ? `, ${sight.city}` : '';
 
-    return `${sight.name}${city}`;
+    return city.length ? `${sight.name}${city}` : '';
   };
 
   getStepComponent = (step) => {
@@ -214,9 +216,21 @@ export default class TicketSelectModal extends Component {
     return isLastStep && !(hasCheckedAgreements && hasSelectedTickets);
   };
 
+  isPredefinedDate = () => {
+    const { entries } = this.props;
+
+    return entries.some(({ predefinedDate }) => predefinedDate === true);
+  };
+
   mapPropsToState = (props) => {
     const { agreements: propAgreements, sight, entries } = props;
+    let { step, totalSteps } = this.state;
+
     const agreements = propAgreements.map((item, index) => ({ key: index })) || [];
+
+    if (step < totalSteps && this.isPredefinedDate()) {
+      step =  step + 1;
+    }
 
     this.setState({
       agreements,
@@ -224,6 +238,7 @@ export default class TicketSelectModal extends Component {
         ...sight,
         entries,
       },
+      step,
     });
   };
 

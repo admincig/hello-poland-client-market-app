@@ -66,7 +66,7 @@ class Details extends Component {
     return (
       <Card style={styles.card}>
         <Text style={styles.title}>{title}</Text>
-        {this.renderRow('map-pin', location)}
+        {location.length ? this.renderRow('map-pin', location) : null}
         {this.renderRow('calendar', date)}
       </Card>
     );

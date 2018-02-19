@@ -14,9 +14,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   header: {
+    flexShrink: 1,
     fontWeight: '500',
   },
   image: {
+    alignSelf: 'flex-start',
     height: 22,
     overflow: 'visible',
     paddingHorizontal: 11,
@@ -51,7 +53,7 @@ class TicketCard extends Component {
           header
           style={styles.item}
         >
-          <Text style={styles.header}>{`${name}, ${city}`}</Text>
+          <Text style={styles.header}>{`${name}${city ? ', ' + city : ''}`}</Text>
           {actions.length ?
             <IconButton
               iconComponent={Image}
