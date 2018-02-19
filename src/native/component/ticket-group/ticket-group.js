@@ -14,6 +14,7 @@ class TicketGroup extends Component {
     const { city } = location || {};
 
     const title = `${name}${city ? ', ' + city : ''}`;
+
     return (
       <TicketCard>
         <TicketCardHeader title={title}>

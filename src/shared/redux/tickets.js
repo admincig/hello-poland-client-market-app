@@ -5,7 +5,6 @@ import { types as userTypes } from './user';
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
 
-const mock = [{"id":4,"sight":{"id":1,"name":"Kolejkowo","location":{"latitude":51.108208,"longitude":17.019586,"street":"pl. Orląt Lwowskich 20B","zipCode":"53-605","city":"Wrocław","country":"Polska"}},"date":"2018-02-17T07:51:22.000+01:00","entries":[{"name":"Normalny","quantity":1}]},{"id":2,"sight":{"id":4,"name":"Śladami Eberharda Mocka (cz. III) – życie w dawnym Breslau 23.02.18","location":null},"date":"2018-02-23T00:00:00.000+01:00","entries":[{"name":"Normalny","quantity":3}]},{"id":3,"sight":{"id":5,"name":"Zakochany Wrocław - wycieczka z motywem miłosnym 24.02.18","location":null},"date":"2018-02-24T00:00:00.000+01:00","entries":[{"name":"Normalny","quantity":1}]}]
 
 /*
  * TYPES
@@ -228,12 +227,8 @@ const fetchTicketsListLogic = createLogic({
   ],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
-    debugger;
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => {
-        console.log(JSON.stringify(data));
-        fetchTicketsListSuccess(data);
-      })
+      .then(({ data }) => fetchTicketsListSuccess(data))
       .catch(({ response: { data, status }}) => fetchTicketsListFailure(data, status));
   },
 });
@@ -252,8 +247,7 @@ export const logic = {
 
 const initialState = {
   ticket: {},
-  // tickets: [],
-  tickets: mock,
+  tickets: [],
 };
 
 const reducer = (state = initialState, action) => {
@@ -271,7 +265,7 @@ const reducer = (state = initialState, action) => {
     }),
     [FETCH_LIST_SUCCESS]: () => ({
       ...state,
-      // tickets: action.data,
+      tickets: action.data,
     }),
   };
 

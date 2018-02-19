@@ -14,6 +14,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#3e3e3e',
+    flexShrink: 1,
     fontWeight: '500',
   },
 });
