@@ -1,5 +1,7 @@
 import { createStore, applyMiddleware, compose } from 'redux';
 import { createLogicMiddleware } from 'redux-logic';
+import { persistStore, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
 import createHttpClient from '../shared/services/http-client';
 import rootReducer from './reducer';
 import logic from './logic';
@@ -10,18 +12,31 @@ export default function configureStore(initialState) {
     port: 8000,
     realtime: true,
   };
+  const persistConfig = {
+    debug: true,
+    key: 'root',
+    storage,
+  };
+
   const composeEnhancers = compose;
   const logicMiddleware = createLogicMiddleware(logic);
 
-  const store = createStore(rootReducer, initialState, composeEnhancers(
+  const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+  const store = createStore(persistedReducer, initialState, composeEnhancers(
     applyMiddleware(
       logicMiddleware,
     ),
   ));
 
+  const persistor = persistStore(store);
+
   const { http } = initialState.config.app;
 
   logicMiddleware.addDeps({ httpClient: createHttpClient(store, http) });
 
-  return store;
+  return {
+    persistor,
+    store,
+  };
 }

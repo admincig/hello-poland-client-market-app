@@ -49,6 +49,7 @@ App.propTypes = {
 };
 
 function mapStateToProps(state) {
+  console.log(state);
   return {
     redirects: configSelectors.getParsedRedirects(state),
     views: configSelectors.getViewsAsArray(state),
