@@ -55,13 +55,12 @@ const clearTickets = () => ({
   type: CLEAR_TICKETS,
 });
 
-const deleteTicket = data => ({
+const deleteTicket = (ticketId) => ({
   type: DELETE_TICKET,
   payload: {
-    url: '/tickets',
+    url: `/tickets/${ticketId}`,
     method: 'delete',
   },
-  data,
 });
 
 const deleteTicketCancel = () => ({
@@ -76,6 +75,10 @@ const deleteTicketFailure = (data, status) => ({
 
 const deleteTicketSuccess = () => ({
   type: DELETE_TICKET_SUCCESS,
+  payload: {
+    url: '/tickets',
+    method: 'get',
+  },
 });
 
 const fetchTicketItem = (id) => ({
@@ -190,6 +193,7 @@ const deleteTicketLogic = createLogic({
   async process({ action: { payload }, httpClient, cancelled$ }) {
     try {
       await httpClient.cancellable(payload, cancelled$);
+
       return deleteTicketSuccess();
     } catch(error) {
       return deleteTicketFailure(error);
@@ -224,6 +228,7 @@ const fetchTicketsListLogic = createLogic({
   ],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
+    debugger;
     return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => {
         console.log(JSON.stringify(data));

@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { getFormattedDate } from '../../../shared/utils/date';
 import TicketCard from '../ticket-card-new/ticket-card';
+import TicketCardActions from '../ticket-card-new/ticket-card-actions';
 import TicketCardHeader from '../ticket-card-new/ticket-card-header';
 import TicketCardItem from '../ticket-card-new/ticket-card-item';
 import TicketCardEntries from '../ticket-card-new/ticket-card-entries';
