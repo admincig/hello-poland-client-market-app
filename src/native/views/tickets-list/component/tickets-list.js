@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
-import {StyleSheet, TouchableOpacity} from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity } from 'react-native';
 import { Container, Content, Text, View } from 'native-base';
 import TicketGroup from '../../../component/ticket-group/ticket-group';
 import i18n from '../i18n/pl';
@@ -49,6 +49,25 @@ class TicketsList extends Component {
     setTitle(i18n.title);
   }
 
+  handleActionPress = (actionType, ticketId) => {
+    if (actionType === 'DELETE') {
+      Alert.alert(
+        '',
+        i18n.deleteText,
+        [
+          { text: i18n.cancel, style: 'cancel' },
+          { text: i18n.delete, onPress: () => this.handleTicketDelete(ticketId) }
+        ]
+      );
+    }
+  };
+
+  handleTicketDelete = (ticketId) => {
+    const { deleteTicket } = this.props;
+
+    deleteTicket(ticketId);
+  };
+
   getViewURL = (path, params) => {
     return Object.keys(params).reduce((next, key) => {
       return next.replace(`:${key}`, params[key]);
@@ -69,7 +88,11 @@ class TicketsList extends Component {
                 key={index}
                 to={this.getViewURL(path, { id: ticket.id })}
               >
-                <TicketGroup ticket={ticket} />
+                <TicketGroup
+                  actions={ACTIONS}
+                  onActionPress={(action) => this.handleActionPress(action.type, ticket.id)}
+                  ticket={ticket}
+                />
               </Link>
             ))
             :
@@ -97,8 +120,8 @@ TicketsList.propTypes = {
     sight: PropTypes.shape({
       id: PropTypes.number,
       location: PropTypes.shape({
-        city: PropTypes.string.isRequired,
-      }).isRequired,
+        city: PropTypes.string,
+      }),
       name: PropTypes.string.isRequired,
     }).isRequired,
   })).isRequired,

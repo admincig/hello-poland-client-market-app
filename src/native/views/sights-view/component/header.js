@@ -24,8 +24,11 @@ const styles = StyleSheet.create({
   },
   title: {
     color: variables.primaryColor,
+    flexShrink: 1,
     fontFamily: variables.palanquinDark,
     fontSize: 32,
+    lineHeight: 40,
+    marginTop: 15,
   },
 });
 
