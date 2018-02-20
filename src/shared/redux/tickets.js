@@ -1,7 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
 import { types as userTypes } from './user';
-import ticketsCommons from './commons/tickets.commons';
 
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
@@ -228,7 +227,6 @@ const fetchTicketsListLogic = createLogic({
   ],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
-    debugger;
     return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => fetchTicketsListSuccess(data))
       .catch(({ response: { data, status }}) => fetchTicketsListFailure(data, status));

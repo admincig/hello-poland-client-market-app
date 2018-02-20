@@ -11,11 +11,13 @@ class TicketGroup extends Component {
   render() {
     const { actions, onActionPress, ticket } = this.props;
     const { date, entries, sight: { location, name } } = ticket;
-    const { city } = location;
+    const { city } = location || {};
+
+    const title = `${name}${city ? ', ' + city : ''}`;
 
     return (
       <TicketCard>
-        <TicketCardHeader title={`${name}, ${city}`}>
+        <TicketCardHeader title={title}>
           {actions.length
             ? <TicketCardActions actions={actions} onActionPress={onActionPress} />
             : null
@@ -41,8 +43,8 @@ TicketGroup.propTypes = {
     sight: PropTypes.shape({
       id: PropTypes.number,
       location: PropTypes.shape({
-        city: PropTypes.string.isRequired,
-      }).isRequired,
+        city: PropTypes.string,
+      }),
       name: PropTypes.string.isRequired,
     }).isRequired,
   }).isRequired,
