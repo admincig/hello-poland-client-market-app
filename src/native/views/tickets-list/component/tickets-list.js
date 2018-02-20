@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
-import { Alert, StyleSheet, TouchableOpacity } from 'react-native';
-import { Container, Content, Text, View } from 'native-base';
+import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Container, Content, Text } from 'native-base';
 import TicketGroup from '../../../component/ticket-group/ticket-group';
 import i18n from '../i18n/pl';
 

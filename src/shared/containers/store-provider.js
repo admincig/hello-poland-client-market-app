@@ -17,10 +17,6 @@ class StoreProvider extends Component {
     this.store = configuredStore.store;
   }
 
-  componentDidMount() {
-    this.persistor.purge();
-  }
-
   render() {
     return (
       <Provider store={this.store}>

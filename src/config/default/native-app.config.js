@@ -5,6 +5,12 @@ export default {
   http: {
     baseURL: `${host}/api/v1`,
   },
+  persistanceWhitelist: [
+    'cart',
+    'config',
+    'tickets',
+    'user',
+  ],
   facebook: {
     auth: {
       appId: '146440259361558',

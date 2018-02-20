@@ -12,10 +12,14 @@ export default function configureStore(initialState) {
     port: 8000,
     realtime: true,
   };
+  const { config: { app: appConfig } } = initialState;
+  const { http, persistanceWhitelist } = appConfig;
+
   const persistConfig = {
     debug: true,
     key: 'root',
     storage,
+    whitelist: persistanceWhitelist,
   };
 
   const composeEnhancers = compose;
@@ -30,8 +34,6 @@ export default function configureStore(initialState) {
   ));
 
   const persistor = persistStore(store);
-
-  const { http } = initialState.config.app;
 
   logicMiddleware.addDeps({ httpClient: createHttpClient(store, http) });
 
