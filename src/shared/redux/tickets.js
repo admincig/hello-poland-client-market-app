@@ -1,7 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
 import { types as userTypes } from './user';
-import ticketsCommons from './commons/tickets.commons';
 
 export const name = 'tickets';
 const prefix = `shared/${name}/`;
@@ -55,13 +54,12 @@ const clearTickets = () => ({
   type: CLEAR_TICKETS,
 });
 
-const deleteTicket = data => ({
+const deleteTicket = (ticketId) => ({
   type: DELETE_TICKET,
   payload: {
-    url: '/tickets',
+    url: `/tickets/${ticketId}`,
     method: 'delete',
   },
-  data,
 });
 
 const deleteTicketCancel = () => ({
@@ -76,6 +74,10 @@ const deleteTicketFailure = (data, status) => ({
 
 const deleteTicketSuccess = () => ({
   type: DELETE_TICKET_SUCCESS,
+  payload: {
+    url: '/tickets',
+    method: 'get',
+  },
 });
 
 const fetchTicketItem = (id) => ({
@@ -190,6 +192,7 @@ const deleteTicketLogic = createLogic({
   async process({ action: { payload }, httpClient, cancelled$ }) {
     try {
       await httpClient.cancellable(payload, cancelled$);
+
       return deleteTicketSuccess();
     } catch(error) {
       return deleteTicketFailure(error);

@@ -126,8 +126,14 @@ class SightView extends Component {
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
           <SightTickets tickets={sight.tickets} />
-          <SightLocation location={sight.location} />
-          <SightContact contact={contact} />
+          {sight.location
+            ? <SightLocation location={sight.location} />
+            : null
+          }
+          {email && phone
+            ? <SightContact contact={contact} />
+            : null
+          }
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
@@ -139,7 +145,7 @@ class SightView extends Component {
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{
-            city: sight.location.city,
+            city: sight.location ? sight.location.city : '',
             id: sight.id,
             name: sight.name,
           }}

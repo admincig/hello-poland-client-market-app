@@ -14,12 +14,26 @@ const styles = StyleSheet.create({
 });
 
 class TicketDetails extends Component {
+  getAddress = (location) => {
+    const { city, street, zipCode } = location || {};
+    let address = '';
+
+    if (street) {
+      address += `${street}${city ? '\n' : ''}`;
+    }
+
+    if (city) {
+      address += `${zipCode ? zipCode + ' ' : ''}${city}`;
+    }
+
+    return address;
+  };
+
   render() {
     const { entry, ticket } = this.props;
     const { buyer, date, sight: { location, name } } = ticket;
-    const { city, street, zipCode } = location;
 
-    const address = `${street}\n${zipCode} ${city}`;
+    const address = this.getAddress(location);
 
     return (
       <TicketCard style={styles.card}>
@@ -27,7 +41,10 @@ class TicketDetails extends Component {
           <TicketCardHeader large title={name} />
           <TicketCardItem iconName='calendar' text={getFormattedDate(date)} />
           <TicketCardItem iconName='user' text={buyer} />
-          <TicketCardItem iconName='map-pin' text={address} />
+          {address.length
+            ? <TicketCardItem iconName='map-pin' text={address} />
+            : null
+          }
         </View>
         <TicketDetailsBarcode name={entry.name} value={entry.value} />
       </TicketCard>
@@ -48,10 +65,10 @@ TicketDetails.propTypes = {
     sight: PropTypes.shape({
       id: PropTypes.number,
       location: PropTypes.shape({
-        city: PropTypes.string.isRequired,
-        street: PropTypes.string.isRequired,
+        city: PropTypes.string,
+        street: PropTypes.string,
         zipCode: PropTypes.string,
-      }).isRequired,
+      }),
       name: PropTypes.string.isRequired,
     }).isRequired,
   }).isRequired,
