@@ -8,14 +8,15 @@ import {
 import Layout from '../../container/layout';
 import ViewComponent from './component/tickets-view';
 
-const mapStateToProps = state => ({
-  ticket: ticketSelectors.getTicket(state),
+const mapStateToProps = (state, { match: { params }}) => ({
+  barcodes: ticketSelectors.getBarcodesByTicketId(state, params.id),
+  ticket: ticketSelectors.getTicketById(state, params.id),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    clearTicketItem: ticketActions.clearTicketItem,
     fetchTicketItem: ticketActions.fetchTicketItem,
+    setBarcode: ticketActions.setBarcode,
   }, dispatch),
 });
 

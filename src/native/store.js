@@ -1,8 +1,9 @@
 import { createStore, applyMiddleware, compose } from 'redux';
 import { createLogicMiddleware } from 'redux-logic';
-import { persistStore, persistReducer } from 'redux-persist';
+import { createMigrate, persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import createHttpClient from '../shared/services/http-client';
+import storeMigrations from '../shared/services/redux-migrations';
 import rootReducer from './reducer';
 import logic from './logic';
 
@@ -13,14 +14,23 @@ export default function configureStore(initialState) {
     realtime: true,
   };
   const { config: { app: appConfig } } = initialState;
-  const { http, persistanceWhitelist } = appConfig;
+  const { http, persistance } = appConfig;
 
-  const persistConfig = {
-    debug: true,
+  let persistConfig = {
+    debug: __DEV__,
     key: 'root',
+    migrate: createMigrate(storeMigrations, {
+      debug: __DEV__,
+    }),
     storage,
-    whitelist: persistanceWhitelist,
   };
+
+  if (persistance && Object.keys(persistance).length) {
+    persistConfig = {
+      ...persistConfig,
+      ...persistance,
+    }
+  }
 
   const composeEnhancers = compose;
   const logicMiddleware = createLogicMiddleware(logic);

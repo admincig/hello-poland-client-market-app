@@ -20,7 +20,7 @@ class StoreProvider extends Component {
   render() {
     return (
       <Provider store={this.store}>
-        <PersistGate loading={null} onBeforeLift={() => console.log('before lift')} persistor={this.persistor}>
+        <PersistGate loading={null} onBeforeLift={() => {}} persistor={this.persistor}>
           {this.props.children}
         </PersistGate>
       </Provider>
