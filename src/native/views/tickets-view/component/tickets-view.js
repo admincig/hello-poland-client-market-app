@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Container, Content, Text } from 'native-base';
 import TicketDetails from '../../../component/ticket-details/ticket-details';
 import Loader from '../../../component/loader/loader';
+import Offline from '../../../component/offline';
 import CardSwipe from '../../../component/card-swipe'
 import { getImageAsBase64 } from '../../../../shared/utils/barcode';
 
@@ -45,19 +46,25 @@ class TicketsView extends Component {
     totalEntries: 0,
   };
   componentWillMount() {
-    const { fetchTicketItem, match } = this.props;
+    const { fetchTicketItem, isConnected, match } = this.props;
     const { params: { id }} = match;
 
-    fetchTicketItem(id);
+    if (isConnected) {
+      fetchTicketItem(id);
+    }
   }
 
   componentWillReceiveProps(nextProps) {
-    const { barcodes, ticket } = nextProps;
+    const { barcodes, ticket, isConnected } = nextProps;
 
     if (Object.keys(ticket).length) {
       const { entries } = ticket;
+
       this.mapEntriesToState(entries);
-      this.fetchTicketBarcodes(ticket, barcodes);
+
+      if (isConnected) {
+        this.fetchTicketBarcodes(ticket, barcodes);
+      }
     }
   }
 
@@ -108,10 +115,10 @@ class TicketsView extends Component {
 
   render() {
     const { mappedEntries, selectedEntry, totalEntries } = this.state;
-    const { barcodes, ticket } = this.props;
+    const { barcodes, isConnected, ticket } = this.props;
 
     if (!Object.keys(ticket).length) {
-      return <Loader />
+      return isConnected ? <Loader /> : <Offline />;
     }
 
     return (
@@ -144,6 +151,7 @@ TicketsView.propTypes = {
     value: PropTypes.string,
   })).isRequired,
   fetchTicketItem: PropTypes.func.isRequired,
+  isConnected: PropTypes.bool,
   setBarcode: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     id: PropTypes.number,

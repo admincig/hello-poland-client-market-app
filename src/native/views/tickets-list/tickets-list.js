@@ -11,6 +11,7 @@ import Layout from '../../container/layout';
 import ViewComponent from './component/tickets-list';
 
 const mapStateToProps = state => ({
+  isConnected: state.network.isConnected,
   tickets: ticketSelectors.getTickets(state),
   ticketsViewConfig: configSelectors.getViewByName(state, 'TicketsView'),
 });

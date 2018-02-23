@@ -10,6 +10,7 @@ import ViewComponent from './component/tickets-view';
 
 const mapStateToProps = (state, { match: { params }}) => ({
   barcodes: ticketSelectors.getBarcodesByTicketId(state, params.id),
+  isConnected: state.network.isConnected,
   ticket: ticketSelectors.getTicketById(state, params.id),
 });
 

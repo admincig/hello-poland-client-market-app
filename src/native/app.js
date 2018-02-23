@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
+import { withNetworkConnectivity } from 'react-native-offline';
 import { Container } from 'native-base';
 import { selectors as configSelectors } from '../shared/redux/config';
 import { actions as userActions } from '../shared/redux/user';
@@ -49,6 +50,7 @@ App.propTypes = {
 };
 
 function mapStateToProps(state) {
+  console.log(state);
   return {
     redirects: configSelectors.getParsedRedirects(state),
     views: configSelectors.getViewsAsArray(state),
@@ -64,6 +66,9 @@ function mapDispatchToProps(dispatch) {
 }
 
 export default compose(
+  withNetworkConnectivity({
+    withRedux: true,
+  }),
   withRouter,
   connect(
     mapStateToProps,

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Container, Content, Text } from 'native-base';
+import Offline from '../../../component/offline';
 import TicketGroup from '../../../component/ticket-group/ticket-group';
 import i18n from '../i18n/pl';
 
@@ -43,9 +44,12 @@ const ACTIONS = [
 
 class TicketsList extends Component {
   componentWillMount() {
-    const { fetchTicketsList, setTitle } = this.props;
+    const { fetchTicketsList, isConnected, setTitle } = this.props;
 
-    fetchTicketsList();
+    if (isConnected) {
+      fetchTicketsList();
+    }
+
     setTitle(i18n.title);
   }
 
@@ -63,9 +67,11 @@ class TicketsList extends Component {
   };
 
   handleTicketDelete = (ticketId) => {
-    const { deleteTicket } = this.props;
+    const { deleteTicket, isConnected } = this.props;
 
-    deleteTicket(ticketId);
+    if (isConnected) {
+      deleteTicket(ticketId);
+    }
   };
 
   getViewURL = (path, params) => {
@@ -109,6 +115,7 @@ class TicketsList extends Component {
 TicketsList.propTypes = {
   deleteTicket: PropTypes.func.isRequired,
   fetchTicketsList: PropTypes.func.isRequired,
+  isConnected: PropTypes.bool,
   setTitle: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number.isRequired,
