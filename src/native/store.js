@@ -18,7 +18,7 @@ export default function configureStore(initialState) {
 
   let persistConfig = {
     debug: __DEV__,
-    key: 'root',
+    key: 'root', // AsyncStorage key
     migrate: createMigrate(storeMigrations, {
       debug: __DEV__,
     }),
@@ -29,7 +29,7 @@ export default function configureStore(initialState) {
     persistConfig = {
       ...persistConfig,
       ...persistance,
-    }
+    };
   }
 
   const composeEnhancers = compose;

@@ -12,7 +12,7 @@ export default {
       'tickets',
       'user',
     ],
-    version: 1,
+    version: 5,
   },
   facebook: {
     auth: {
