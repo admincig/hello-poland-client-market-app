@@ -271,7 +271,7 @@ class CartView extends Component {
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal(modalType.TICKET)}
             sight={{
-              city: sight.location.city,
+              city: sight.location ? sight.location.city : '',
               id: sight.id,
               name: sight.name,
             }}

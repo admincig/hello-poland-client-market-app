@@ -82,7 +82,7 @@ export default class TicketSelectModal extends Component {
       date = entries[0].date;
     }
 
-    return date;
+    return moment(date).hour(1).minute(0).second(0).format();
   };
 
   getLocation = (sight) => {
@@ -122,6 +122,10 @@ export default class TicketSelectModal extends Component {
   handleActionButtonPress = () => {
     const { onActionButtonPress } = this.props;
     const { data } = this.state;
+
+    if (data.entries.some(({ date }) => date === null)) {
+      return new Error('Some dates are null');
+    }
 
     onActionButtonPress(data);
 
