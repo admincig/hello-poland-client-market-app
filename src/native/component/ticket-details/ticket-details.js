@@ -30,7 +30,7 @@ class TicketDetails extends Component {
   };
 
   render() {
-    const { entry, ticket } = this.props;
+    const { barcode, entry, ticket } = this.props;
     const { buyer, date, sight: { location, name } } = ticket;
 
     const address = this.getAddress(location);
@@ -46,13 +46,18 @@ class TicketDetails extends Component {
             : null
           }
         </View>
-        <TicketDetailsBarcode name={entry.name} value={entry.value} />
+        <TicketDetailsBarcode name={entry.name} barcode={barcode} />
       </TicketCard>
     );
   }
 }
 
 TicketDetails.propTypes = {
+  barcode: PropTypes.shape({
+    data: PropTypes.string,
+    ticketId: PropTypes.number,
+    value: PropTypes.string,
+  }),
   entry: PropTypes.shape({
     name: PropTypes.string.isRequired,
     value: PropTypes.string.isRequired,

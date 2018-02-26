@@ -75,7 +75,7 @@ CardSwipe.propTypes = {
 
 CardSwipe.defaultProps = {
   onChange: () => {},
-  renderEmpty: () => {},
+  renderEmpty: () => null,
 };
 
 export default CardSwipe;

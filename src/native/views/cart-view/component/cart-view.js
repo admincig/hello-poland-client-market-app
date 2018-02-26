@@ -210,7 +210,7 @@ class CartView extends Component {
   };
 
   render() {
-    const { recommended, ticketEntries, tickets } = this.props;
+    const { isConnected, recommended, ticketEntries, tickets } = this.props;
     const { orderModalVisible, sight, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
@@ -259,7 +259,7 @@ class CartView extends Component {
             }
         </Content>
         <HumongousButton
-          disabled={tickets.length === 0}
+          disabled={!isConnected || tickets.length === 0}
           float
           onPress={() => this.handlePaymentButtonPress()}
           text={i18n.button}
@@ -301,6 +301,7 @@ CartView.propTypes = {
   deleteSightEntries: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func.isRequired,
   fetchSight: PropTypes.func.isRequired,
+  isConnected: PropTypes.bool,
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),

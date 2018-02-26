@@ -4,7 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { Container, Content, Text } from 'native-base';
 import TicketDetails from '../../../component/ticket-details/ticket-details';
 import Loader from '../../../component/loader/loader';
-import CardSwipe from '../../../component/card-swipe';
+import Offline from '../../../component/offline';
+import CardSwipe from '../../../component/card-swipe'
+import { getImageAsBase64 } from '../../../../shared/utils/barcode';
 
 const variables = {
   backgroundColor: '#fcfcfc',
@@ -44,26 +46,40 @@ class TicketsView extends Component {
     totalEntries: 0,
   };
   componentWillMount() {
-    const { fetchTicketItem, match } = this.props;
+    const { fetchTicketItem, isConnected, match } = this.props;
     const { params: { id }} = match;
 
-    fetchTicketItem(id);
-  }
-
-  componentWillReceiveProps(nextProps) {
-    const { ticket } = nextProps;
-
-    if (Object.keys(ticket).length) {
-      const { entries } = ticket;
-      this.mapEntriesToState(entries);
+    if (isConnected) {
+      fetchTicketItem(id);
     }
   }
 
-  componentWillUnmount() {
-    const { clearTicketItem } = this.props;
+  componentWillReceiveProps(nextProps) {
+    const { barcodes, ticket, isConnected } = nextProps;
 
-    clearTicketItem();
+    if (Object.keys(ticket).length) {
+      const { entries } = ticket;
+
+      this.mapEntriesToState(entries);
+
+      if (isConnected) {
+        this.fetchTicketBarcodes(ticket, barcodes);
+      }
+    }
   }
+
+  fetchTicketBarcodes = ({ entries, id }, barcodes) => {
+    entries.reduce((acc, { numbers }) => {
+      return [
+        ...acc,
+        ...numbers.filter((number) => !barcodes.some(({ value }) => value === number)),
+      ];
+    }, []).forEach((number) => this.persistBarcode(id, number));
+  };
+
+  getBarcodeByEntryValue = (barcodes, value) => {
+    return barcodes.find(({ value: barcodeValue }) => barcodeValue === value) || {};
+  };
 
   handleCardChange = (selectedEntry) => this.setState({ selectedEntry });
 
@@ -83,12 +99,26 @@ class TicketsView extends Component {
     });
   };
 
+  persistBarcode = async (ticketId, value) => {
+    const { setBarcode } = this.props;
+
+    const data = await getImageAsBase64(value, 160);
+
+    if (data && data.length) {
+      setBarcode({
+        data,
+        value,
+        ticketId,
+      });
+    }
+  };
+
   render() {
     const { mappedEntries, selectedEntry, totalEntries } = this.state;
-    const { ticket } = this.props;
+    const { barcodes, isConnected, ticket } = this.props;
 
     if (!Object.keys(ticket).length) {
-      return <Loader />
+      return isConnected ? <Loader /> : <Offline />;
     }
 
     return (
@@ -99,7 +129,13 @@ class TicketsView extends Component {
             <CardSwipe
               dataSource={mappedEntries}
               onChange={(selectedItem) => this.handleCardChange(selectedItem)}
-              renderItem={(entry) => <TicketDetails entry={entry} ticket={ticket}/>}
+              renderItem={(entry) => (
+                <TicketDetails
+                  barcode={this.getBarcodeByEntryValue(barcodes, entry.value)}
+                  entry={entry}
+                  ticket={ticket}
+                />
+              )}
             />
           </View>
         </Content>
@@ -109,8 +145,14 @@ class TicketsView extends Component {
 }
 
 TicketsView.propTypes = {
-  clearTicketItem: PropTypes.func.isRequired,
+  barcodes: PropTypes.arrayOf(PropTypes.shape({
+    data: PropTypes.string,
+    ticketId: PropTypes.number,
+    value: PropTypes.string,
+  })).isRequired,
   fetchTicketItem: PropTypes.func.isRequired,
+  isConnected: PropTypes.bool,
+  setBarcode: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     id: PropTypes.number,
     buyer: PropTypes.string,
