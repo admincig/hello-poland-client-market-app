@@ -1,4 +1,5 @@
 import { combineReducers } from 'redux';
+import { reducer as network } from 'react-native-offline';
 import cart, { name as cartName } from '../shared/redux/cart';
 import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
@@ -15,6 +16,7 @@ const reducer = combineReducers({
   [sightsName]: sights,
   [ticketsName]: tickets,
   [userName]: user,
+  network,
 });
 
 export default reducer;

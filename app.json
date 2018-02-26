@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "hello-poland",
-    "version": "0.1.26",
+    "version": "0.1.27",
     "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "25.0.0",
@@ -14,6 +14,9 @@
     },
     "android": {
       "package": "pl.fream.hellopoland",
+      "permissions": [
+
+      ],
       "versionCode": 1
     },
     "ios": {

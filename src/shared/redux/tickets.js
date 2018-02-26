@@ -12,6 +12,7 @@ const prefix = `shared/${name}/`;
 
 const CLEAR_ITEM = `${prefix}CLEAR_ITEM`;
 const CLEAR_TICKETS = `${prefix}CLEAR_TICKETS`;
+const DELETE_BARCODE = `${prefix}DELETE_BARCODE`;
 const DELETE_TICKET = `${prefix}DELETE_TICKET`;
 const DELETE_TICKET_CANCEL = `${prefix}DELETE_TICKET_CANCEL`;
 const DELETE_TICKET_FAILURE = `${prefix}DELETE_TICKET_FAILURE`;
@@ -24,9 +25,12 @@ const FETCH_LIST = `${prefix}FETCH_LIST`;
 const FETCH_LIST_CANCEL = `${prefix}FETCH_LIST_CANCEL`;
 const FETCH_LIST_FAILURE = `${prefix}FETCH_LIST_FAILURE`;
 const FETCH_LIST_SUCCESS = `${prefix}FETCH_LIST_SUCCESS`;
+const SET_BARCODE = `${prefix}SET_BARCODE`;
 
 export const types = {
+  CLEAR_ITEM,
   CLEAR_TICKETS,
+  DELETE_BARCODE,
   DELETE_TICKET,
   DELETE_TICKET_CANCEL,
   DELETE_TICKET_FAILURE,
@@ -39,6 +43,7 @@ export const types = {
   FETCH_LIST_CANCEL,
   FETCH_LIST_FAILURE,
   FETCH_LIST_SUCCESS,
+  SET_BARCODE,
 };
 
 
@@ -46,8 +51,11 @@ export const types = {
  * ACTIONS
  */
 
-const clearTicketItem = () => ({
+const clearTicketItem = (id) => ({
   type: CLEAR_ITEM,
+  data: {
+    id,
+  },
 });
 
 const clearTickets = () => ({
@@ -126,9 +134,15 @@ const fetchTicketsListSuccess = data => ({
   data,
 });
 
+const setBarcode = data => ({
+  type: SET_BARCODE,
+  data,
+});
+
 export const actions = {
   clearTicketItem,
   clearTickets,
+  // deleteBarcode,
   deleteTicket,
   deleteTicketCancel,
   deleteTicketFailure,
@@ -141,12 +155,27 @@ export const actions = {
   fetchTicketsListCancel,
   fetchTicketsListFailure,
   fetchTicketsListSuccess,
+  setBarcode,
 };
 
 
 /*
  * SELECTORS
  */
+
+const getBarcodeById = (state, id) => {
+  const barcodes = getBarcodes(state);
+
+  return barcodes.find(({ id: barcodeId }) => barcodeId === +id) || {};
+};
+
+const getBarcodes = (state) => getState(state).barcodes;
+
+const getBarcodesByTicketId = (state, id) => {
+  const barcodes = getBarcodes(state);
+
+  return barcodes.filter(({ ticketId: ticketId }) => ticketId === +id);
+};
 
 /**
  * Returns state
@@ -157,13 +186,20 @@ export const actions = {
  */
 const getState = state => state[name];
 
-const getTicket = state => getState(state).ticket;
+const getTicketById = (state, id) => {
+  const items = getState(state).items;
 
-const getTickets = state => getState(state).tickets;
+  return items.find(({ id: itemId }) => itemId === +id) || {};
+};
+
+const getTickets = state => getState(state).list;
 
 export const selectors = {
+  getBarcodeById,
+  getBarcodes,
+  getBarcodesByTicketId,
   getState,
-  getTicket,
+  getTicketById,
   getTickets,
 };
 
@@ -246,27 +282,60 @@ export const logic = {
  */
 
 const initialState = {
-  ticket: {},
-  tickets: [],
+  barcodes: [],
+  items: [],
+  list: [],
 };
 
 const reducer = (state = initialState, action) => {
   const actions = {
     [CLEAR_ITEM]: () => ({
       ...state,
-      ticket: {},
+      barcodes: [],
+      items: [],
+      list: [],
     }),
     [CLEAR_TICKETS]: () => ({
       ...initialState,
     }),
+    [DELETE_BARCODE]: () => {
+      const { barcodes } = state;
+      const { data: { value } } = action;
+      const index = barcodes.findIndex(({ value: barcodeValue }) => barcodeValue === value);
+
+      return {
+        ...state,
+        barcodes: [
+          ...barcodes.slice(0, index < 0 ? 0 : index),
+          ...barcodes.slice(index + 1),
+        ]
+      }
+    },
     [FETCH_ITEM_SUCCESS]: () => ({
       ...state,
-      ticket: action.data,
+      items: [
+        ...state.items,
+        action.data
+      ],
     }),
     [FETCH_LIST_SUCCESS]: () => ({
       ...state,
-      tickets: action.data,
+      list: action.data,
     }),
+    [SET_BARCODE]: () => {
+      const { barcodes } = state;
+      const { value } = action.data;
+      const index = barcodes.findIndex(({ value: barcodeValue }) => barcodeValue === value);
+
+      return {
+        ...state,
+        barcodes: [
+          ...barcodes.slice(0, index < 0 ? 0 : index),
+          action.data,
+          ...barcodes.slice(index + 1),
+        ],
+      };
+    },
   };
 
   return (actions[action.type] && actions[action.type]()) || state;
