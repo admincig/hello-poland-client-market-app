@@ -16,6 +16,7 @@ import CartView from './component/cart-view';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
+  isConnected: state.network.isConnected,
   recommended: sightsSelectors.getSights(state),
   sight: sightsSelectors.getSight(state),
   sightEntries: cartSelectors.getSightEntries(state),

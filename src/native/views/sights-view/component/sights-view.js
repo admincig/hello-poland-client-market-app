@@ -4,6 +4,7 @@ import { Container, Content } from 'native-base';
 import _cloneDeep from 'lodash/cloneDeep';
 import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
+import Offline from '../../../component/offline';
 import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
@@ -97,11 +98,11 @@ class SightView extends Component {
   };
 
   render() {
-    const { baseURL, sight } = this.props;
+    const { baseURL, isConnected, sight } = this.props;
     const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
-      return <Loader />;
+      return isConnected ? <Loader /> : <Offline />;
     }
 
     const { email, phone } = sight;
@@ -162,6 +163,7 @@ SightView.propTypes = {
   cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
+  isConnected: PropTypes.bool,
   sight: PropTypes.shape({}).isRequired,
 };
 
