@@ -25,7 +25,11 @@ const styles = StyleSheet.create({
 });
 
 const OrderError = ({ error }) => {
-  const { status } = error;
+  let { status } = error;
+
+  if (!i18n.error[status]) {
+    status = 500;
+  }
 
   return (
     <Content contentContainerStyle={styles.content} >
@@ -33,23 +37,20 @@ const OrderError = ({ error }) => {
         source={OutOfTickets}
         style={styles.image}
       />
-      {i18n.error[status] ?
-        i18n.error[status].map((message, index) => {
-          const headlineStyle = index === 0 ? styles.headline : null;
+      {i18n.error[status].map((message, index) => {
+        const headlineStyle = index === 0 ? styles.headline : null;
 
-          return (
-            <Text
-              key={index}
-              style={[
-                styles.text,
-                headlineStyle,
-              ]}
-            >
-              {message}
-            </Text>);
+        return (
+          <Text
+            key={index}
+            style={[
+              styles.text,
+              headlineStyle,
+            ]}
+          >
+            {message}
+          </Text>);
         })
-        :
-        null
       }
     </Content>
   );

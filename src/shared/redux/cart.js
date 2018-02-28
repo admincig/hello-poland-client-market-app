@@ -171,7 +171,17 @@ function reducer(state = initialState, action) {
       const entries = nextSightEntry.entries.filter((entry) => entry.quantity && entry.quantity > 0);
 
       if (entryIndex !== -1) {
-        sightEntries[entryIndex].entries.push(...entries);
+        entries.forEach((entry) => {
+          const index = sightEntries[entryIndex].entries.findIndex(({ date }) => date === entry.date);
+
+          if (index !== -1) {
+            let quantity = sightEntries[entryIndex].entries[index].quantity;
+            quantity = quantity + entry.quantity;
+            sightEntries[entryIndex].entries[index].quantity = quantity;
+          } else {
+            sightEntries[entryIndex].entries.push(entry);
+          }
+        });
       } else {
         sightEntries.push({
           ...nextSightEntry,
