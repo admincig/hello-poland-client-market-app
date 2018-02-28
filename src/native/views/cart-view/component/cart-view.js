@@ -99,9 +99,9 @@ class CartView extends Component {
   }
 
   calculateTotalPrice = (tickets) => {
-    return tickets.reduce((next, ticket) => {
-      return next + ticket.entries.reduce((next, entry) => {
-        return next + entry.price * entry.quantity;
+    return tickets.reduce((acc, ticket) => {
+      return acc + ticket.entries.reduce((acc, entry) => {
+        return acc + entry.price * entry.quantity;
       }, 0);
     }, 0);
   };
@@ -110,11 +110,14 @@ class CartView extends Component {
     const modalKey = `${type.toLowerCase()}ModalVisible`;
     let stateAction = {};
 
+    console.log(this.state, this.props);
     if (type === modalType.TICKET) {
       stateAction = {
         sight: null,
         ticket: null,
       };
+    } else if (type === modalType.ORDER && this.props.tickets.length === 0) {
+      this.handleOrderSuccess();
     }
 
     this.setState({
@@ -156,11 +159,14 @@ class CartView extends Component {
     actions[methodName] && actions[methodName]();
   };
 
-  handleOrderModalActionButtonPress = (data) => {
-    const { clearOrder, clearSightEntries } = this.props;
+  handleOrderModalActionButtonPress = () => {
+    this.handleOrderSuccess();
+  };
+
+  handleOrderSuccess = () => {
+    const { clearOrder } = this.props;
 
     clearOrder();
-    clearSightEntries();
   };
 
   handleTicketModalActionButtonPress = (sightEntry) => {
