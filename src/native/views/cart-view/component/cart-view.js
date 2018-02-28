@@ -110,7 +110,6 @@ class CartView extends Component {
     const modalKey = `${type.toLowerCase()}ModalVisible`;
     let stateAction = {};
 
-    console.log(this.state, this.props);
     if (type === modalType.TICKET) {
       stateAction = {
         sight: null,
