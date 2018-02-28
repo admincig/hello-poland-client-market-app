@@ -44,10 +44,12 @@ export default class TicketSelectModal extends Component {
 
   componentWillReceiveProps(nextProps) {
     this.mapPropsToState(nextProps);
+    this.setPredefinedStep();
   }
 
   componentWillMount() {
     this.mapPropsToState(this.props);
+    this.setPredefinedStep();
   }
 
   getBackButtonComponent = (step) => {
@@ -175,7 +177,8 @@ export default class TicketSelectModal extends Component {
     const { onRequestClose } = this.props;
 
     if (onRequestClose) {
-      this.setStateData({});
+      // this.setStateData({});
+      debugger;
       this.setStep(1);
 
       onRequestClose();
@@ -228,13 +231,8 @@ export default class TicketSelectModal extends Component {
 
   mapPropsToState = (props) => {
     const { agreements: propAgreements, sight, entries } = props;
-    let { step, totalSteps } = this.state;
 
     const agreements = propAgreements.map((item, index) => ({ key: index })) || [];
-
-    if (step < totalSteps && this.isPredefinedDate()) {
-      step =  step + 1;
-    }
 
     this.setState({
       agreements,
@@ -242,8 +240,15 @@ export default class TicketSelectModal extends Component {
         ...sight,
         entries,
       },
-      step,
     });
+  };
+
+  setPredefinedStep = () => {
+    const { step, totalSteps } = this.state;
+
+    if (this.isPredefinedDate() && step < totalSteps) {
+      this.setStep(step + 1);
+    }
   };
 
   setStateData = (nextData) => {
