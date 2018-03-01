@@ -44,10 +44,12 @@ export default class TicketSelectModal extends Component {
 
   componentWillReceiveProps(nextProps) {
     this.mapPropsToState(nextProps);
+    this.setPredefinedStep();
   }
 
   componentWillMount() {
     this.mapPropsToState(this.props);
+    this.setPredefinedStep();
   }
 
   getBackButtonComponent = (step) => {
@@ -82,7 +84,7 @@ export default class TicketSelectModal extends Component {
       date = entries[0].date;
     }
 
-    return date;
+    return moment(date).hour(1).minute(0).second(0).format();
   };
 
   getLocation = (sight) => {
@@ -122,6 +124,10 @@ export default class TicketSelectModal extends Component {
   handleActionButtonPress = () => {
     const { onActionButtonPress } = this.props;
     const { data } = this.state;
+
+    if (data.entries.some(({ date }) => date === null)) {
+      return new Error('Some dates are null');
+    }
 
     onActionButtonPress(data);
 
@@ -224,13 +230,8 @@ export default class TicketSelectModal extends Component {
 
   mapPropsToState = (props) => {
     const { agreements: propAgreements, sight, entries } = props;
-    let { step, totalSteps } = this.state;
 
     const agreements = propAgreements.map((item, index) => ({ key: index })) || [];
-
-    if (step < totalSteps && this.isPredefinedDate()) {
-      step =  step + 1;
-    }
 
     this.setState({
       agreements,
@@ -238,8 +239,15 @@ export default class TicketSelectModal extends Component {
         ...sight,
         entries,
       },
-      step,
     });
+  };
+
+  setPredefinedStep = () => {
+    const { step, totalSteps } = this.state;
+
+    if (this.isPredefinedDate() && step < totalSteps) {
+      this.setStep(step + 1);
+    }
   };
 
   setStateData = (nextData) => {

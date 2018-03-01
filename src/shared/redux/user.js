@@ -186,6 +186,7 @@ const fetchUserOnLoginLogic = createLogic({
     FETCH_USER_CANCEL,
   ],
   async process() {
+
     return fetchUser();
   },
 });
@@ -232,7 +233,7 @@ const unauthorizedLogic = createLogic({
     // if user is not authenticated on the server it could return 401 error.
     // adding internal logout would ensure, that there's no user data left.
     if (isUserAuthenticated) {
-      dispatch(LOGOUT);
+      dispatch(logout());
     }
     done();
   },
