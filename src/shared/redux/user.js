@@ -174,6 +174,7 @@ const fetchUserLogic = createLogic({
   async process({ action: { payload }, httpClient, cancelled$ }) {
     const { data } = await httpClient.cancellable(payload, cancelled$);
 
+    debugger;
     return fetchUserSuccess(data);
   },
 });
@@ -186,6 +187,8 @@ const fetchUserOnLoginLogic = createLogic({
     FETCH_USER_CANCEL,
   ],
   async process() {
+    debugger;
+
     return fetchUser();
   },
 });
@@ -196,6 +199,7 @@ const loginLogic = createLogic({
   ],
   async process({ action: { payload }, httpClient }) {
     const axios = await httpClient(payload);
+    debugger;
 
     if (axios.status === 200 || status === 204) {
       return loginSuccess();
@@ -211,6 +215,7 @@ const logoutLogic = createLogic({
   ],
   async process({ action: { payload }, httpClient }) {
     const { status } = await httpClient(payload);
+    debugger;
 
     if (status === 200 || status === 204) {
       return logoutSuccess();
@@ -228,11 +233,13 @@ const unauthorizedLogic = createLogic({
     const state = getState();
     const isUserAuthenticated = isAuthenticated(state);
 
+    debugger;
     // TODO: internal logout?
     // if user is not authenticated on the server it could return 401 error.
     // adding internal logout would ensure, that there's no user data left.
     if (isUserAuthenticated) {
-      dispatch(LOGOUT);
+      // dispatch(LOGOUT);
+      dispatch(logout());
     }
     done();
   },
