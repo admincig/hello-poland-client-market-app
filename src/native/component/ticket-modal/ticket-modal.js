@@ -177,8 +177,7 @@ export default class TicketSelectModal extends Component {
     const { onRequestClose } = this.props;
 
     if (onRequestClose) {
-      // this.setStateData({});
-      debugger;
+      this.setStateData({});
       this.setStep(1);
 
       onRequestClose();
