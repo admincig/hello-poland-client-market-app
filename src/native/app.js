@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { NativeModules } from 'react-native';
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
@@ -9,11 +10,14 @@ import { selectors as configSelectors } from '../shared/redux/config';
 import { actions as userActions } from '../shared/redux/user';
 import createRoutes from './services/router-native';
 
+const { OMGModule, P24LibModule } = NativeModules;
+
 class App extends Component {
   componentWillMount() {
     const { fetchUser, redirects, views } = this.props;
     this.generateRoutes(views, redirects);
     fetchUser();
+    console.log('NativeModules',NativeModules, P24LibModule, OMGModule);
   }
 
   componentWillReceiveProps({ redirects, views }) {

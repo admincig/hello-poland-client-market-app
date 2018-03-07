@@ -30,7 +30,6 @@ coverage/
 
 # Expo files
 .expo/
-.expo-source/
 
 # Android
 *.iml
