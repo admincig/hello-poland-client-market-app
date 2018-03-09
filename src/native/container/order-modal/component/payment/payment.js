@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { NativeModules, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Button, Content, Text } from 'native-base';
+import P24LibModule from '../../../../services/p24lib';
 
 const styles = StyleSheet.create({
   content: {
@@ -10,9 +11,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
-
-console.log(NativeModules);
-const { P24LibModule } = NativeModules;
 
 var testMerchantID = 64195;
 var testCrcSandbox = "d27e4cb580e9bbfe";
