@@ -90,19 +90,25 @@ async function doPassage() {
     settingsParams : getSettingsParams()
   };
 
-  var {
-    isSuccess,
-    isCanceled,
-    errorCode
-  } = await P24LibModule.startTrnDirect(trnDirectParams);
+  // var {
+  //   isSuccess,
+  //   isCanceled,
+  //   errorCode
+  // } = await P24LibModule.startTrnDirect(trnDirectParams);
+  //
+  // console.log(isSuccess, isCanceled, errorCode);
+  // if (isSuccess) {
+  //   console.log("Transfer success");
+  // } else if(isCanceled) {
+  //   console.log("Transfer canceled");
+  // } else {
+  //   console.log("Transfer error. Code: " + errorCode);
+  // }
 
-  if (isSuccess) {
-    console.log("Transfer success");
-  } else if(isCanceled) {
-    console.log("Transfer canceled");
-  } else {
-    console.log("Transfer error. Code: " + errorCode);
-  }
+  P24LibModule
+    .startTrnDirect(trnDirectParams)
+    .then((isSuccess, isCanceled) => console.log(isSuccess, isCanceled))
+    .catch((error) => console.log(error));
 }
 
 const OrderPayment = ({ hash }) => (
@@ -110,7 +116,7 @@ const OrderPayment = ({ hash }) => (
     <Text>Przelewy24</Text>
     <Button
       styleDisabled={{color: 'red'}}
-      onPress={doPassage}
+      onPress={() => doPassage()}
     >
       <Text>Transfer passage</Text>
     </Button>
