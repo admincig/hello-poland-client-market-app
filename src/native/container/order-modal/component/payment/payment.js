@@ -90,25 +90,15 @@ function doPassage() {
     settingsParams : getSettingsParams()
   };
 
-  // var {
-  //   isSuccess,
-  //   isCanceled,
-  //   errorCode
-  // } = await P24LibModule.startTrnDirect(trnDirectParams);
-  //
-  // console.log(isSuccess, isCanceled, errorCode);
-  // if (isSuccess) {
-  //   console.log("Transfer success");
-  // } else if(isCanceled) {
-  //   console.log("Transfer canceled");
-  // } else {
-  //   console.log("Transfer error. Code: " + errorCode);
-  // }
-
-  P24LibModule
-    .startTrnDirect(trnDirectParams)
-    .then((isSuccess, isCanceled) => console.log(isSuccess, isCanceled))
-    .catch((error) => console.log(error));
+  P24LibModule.startTrnDirectWithParams(trnDirectParams, (success, cancel, error) => {
+    if (success) {
+      console.log("Transfer success");
+    } else if(cancel) {
+      console.log("Transfer canceled");
+    } else {
+      console.log("Transfer error. Code: " + error);
+    }
+  });
 }
 
 const OrderPayment = ({ hash }) => (

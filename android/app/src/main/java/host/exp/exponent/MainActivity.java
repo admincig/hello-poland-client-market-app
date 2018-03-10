@@ -1,6 +1,7 @@
 package host.exp.exponent;
 
 import android.os.Bundle;
+import android.content.Intent;
 
 import com.facebook.react.ReactPackage;
 
@@ -42,5 +43,10 @@ public class MainActivity extends DetachActivity {
   public Bundle initialProps(Bundle expBundle) {
     // Add extra initialProps here
     return expBundle;
+  }
+
+  @Override
+  public void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
   }
 }

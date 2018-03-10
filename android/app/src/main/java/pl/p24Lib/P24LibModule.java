@@ -13,6 +13,9 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 
+import host.exp.exponent.ActivityResultListener;
+import host.exp.exponent.utils.ScopedContext;
+import host.exp.expoview.Exponent;
 import pl.przelewy24.p24lib.settings.SettingsParams;
 import pl.przelewy24.p24lib.transfer.TransferActivity;
 import pl.przelewy24.p24lib.transfer.TransferResult;
@@ -29,16 +32,23 @@ import static android.app.Activity.RESULT_OK;
 /**
  * Created by arekm on 29.08.2016.
  */
-public class P24LibModule extends ReactContextBaseJavaModule implements ActivityEventListener {
+public class P24LibModule extends ReactContextBaseJavaModule implements ActivityResultListener {
 
     private static final int P24_ACTIVITY_CODE = 1001;
     private Promise promise;
+//    private ScopedContext mScopedContext;
 
+
+//    public P24LibModule(ReactApplicationContext reactContext) {
+//        super(reactContext);
+//
+//        reactContext.addActivityEventListener(this);
+//    }
 
     public P24LibModule(ReactApplicationContext reactContext) {
         super(reactContext);
-
-        reactContext.addActivityEventListener(this);
+//        mScopedContext = scopedContext;
+        Exponent.getInstance().addActivityResultListener(this);
     }
 
     @Override
@@ -58,7 +68,8 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
         }
 
         Intent intent = TransferActivity.getIntentForTrnRequest(getCurrentActivity(), params);
-        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+//        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+        Exponent.getInstance().getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
     }
 
     @ReactMethod
@@ -73,7 +84,8 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
         }
 
         Intent intent = TransferActivity.getIntentForTrnDirect(getCurrentActivity(), params);
-        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+//        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+        Exponent.getInstance().getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
     }
 
     @ReactMethod
@@ -87,7 +99,8 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
         }
 
         Intent intent = TransferActivity.getIntentForExpress(getCurrentActivity(), params);
-        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+//        getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
+        Exponent.getInstance().getCurrentActivity().startActivityForResult(intent, P24_ACTIVITY_CODE);
     }
 
     private TransactionParams getPaymentParams(ReadableMap map) {
@@ -164,13 +177,14 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
         return settingsParams;
     }
 
-    @Override
-    public void onActivityResult(Activity activity, int requestCode, int resultCode, Intent data) {
+//    @Override
+//    public void onActivityResult(Activity activity, int requestCode, int resultCode, Intent data) {
+    public void onActivityResult(final int requestCode, final int resultCode, final Intent intent) {
         if (requestCode == P24_ACTIVITY_CODE && promise != null) {
             WritableMap map = Arguments.createMap();
 
             if (resultCode == RESULT_OK) {
-                TransferResult result = TransferActivity.parseResult(data);
+                TransferResult result = TransferActivity.parseResult(intent);
 
                 if (result.isSuccess()) {
                     map.putBoolean("isSuccess", true);
@@ -185,8 +199,8 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
         }
     }
 
-    @Override
-    public void onNewIntent(Intent intent) {
-
-    }
+//    @Override
+//    public void onNewIntent(Intent intent) {
+//
+//    }
 }
