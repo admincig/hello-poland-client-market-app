@@ -83,7 +83,7 @@ function getSettingsParams() {
   };
 }
 
-async function doPassage() {
+function doPassage() {
   var trnDirectParams = {
     transactionParams : getPassageTestTransactionParams(),
     isSandbox : sandboxEnabled,
