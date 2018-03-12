@@ -55,6 +55,24 @@ class OrderModal extends Component {
     this.setEntries(entries);
   }
 
+  componentWillReceiveProps(nextProps) {
+    const {
+      isAuthenticated,
+      order: { details },
+      user
+    } = nextProps;
+
+    if (user && !details.email && !details.firstName && !details.lastName) {
+      const orderDetails = this.prepareDetails({
+        isAuthenticated,
+        details,
+        user,
+      });
+
+      this.setDetails(orderDetails);
+    }
+  }
+
   getBackButtonComponent = (step) => {
     const Component = (
       <BackButton
@@ -199,7 +217,7 @@ class OrderModal extends Component {
   };
 
   prepareDetails = ({ isAuthenticated, details, user}) => {
-    if (isAuthenticated && !Object.keys(details).length) {
+    if (isAuthenticated && user && !Object.keys(details).length) {
       return this.getDetailsFromUser(user);
     }
 

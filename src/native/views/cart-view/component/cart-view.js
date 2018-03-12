@@ -85,11 +85,29 @@ class CartView extends Component {
   };
 
   componentWillMount() {
-    const { fetchRecommended } = this.props;
+    const {
+      fetchRecommended,
+      location: {
+        search,
+      },
+    } = this.props;
 
     fetchRecommended();
 
     this.setHeaderTitle(i18n.title);
+
+    if (search.length) {
+      const params = search.substring(1).split('&');
+      const orderIndex = params.findIndex((param) => param.indexOf('order') !== -1);
+
+      if (orderIndex !== -1) {
+        const orderModal = params[orderIndex].split('=')[1] === 'true';
+
+        if (orderModal) {
+          this.openModal(modalType.ORDER)
+        }
+      }
+    }
   }
 
   componentWillReceiveProps(nextProps) {
