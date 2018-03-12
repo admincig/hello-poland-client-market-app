@@ -32,10 +32,8 @@ coverage/
 .expo/
 
 # Android
-*.iml
 android/.gradle/
 android/app/build/
-android/app/src/main/java/host/exp/exponent/generated/
 android/build/
 android/local.properties
 
