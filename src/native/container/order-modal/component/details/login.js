@@ -20,11 +20,11 @@ const styles = StyleSheet.create({
   },
 });
 
-const LoginHelper = ({ history }) => (
+const LoginHelper = ({ history, match }) => (
   <View style={styles.container}>
     <Text style={styles.text}>{i18n.pleaseLogin}</Text>
     <Button
-      onPress={() => history.push('/login')}
+      onPress={() => history.push(`/login?redirect=${match.path}&order=true`)}
       style={styles.button}
     >
       <Text>{i18n.login}</Text>
