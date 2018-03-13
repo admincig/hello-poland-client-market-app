@@ -168,14 +168,13 @@ class OrderModal extends Component {
           <OrderPayment
             cart={cart}
             hash={orderHash}
-            onStatusChange={this.handleStatusChange}
+            onStatusChange={this.handlePaymentStatusChange}
             order={order}
             p24Config={p24Config}
           />
         );
 
         break;
-
       case 4:
         Component = (
           <OrderSummary error={orderError} />
@@ -202,10 +201,9 @@ class OrderModal extends Component {
 
   handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
-    const { orderError } = this.props;
     const step = nextStep - 1;
 
-    if (step === 2 && orderError) {
+    if (step === 2 || step === 3) {
       this.handleRequestClose();
     } else if (nextStep > totalSteps) {
       this.handleActionButtonPress();
@@ -217,17 +215,19 @@ class OrderModal extends Component {
   handleDetailsValidation = (isDetailsValid) => this.setState({ isDetailsValid });
 
   handleRequestClose = () => {
-    const { onRequestClose } = this.props;
+    const { onRequestClose, sendOrderCancel } = this.props;
 
     if (onRequestClose) {
       this.setStep(1);
 
+      sendOrderCancel();
       onRequestClose();
     }
   };
 
-  handleStatusChange = (status, error) => {
+  handlePaymentStatusChange = (status, error) => {
     const { step } = this.state;
+
     let state = {
       step: step + 1,
     };
@@ -241,6 +241,8 @@ class OrderModal extends Component {
       this.setState({ ...state });
     } else if (status === PAYMENT_STATUS.CANCELED) {
       this.handleRequestClose();
+    } else if (status === PAYMENT_STATUS.SUCCESS) {
+      this.setState({ ...state });
     }
   };
 
@@ -322,6 +324,7 @@ OrderModal.propTypes = {
   orderHash: PropTypes.string,
   p24Config: PropTypes.shape({}).isRequired,
   sendOrder: PropTypes.func.isRequired,
+  sendOrderCancel: PropTypes.func.isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,
   user: PropTypes.shape({}),

@@ -163,9 +163,11 @@ class CartView extends Component {
   };
 
   handleOrderSuccess = () => {
-    const { clearOrder } = this.props;
+    const { clearOrder, clearSightEntries, history, ticketsListConfig } = this.props;
 
     clearOrder();
+    clearSightEntries();
+    history.push(ticketsListConfig.path);
   };
 
   handleTicketModalActionButtonPress = (sightEntry) => {
@@ -311,8 +313,9 @@ CartView.propTypes = {
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),
   sightEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
-  ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  ticketsListConfig: PropTypes.shape({}).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
 };
 

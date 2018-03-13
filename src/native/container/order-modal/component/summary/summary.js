@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import OrderError from './error';
 import OrderSuccess from './success';
 
-const OrderSummary = (error) => {
+const OrderSummary = ({ error }) => {
   if (error.status) {
     return <OrderError error={error}/>;
   }

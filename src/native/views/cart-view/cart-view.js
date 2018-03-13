@@ -1,12 +1,13 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import { actions as orderActions } from '../../../shared/redux/order';
 import {
   actions as cartActions,
   selectors as cartSelectors,
-} from "../../../shared/redux/cart";
+} from '../../../shared/redux/cart';
 import {
   actions as sightsActions,
   selectors as sightsSelectors
@@ -16,6 +17,7 @@ import CartView from './component/cart-view';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
+  ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
   isConnected: state.network.isConnected,
   recommended: sightsSelectors.getSights(state),
   sight: sightsSelectors.getSight(state),
@@ -37,6 +39,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 export default compose(
+  withRouter,
   connect(
     mapStateToProps,
     mapDispatchToProps,

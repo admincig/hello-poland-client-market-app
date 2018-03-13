@@ -216,7 +216,6 @@ function reducer(state = initialState, action) {
 
 const clearSightEntriesLogic = createLogic({
   type: [
-    orderTypes.SEND_ORDER_SUCCESS,
     userTypes.LOGOUT_SUCCESS,
   ],
   process() {

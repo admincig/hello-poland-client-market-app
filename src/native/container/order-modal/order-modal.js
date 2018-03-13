@@ -22,6 +22,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     sendOrder: orderActions.sendOrder,
+    sendOrderCancel: orderActions.sendOrderCancel,
     updateDetails: orderActions.updateDetails,
     updateEntries: orderActions.updateEntries,
   }, dispatch),
