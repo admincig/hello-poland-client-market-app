@@ -93,7 +93,6 @@ function doPassage() {
     settingsParams : getSettingsParams()
   };
 
-  console.log(trnDirectParams);
   P24LibModule.startTrnDirectWithParams(trnDirectParams, (success, cancel, error) => {
     if (success) {
       console.log("Transfer success");
@@ -199,7 +198,6 @@ class OrderPayment extends Component {
     const { onStatusChange } = this.props;
     const params = this.getParams();
 
-    console.log(params);
     P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {
       let status = PAYMENT_STATUS.ERROR;
 

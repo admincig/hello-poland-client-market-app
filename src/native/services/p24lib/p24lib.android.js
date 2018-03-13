@@ -2,7 +2,6 @@ import { NativeModules } from 'react-native';
 
 const { P24LibModule } = NativeModules;
 
-console.log(P24LibModule);
 const { startExpress, startTrnDirect, startTrnRequest } = P24LibModule;
 
 export default {
