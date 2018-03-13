@@ -1,12 +1,9 @@
 import { NativeModules } from 'react-native';
 
-const {
-  P24LibModule: {
-    startExpress,
-    startTrnDirect,
-    startTrnRequest,
-  }
-} = NativeModules;
+const { P24LibModule } = NativeModules;
+
+console.log(P24LibModule);
+const { startExpress, startTrnDirect, startTrnRequest } = P24LibModule;
 
 export default {
   startExpressWithParams: async (trnRequestParams, callback) => {

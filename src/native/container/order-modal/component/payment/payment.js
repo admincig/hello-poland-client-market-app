@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
-import { Button, Content, Text } from 'native-base';
 import P24LibModule from '../../../../services/p24lib';
+import Loader from '../../../../component/loader/loader';
+import { PAYMENT_STATUS } from '../enums';
 
 const styles = StyleSheet.create({
   content: {
@@ -24,12 +25,14 @@ function getCrc() {
 
 function getUUID() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-    var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+    const r = Math.random() * 16 | 0;
+    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+
     return v.toString(16);
   });
 }
 
-function getTestTransactionParams() {
+function getTransactionParams() {
   return {
     merchantId : testMerchantID,
     crc : getCrc(),
@@ -49,7 +52,7 @@ function getTestTransactionParams() {
 }
 
 function getPassageTestTransactionParams() {
-  var transactionParams = getTestTransactionParams();
+  var transactionParams = getTransactionParams();
   var amount = 0;
   var passageCart = [];
 
@@ -62,7 +65,7 @@ function getPassageTestTransactionParams() {
       quantity : 2,
       price : price / 2,
       targetAmount : price,
-      targetPosId : i / 2 == 1 ? 51986 : 51987
+      targetPosId : i / 2 === 1 ? 51986 : 51987
     };
 
     amount += item["price"];
@@ -90,6 +93,7 @@ function doPassage() {
     settingsParams : getSettingsParams()
   };
 
+  console.log(trnDirectParams);
   P24LibModule.startTrnDirectWithParams(trnDirectParams, (success, cancel, error) => {
     if (success) {
       console.log("Transfer success");
@@ -101,21 +105,128 @@ function doPassage() {
   });
 }
 
-const OrderPayment = ({ hash }) => (
-  <Content contentContainerStyle={styles.content} >
-    <Text>Przelewy24</Text>
-    <Button
-      styleDisabled={{color: 'red'}}
-      onPress={() => doPassage()}
-    >
-      <Text>Transfer passage</Text>
-    </Button>
-    <Text>{hash}</Text>
-  </Content>
-);
+class OrderPayment extends Component {
+  componentWillMount() {
+    this.handlePassagePayment();
+  }
+
+  getTotalPrice = (tickets) => tickets.reduce((acc, ticket) => {
+    const { entries } = ticket;
+
+    return acc + entries.reduce((acc, { price, quantity }) => acc + price * quantity, 0);
+  }, 0);
+
+  getParams = () => {
+    const {
+      cart,
+      hash,
+      order: {
+        details,
+      },
+      p24Config: {
+        settingsParams,
+        transactionParams: transactionConfig,
+      },
+    } = this.props;
+
+    const transactionParams = this.getTransactionParams({
+      cart,
+      details,
+      hash,
+      p24Config: transactionConfig,
+    });
+
+    const passageCart = this.getPassageCart(cart);
+
+    return {
+      isSandbox: __DEV__,
+      settingsParams,
+      transactionParams: {
+        ...transactionParams,
+        passageCart,
+      },
+    };
+  };
+
+  getPassageCart = (cart) => cart.reduce((acc, cartItem) => {
+    const { entries, name: description } = cartItem;
+
+    const items = entries.map((entry) => {
+      const { id, name, price, quantity } = entry;
+
+      return {
+        description,
+        name,
+        number: id,
+        price,
+        targetAmount: price * quantity,
+        quantity,
+        targetPosId: 0,
+      };
+    });
+
+    return [
+      ...acc,
+      ...items,
+    ];
+  }, []);
+
+  getTransactionParams = ({ cart, details, hash: sessionId, p24Config }) => {
+    const { city, email, firstName, lastName, phone } = details;
+
+    const amount = this.getTotalPrice(cart);
+
+    return {
+      ...p24Config,
+      sessionId,
+      address: '',
+      city: city || '',
+      email,
+      phone: phone || '',
+      amount,
+      client: `${firstName} ${lastName}`,
+      country: 'PL',
+      currency: 'PLN',
+      description: 'HelloPoland - zakup biletow',
+      zip: '',
+      language: 'pl',
+      urlReturn: p24Config.urlStatus.replace('{hash}', sessionId),
+      urlStatus: p24Config.urlStatus.replace('{hash}', sessionId),
+    };
+  };
+
+  handlePassagePayment = () => {
+    const { onStatusChange } = this.props;
+    const params = this.getParams();
+
+    console.log(params);
+    P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {
+      let status = PAYMENT_STATUS.ERROR;
+
+      if (success) {
+        status = PAYMENT_STATUS.SUCCESS;
+      } else if(cancel) {
+        status = PAYMENT_STATUS.CANCELED;
+      }
+
+      onStatusChange(status, error);
+    });
+  };
+
+  render() {
+    return <Loader />;
+  }
+}
 
 OrderPayment.propTypes = {
+  cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   hash: PropTypes.string.isRequired,
+  onStatusChange: PropTypes.func,
+  p24Config: PropTypes.shape({}).isRequired,
+};
+
+OrderPayment.defaultProps = {
+  onStatusChange: () => {},
 };
 
 export default OrderPayment;

@@ -24,11 +24,13 @@
   "pleaseLogin": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
   "stepTitle": {
     "1": "Dane kontaktowe",
-    "2": "Dostępność biletów"
+    "2": "Dostępność biletów",
+    "3": "Płatność",
+    "4": "Podsumowanie"
   },
   "success": [
     "Wszystko gotowe, baw się dobrze!",
-    "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\"",
+    "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\".",
   ],
   "validation": {
     "error": "Niepoprawne dane"

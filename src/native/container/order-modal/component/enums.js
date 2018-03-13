@@ -1,0 +1,6 @@
+export const PAYMENT_STATUS = {
+  CANCELED: 'CANCELED',
+  ERROR: 'ERROR',
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+};

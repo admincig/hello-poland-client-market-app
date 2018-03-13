@@ -19,6 +19,9 @@ if (__DEV__) {
   app.google.auth.androidClientId = '876214520825-se50aq1jerrri6m50eieijobbs9ji4ij.apps.googleusercontent.com';
   app.google.auth.iosClientId = '876214520825-8q9p0e30b9t3c3h3i6dl5pp3emjegfr9.apps.googleusercontent.com';
   app.google.auth.webClientId = '876214520825-1um0o7pplgtvifrrju5g21l3aknnckkh.apps.googleusercontent.com';
+
+  app.p24.transactionParams.crc = '611e97ebd30f7be3';
+  app.p24.transactionParams.urlStatus = `${host}/api/v1/orders/{hash}/ackPayment`;
 }
 
 export default {

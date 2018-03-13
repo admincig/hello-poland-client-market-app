@@ -62,9 +62,7 @@
       android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter>
         <data android:scheme="expffad7589058343c1bf72a79fa95cf8b0"/>
-
         <action android:name="android.intent.action.VIEW"/>
-
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
       </intent-filter>

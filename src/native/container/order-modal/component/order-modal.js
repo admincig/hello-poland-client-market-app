@@ -6,8 +6,10 @@ import BackButton from '../../back-button/back-button';
 import HumongousButton from '../../../component/humongous-button';
 import OrderAvailability from './availability/availability';
 import OrderDetails from './details/details';
-
+import OrderSummary from './summary/summary';
+import OrderPayment from "./payment/payment";
 import i18n from '../i18n/pl';
+import { PAYMENT_STATUS } from './enums';
 
 const variables = {
   backgroundColor: '#fcfcfc',
@@ -53,6 +55,25 @@ class OrderModal extends Component {
 
     this.setDetails(orderDetails);
     this.setEntries(entries);
+  }
+
+  componentWillReceiveProps(nextProps) {
+    const { orderHash } = this.props;
+    const {
+      orderError,
+      orderHash: nextOrderHash
+    } = nextProps;
+    const { step } = this.state;
+
+    if (!orderHash && nextOrderHash) {
+      this.setStep(step + 1);
+    } else if (!orderHash && orderError) {
+      this.setStep(step + 2);
+    }
+
+    if (orderError) {
+      this.setState({ orderError });
+    }
   }
 
   getBackButtonComponent = (step) => {
@@ -106,12 +127,20 @@ class OrderModal extends Component {
   getStepComponent = (step) => {
     let Component;
 
+    const {
+      cart,
+      isAuthenticated,
+      order,
+      orderHash,
+      p24Config,
+      sendOrder,
+    } = this.props;
+
+    const { orderError } = this.state;
+
     switch (step) {
       case 1:
-        const {
-          isAuthenticated,
-          order: { details }
-        } = this.props;
+        const { details } = order;
 
         Component = (
           <OrderDetails
@@ -126,20 +155,30 @@ class OrderModal extends Component {
 
         break;
       case 2:
-        const {
-          order,
-          orderError,
-          orderHash,
-          sendOrder,
-        } = this.props;
-
         Component = (
           <OrderAvailability
-            error={orderError}
-            hash={orderHash}
             order={order}
             sendOrder={sendOrder}
           />
+        );
+
+        break;
+      case 3:
+        Component = (
+          <OrderPayment
+            cart={cart}
+            hash={orderHash}
+            onStatusChange={this.handleStatusChange}
+            order={order}
+            p24Config={p24Config}
+          />
+        );
+
+        break;
+
+      case 4:
+        Component = (
+          <OrderSummary error={orderError} />
         );
 
         break;
@@ -184,6 +223,24 @@ class OrderModal extends Component {
       this.setStep(1);
 
       onRequestClose();
+    }
+  };
+
+  handleStatusChange = (status, error) => {
+    const { step } = this.state;
+    let state = {
+      step: step + 1,
+    };
+
+    if (status === PAYMENT_STATUS.ERROR) {
+      state.orderError = {
+        message: error,
+        status: 500,
+      };
+
+      this.setState({ ...state });
+    } else if (status === PAYMENT_STATUS.CANCELED) {
+      this.handleRequestClose();
     }
   };
 
@@ -238,7 +295,7 @@ class OrderModal extends Component {
         onRequestClose={() => this.handleRequestClose()}
       >
         <ModalHeader
-          leftComponent={this.getBackButtonComponent(step)}
+          // leftComponent={this.getBackButtonComponent(step)}
           onClosePress={() => this.handleRequestClose()}
           style={styles.header}
           title={title}
@@ -258,10 +315,12 @@ class OrderModal extends Component {
 }
 
 OrderModal.propTypes = {
+  cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   order: PropTypes.shape({}).isRequired,
   orderError: PropTypes.shape({}),
   orderHash: PropTypes.string,
+  p24Config: PropTypes.shape({}).isRequired,
   sendOrder: PropTypes.func.isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,

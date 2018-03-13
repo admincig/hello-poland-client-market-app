@@ -8,11 +8,23 @@ export default {
   persistance: {
     whitelist: [
       'cart',
-      'config',
       'tickets',
       'user',
     ],
-    version: 5,
+    version: 8,
+  },
+  p24: {
+    settingsParams: {
+      saveBankCredentials : true,
+      readSmsPasswords : true,
+      enableBanksRwd : true,
+      banksRwdConfigUrl : "https://bh.przelewy24.pl/p24lib/getdata2.php",
+    },
+    transactionParams: {
+      crc: 'ee0c1a05174cdbbc',
+      merchantId: 71852,
+      urlStatus: `${host}/v1/orders/{hash}/ackPayment`
+    },
   },
   facebook: {
     auth: {
