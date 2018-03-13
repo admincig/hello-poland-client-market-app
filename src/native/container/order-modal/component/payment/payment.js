@@ -135,7 +135,7 @@ class OrderPayment extends Component {
       p24Config: transactionConfig,
     });
 
-    const passageCart = this.getPassageCart(cart);
+    const passageCart = this.getPassageCart(cart, transactionConfig);
 
     return {
       isSandbox: __DEV__,
@@ -147,26 +147,29 @@ class OrderPayment extends Component {
     };
   };
 
-  getPassageCart = (cart) => cart.reduce((acc, cartItem) => {
-    const { entries, name: description } = cartItem;
+  getPassageCart = (cart, p24Config) => cart.reduce((acc, cartItem) => {
+    const { entries, id, name } = cartItem;
+    const { merchantId, sessionId } = p24Config;
 
-    const items = entries.map((entry) => {
-      const { id, name, price, quantity } = entry;
+    const price = entries.reduce((acc, entry) => {
+      const { price, quantity } = entry;
 
-      return {
-        description,
-        name,
-        number: id,
-        price,
-        targetAmount: price * quantity,
-        quantity,
-        targetPosId: 0,
-      };
-    });
+      return acc + price * quantity;
+    }, 0);
+
+    const passageCartItem = {
+      name,
+      description: `HelloPoland, ${sessionId}`,
+      number: id,
+      targetPosId: merchantId,
+      targetAmount: price,
+      price,
+      quantity: 1,
+    };
 
     return [
       ...acc,
-      ...items,
+      passageCartItem,
     ];
   }, []);
 
@@ -186,7 +189,7 @@ class OrderPayment extends Component {
       client: `${firstName} ${lastName}`,
       country: 'PL',
       currency: 'PLN',
-      description: 'HelloPoland - zakup biletow',
+      description: `HelloPoland, ${sessionId}`,
       zip: '',
       language: 'pl',
       urlReturn: p24Config.urlStatus.replace('{hash}', sessionId),
