@@ -173,7 +173,9 @@ function reducer(state = initialState, action) {
 
       if (entryIndex !== -1) {
         entries.forEach((entry) => {
-          const index = sightEntries[entryIndex].entries.findIndex(({ date }) => date === entry.date);
+          const index = sightEntries[entryIndex].entries.findIndex(({ date, id }) => {
+            return date === entry.date && id === entry.id;
+          });
 
           if (index !== -1) {
             let quantity = sightEntries[entryIndex].entries[index].quantity;
