@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fcfcfc',
   },
   content: {
+    flexGrow: 1,
     paddingTop: 1.5 * variables.padding,
     paddingHorizontal: variables.padding,
     paddingBottom: 80,
