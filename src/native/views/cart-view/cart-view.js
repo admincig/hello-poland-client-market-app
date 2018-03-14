@@ -13,23 +13,20 @@ import {
   selectors as sightsSelectors
 } from '../../../shared/redux/sights';
 import Layout from '../../container/layout';
-import CartView from './component/cart-view';
+import ViewComponent from './component/cart-view';
 
 const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
-  ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
+  orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
   recommended: sightsSelectors.getSights(state),
   sight: sightsSelectors.getSight(state),
-  sightEntries: cartSelectors.getSightEntries(state),
   ticketEntries: cartSelectors.getTicketEntries(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    clearOrder: orderActions.clearOrder,
-    clearSightEntries: cartActions.clearSightEntries,
     deleteSightEntries: cartActions.deleteSightEntries,
     fetchRecommended: sightsActions.fetchList,
     fetchSight: sightsActions.fetchItem,
@@ -47,4 +44,4 @@ export default compose(
   Layout({
     footer: true,
   }),
-)(CartView);
+)(ViewComponent);

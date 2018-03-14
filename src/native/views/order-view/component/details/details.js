@@ -83,9 +83,11 @@ class OrderDetails extends Component {
   };
 
   componentDidMount() {
-    const { details } = this.props;
+    const { details, onMount } = this.props;
 
     this.mapDetailsToState(details);
+
+    onMount();
   }
 
   componentDidUpdate(prevProps) {
@@ -181,12 +183,14 @@ class OrderDetails extends Component {
 OrderDetails.propTypes = {
   details: PropTypes.shape({}),
   hasLoginHelper: PropTypes.bool,
+  onMount: PropTypes.func,
   onValidate: PropTypes.func,
 };
 
 OrderDetails.defaultProps = {
   details: {},
   hasLoginHelper: false,
+  onMount: () => {},
   onValidate: () => {},
 };
 

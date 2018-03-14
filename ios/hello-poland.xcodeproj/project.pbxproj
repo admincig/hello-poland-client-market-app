@@ -5,7 +5,6 @@
 	};
 	objectVersion = 46;
 	objects = {
-
 /* Begin PBXBuildFile section */
 		1B1F5DEC180A41A3B48A97DB /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1FF0216C7CD4418C99409048 /* Zocial.ttf */; };
 		22CB425FB2424BE0A876E4F7 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF2FA726AC4C4DFFB9410668 /* FontAwesome.ttf */; };

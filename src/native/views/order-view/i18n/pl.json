@@ -1,8 +1,8 @@
 {
   "buttonLabel": {
-    "last": "Zamknij",
+    "last": "Zobacz bilety",
     "next": "Dalej",
-    "ticketsUnavailable": "Wróć do koszyka"
+    "error": "Wróć do koszyka"
   },
   "city": "Miasto",
   "country": "Kraj",
@@ -30,8 +30,9 @@
   },
   "success": [
     "Wszystko gotowe, baw się dobrze!",
-    "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\".",
+    "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\"."
   ],
+  "title": "Zamówienie",
   "validation": {
     "error": "Niepoprawne dane"
   }

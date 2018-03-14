@@ -1,8 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, View } from 'react-native';
-import { ModalContainer, ModalContent, ModalHeader } from '../../../component/modal-view/index';
-import BackButton from '../../back-button/back-button';
+import { StyleSheet } from 'react-native';
+import { Container, Content } from 'native-base';
 import HumongousButton from '../../../component/humongous-button';
 import OrderAvailability from './availability/availability';
 import OrderDetails from './details/details';
@@ -21,22 +20,23 @@ const variables = {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: variables.backgroundColor,
+    backgroundColor: '#fcfcfc',
   },
   content: {
-    flexGrow: 1,
-    paddingBottom: 84,
+    paddingTop: 1.5 * variables.padding,
+    paddingHorizontal: variables.padding,
+    paddingBottom: 80,
   },
   header: {
     backgroundColor: variables.secondaryColor,
   },
 });
 
-class OrderModal extends Component {
+class OrderView extends Component {
   state = {
     isDetailsValid: false,
     step: 1,
-    totalSteps: 2,
+    totalSteps: 4,
   };
 
   componentDidMount() {
@@ -55,6 +55,8 @@ class OrderModal extends Component {
 
     this.setDetails(orderDetails);
     this.setEntries(entries);
+
+    this.setHeaderTitle(i18n.title);
   }
 
   componentWillReceiveProps(nextProps) {
@@ -76,23 +78,30 @@ class OrderModal extends Component {
     }
   }
 
-  getBackButtonComponent = (step) => {
-    const Component = (
-      <BackButton
-        onPress={() => this.setStep(step - 1)}
-      />
-    );
+  componentWillUnmount() {
+    const { sendOrderCancel } = this.props;
 
-    return step > 1 ? Component : <View />;
+    sendOrderCancel();
+  }
+
+  clearStore = () => {
+    const { clearHash, clearOrder, clearSightEntries } = this.props;
+    const { orderStatus } = this.state;
+
+    if (orderStatus === PAYMENT_STATUS.SUCCESS) {
+      clearOrder();
+      clearSightEntries();
+    } else {
+      clearHash();
+    }
   };
 
   getButtonLabel = (step) => {
-    const { totalSteps } = this.state;
-    const { orderError } = this.props;
+    const { totalSteps, orderError } = this.state;
     let key = step >= totalSteps ? 'last' : 'next';
 
-    if (step === 2 && orderError) {
-      key = 'ticketsUnavailable';
+    if (step >= totalSteps && !!orderError) {
+      key = 'error';
     }
 
     return i18n.buttonLabel[key];
@@ -122,8 +131,6 @@ class OrderModal extends Component {
     };
   };
 
-  getHeaderTitle = (step) => i18n.stepTitle[step] ? i18n.stepTitle[step] : '';
-
   getStepComponent = (step) => {
     let Component;
 
@@ -147,6 +154,7 @@ class OrderModal extends Component {
             details={details}
             hasLoginHelper={!isAuthenticated}
             onChangeText={(data) => this.setDetails(data)}
+            onMount={this.clearStore}
             onValidate={(isValid) => {
               this.handleDetailsValidation(isValid)
             }}
@@ -177,7 +185,10 @@ class OrderModal extends Component {
         break;
       case 4:
         Component = (
-          <OrderSummary error={orderError} />
+          <OrderSummary
+            error={orderError}
+            onMount={this.clearStore}
+          />
         );
 
         break;
@@ -189,23 +200,19 @@ class OrderModal extends Component {
   };
 
   handleActionButtonPress = () => {
-    const { onActionButtonPress } = this.props;
-    const { data } = this.state;
+    const { orderError } = this.state;
 
-    if (onActionButtonPress) {
-      onActionButtonPress(data);
+    if (!!orderError) {
+      this.handleOrderError();
+    } else {
+      this.handleOrderSuccess();
     }
-
-    this.handleRequestClose();
   };
 
   handleButtonPress = (nextStep) => {
     const { totalSteps } = this.state;
-    const step = nextStep - 1;
 
-    if (step === 2 || step === 3) {
-      this.handleRequestClose();
-    } else if (nextStep > totalSteps) {
+    if (nextStep > totalSteps) {
       this.handleActionButtonPress();
     } else {
       this.setStep(nextStep);
@@ -214,21 +221,23 @@ class OrderModal extends Component {
 
   handleDetailsValidation = (isDetailsValid) => this.setState({ isDetailsValid });
 
-  handleRequestClose = () => {
-    const { onRequestClose, sendOrderCancel } = this.props;
+  handleOrderError = () => {
+    const { history, cartViewConfig } = this.props;
 
-    if (onRequestClose) {
-      this.setStep(1);
+    history.push(cartViewConfig.path);
+  };
 
-      sendOrderCancel();
-      onRequestClose();
-    }
+  handleOrderSuccess = () => {
+    const { history, ticketsListConfig } = this.props;
+
+    history.push(ticketsListConfig.path);
   };
 
   handlePaymentStatusChange = (status, error) => {
     const { step } = this.state;
 
     let state = {
+      orderStatus: status,
       step: step + 1,
     };
 
@@ -237,13 +246,11 @@ class OrderModal extends Component {
         message: error,
         status: 500,
       };
-
-      this.setState({ ...state });
     } else if (status === PAYMENT_STATUS.CANCELED) {
-      this.handleRequestClose();
-    } else if (status === PAYMENT_STATUS.SUCCESS) {
-      this.setState({ ...state });
+      state.step = 1;
     }
+
+    this.setState({ ...state });
   };
 
   isButtonDisabled = (step) => {
@@ -277,47 +284,44 @@ class OrderModal extends Component {
     updateEntries(entries);
   };
 
+  setHeaderTitle = (title) => {
+    const { setTitle } = this.props;
+
+    setTitle(title);
+  };
+
   setStep = (step) => this.setState({ step });
 
   render() {
     const {
-      ...rest
-    } = this.props;
-
-    const {
       step,
+      totalSteps,
     } = this.state;
 
-    const title = this.getHeaderTitle(step);
-
     return (
-      <ModalContainer
-        style={styles.container}
-        {...rest}
-        onRequestClose={() => this.handleRequestClose()}
-      >
-        <ModalHeader
-          // leftComponent={this.getBackButtonComponent(step)}
-          onClosePress={() => this.handleRequestClose()}
-          style={styles.header}
-          title={title}
-        />
-        <ModalContent style={styles.content} >
+      <Container style={styles.container} >
+        <Content contentContainerStyle={styles.content} >
           {this.getStepComponent(step)}
-        </ModalContent>
-        <HumongousButton
-          disabled={this.isButtonDisabled(step)}
-          float
-          onPress={() => this.handleButtonPress(step + 1)}
-          text={this.getButtonLabel(step)}
-        />
-      </ModalContainer>
+        </Content>
+        {step === 1 || step >= totalSteps ?
+          <HumongousButton
+            disabled={this.isButtonDisabled(step)}
+            float
+            onPress={() => this.handleButtonPress(step + 1)}
+            text={this.getButtonLabel(step)}
+          />
+          :
+          null
+        }
+      </Container>
     );
   }
 }
 
-OrderModal.propTypes = {
+OrderView.propTypes = {
   cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  cartViewConfig: PropTypes.shape({}).isRequired,
+  entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   order: PropTypes.shape({}).isRequired,
   orderError: PropTypes.shape({}),
@@ -325,15 +329,17 @@ OrderModal.propTypes = {
   p24Config: PropTypes.shape({}).isRequired,
   sendOrder: PropTypes.func.isRequired,
   sendOrderCancel: PropTypes.func.isRequired,
+  setTitle: PropTypes.func.isRequired,
+  ticketsListConfig: PropTypes.shape({}).isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,
   user: PropTypes.shape({}),
 };
 
-OrderModal.defaultProps = {
+OrderView.defaultProps = {
   orderError: {},
   orderHash: '',
   user: {},
 };
 
-export default OrderModal;
+export default OrderView;

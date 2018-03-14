@@ -6,7 +6,6 @@ import TicketCard from '../../../component/ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
 import CardSwipe from '../../../component/card-swipe';
 import TicketModal from '../../../component/ticket-modal/ticket-modal';
-import OrderModal from '../../../container/order-modal/order-modal';
 import HumongousButton from "../../../component/humongous-button";
 import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
@@ -115,8 +114,6 @@ class CartView extends Component {
         sight: null,
         ticket: null,
       };
-    } else if (type === modalType.ORDER && this.props.tickets.length === 0) {
-      this.handleOrderSuccess();
     }
 
     this.setState({
@@ -126,7 +123,9 @@ class CartView extends Component {
   };
 
   handlePaymentButtonPress = () => {
-    this.openModal(modalType.ORDER);
+    const { history, orderViewConfig } = this.props;
+
+    history.push(orderViewConfig.path);
   };
 
   handleTicketCardActionPress = (action, ticket) => {
@@ -156,18 +155,6 @@ class CartView extends Component {
     };
 
     actions[methodName] && actions[methodName]();
-  };
-
-  handleOrderModalActionButtonPress = () => {
-    this.handleOrderSuccess();
-  };
-
-  handleOrderSuccess = () => {
-    const { clearOrder, clearSightEntries, history, ticketsListConfig } = this.props;
-
-    clearOrder();
-    clearSightEntries();
-    history.push(ticketsListConfig.path);
   };
 
   handleTicketModalActionButtonPress = (sightEntry) => {
@@ -217,8 +204,8 @@ class CartView extends Component {
   };
 
   render() {
-    const { isConnected, recommended, ticketEntries, tickets } = this.props;
-    const { orderModalVisible, sight, ticketModalVisible } = this.state;
+    const { isConnected, recommended, tickets } = this.props;
+    const { sight, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
     return (
@@ -287,35 +274,22 @@ class CartView extends Component {
           :
           null
         }
-        {orderModalVisible ?
-          <OrderModal
-            entries={ticketEntries}
-            onActionButtonPress={(data) => this.handleOrderModalActionButtonPress(data)}
-            onRequestClose={() => this.closeModal(modalType.ORDER)}
-            visible={orderModalVisible}
-          />
-          :
-          null
-        }
       </Container>
     );
   }
 }
 
 CartView.propTypes = {
-  clearOrder: PropTypes.func.isRequired,
-  clearSightEntries: PropTypes.func.isRequired,
   deleteSightEntries: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func.isRequired,
   fetchSight: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
+  orderViewConfig: PropTypes.shape({}).isRequired,
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sight: PropTypes.shape({}),
-  sightEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
-  ticketsListConfig: PropTypes.shape({}).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
 };
 

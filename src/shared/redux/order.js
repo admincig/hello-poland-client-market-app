@@ -11,6 +11,7 @@ const prefix = `shared/${name}/`;
  */
 
 const CLEAR_ORDER = `${prefix}CLEAR_ORDER`;
+const CLEAR_HASH = `${prefix}CLEAR_HASH`;
 const SEND_ORDER = `${prefix}SEND_ORDER`;
 const SEND_ORDER_CANCEL = `${prefix}SEND_ORDER_CANCEL`;
 const SEND_ORDER_FAILURE = `${prefix}SEND_ORDER_FAILURE`;
@@ -22,6 +23,10 @@ const UPDATE_ENTRIES = `${prefix}UPDATE_ENTRIES`;
 /*
  * ACTIONS
  */
+
+const clearHash = () => ({
+  type: CLEAR_HASH,
+});
 
 const clearOrder = () => ({
   type: CLEAR_ORDER,
@@ -76,6 +81,11 @@ const initialState = {
 
 function reducer(state = initialState, action) {
   const actions = {
+    [CLEAR_HASH]: () => ({
+      ...state,
+      error: null,
+      orderHash: null,
+    }),
     [CLEAR_ORDER]: () => ({
       ...initialState,
     }),
@@ -179,6 +189,7 @@ const getOrder = state => {
 export default reducer;
 
 export const types = {
+  CLEAR_HASH,
   CLEAR_ORDER,
   SEND_ORDER,
   SEND_ORDER_CANCEL,
@@ -189,6 +200,7 @@ export const types = {
 };
 
 export const actions = {
+  clearHash,
   clearOrder,
   sendOrder,
   sendOrderCancel,

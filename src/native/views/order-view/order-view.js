@@ -4,25 +4,37 @@ import {
   actions as orderActions,
   selectors as orderSelectors,
 } from '../../../shared/redux/order';
-import { selectors as cartSelectors } from '../../../shared/redux/cart';
+import {
+  actions as cartActions,
+  selectors as cartSelectors
+} from '../../../shared/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
+import { actions as headerActions } from '../../container/header/redux/header';
 import { selectors as userSelectors } from '../../../shared/redux/user';
-import ViewComponent from './component/order-modal';
+import ViewComponent from './component/order-view';
+import Layout from '../../container/layout';
 
 const mapStateToProps = state => ({
   cart: cartSelectors.getSightEntries(state),
+  cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
+  entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: userSelectors.isAuthenticated(state),
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
   orderHash: orderSelectors.getHash(state),
   p24Config: configSelectors.getAppConfig(state).p24,
+  ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
   user: userSelectors.getUser(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
+    clearOrder: orderActions.clearOrder,
+    clearHash: orderActions.clearHash,
+    clearSightEntries: cartActions.clearSightEntries,
     sendOrder: orderActions.sendOrder,
     sendOrderCancel: orderActions.sendOrderCancel,
+    setTitle: headerActions.setTitle,
     updateDetails: orderActions.updateDetails,
     updateEntries: orderActions.updateEntries,
   }, dispatch),
@@ -33,4 +45,7 @@ export default compose(
     mapStateToProps,
     mapDispatchToProps,
   ),
+  Layout({
+    footer: true,
+  }),
 )(ViewComponent);

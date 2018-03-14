@@ -48,4 +48,11 @@ export default {
     path: '/tickets/:id',
     subviews: [],
   },
+  215: {
+    id: 215,
+    component: 'OrderView',
+    elements: [],
+    path: '/order',
+    subviews: [],
+  },
 };
