@@ -126,6 +126,9 @@ export default class TicketSelectModal extends Component {
     const { data } = this.state;
 
     if (data.entries.some(({ date }) => date === null)) {
+      const date = data.entries.find(({ date }) => date !== null).date;
+
+      this.handleDateChange(date, this.handleActionButtonPress);
       return new Error('Some dates are null');
     }
 
@@ -158,7 +161,7 @@ export default class TicketSelectModal extends Component {
     }
   };
 
-  handleDateChange = (date) => {
+  handleDateChange = (date, callback) => {
     const { data: { entries: prevEntries } } = this.state;
 
     if (prevEntries) {
@@ -169,7 +172,7 @@ export default class TicketSelectModal extends Component {
 
       this.setStateData({
         entries,
-      });
+      }, callback);
     }
   };
 
@@ -250,7 +253,7 @@ export default class TicketSelectModal extends Component {
     }
   };
 
-  setStateData = (nextData) => {
+  setStateData = (nextData, callback = () => {}) => {
     const { data } = this.state;
 
     this.setState({
@@ -258,7 +261,7 @@ export default class TicketSelectModal extends Component {
         ...data,
         ...nextData,
       },
-    });
+    }, callback);
   };
 
   setStep = (step) => this.setState({ step });
