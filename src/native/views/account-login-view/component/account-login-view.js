@@ -34,9 +34,18 @@ class AccountLoginView extends Component {
     isTOSAccepted: false,
   };
 
-  componentWillReceiveProps({ isAuthenticated, viewConfig }) {
+  componentWillReceiveProps({ isAuthenticated, location, viewConfig }) {
+    const { search } = location;
+    const params = search.length && search.substring(1).split('&');
+
+
     if (isAuthenticated) {
-      this.redirectToAccountView(viewConfig)
+      if (params && params[0].indexOf('redirect') !== -1) {
+        const path = params[0].substring(params[0].indexOf('=') + 1);
+        this.redirectToView(path, params.slice(1));
+      } else {
+        this.redirectToAccountView(viewConfig)
+      }
     }
   }
 
@@ -62,6 +71,19 @@ class AccountLoginView extends Component {
     const { history } = this.props;
 
     history.replace(viewConfig.path);
+  };
+
+  redirectToView = (path, params) => {
+    const { history } = this.props;
+    let search = '';
+
+    if (Object.keys(params).length) {
+      search = `?${params.join('&')}`;
+    }
+
+    if (path) {
+      history.push(`${path}${search}`);
+    }
   };
 
   setHeaderTitle = (title, props) => {
