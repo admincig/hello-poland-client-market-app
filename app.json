@@ -13,12 +13,12 @@
       "image": "./src/native/assets/app-icon.png"
     },
     "android": {
-      "package": "pl.fream.hellopoland",
+      "package": "pl.hellopoland.marketapp",
       "permissions": [],
       "versionCode": 1
     },
     "ios": {
-      "bundleIdentifier": "pl.fream.hellopoland",
+      "bundleIdentifier": "pl.hellopoland.marketapp",
       "publishBundlePath": "ios/hello-poland/Supporting/shell-app.bundle",
       "publishManifestPath": "ios/hello-poland/Supporting/shell-app-manifest.json"
     },

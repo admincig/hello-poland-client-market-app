@@ -19,7 +19,7 @@ android {
   buildToolsVersion '26.0.2'
   flavorDimensions "versionCode"
   defaultConfig {
-    applicationId 'pl.fream.hellopoland'
+    applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 25
     versionCode 1

@@ -5,11 +5,11 @@
   xmlns:tools="http://schemas.android.com/tools">
 
   <permission
-    android:name="pl.fream.hellopoland.permission.C2D_MESSAGE"
+    android:name="pl.hellopoland.marketapp.permission.C2D_MESSAGE"
     android:protectionLevel="signature"/>
 
   <!-- These are required permissions to make the app run -->
-  <uses-permission android:name="pl.fream.hellopoland.permission.C2D_MESSAGE" />
+  <uses-permission android:name="pl.hellopoland.marketapp.permission.C2D_MESSAGE" />
   <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.INTERNET" />
@@ -135,7 +135,7 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="pl.fream.hellopoland" android:path="oauthredirect"/>
+        <data android:scheme="pl.hellopoland.marketapp" android:path="oauthredirect"/>
       </intent-filter>
     </activity>
 
@@ -213,7 +213,7 @@
         <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
         <action android:name="com.google.android.c2dm.intent.REGISTRATION"/>
 
-        <category android:name="pl.fream.hellopoland"/>
+        <category android:name="pl.hellopoland.marketapp"/>
       </intent-filter>
     </receiver>
 
