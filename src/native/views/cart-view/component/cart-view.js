@@ -253,7 +253,7 @@ class CartView extends Component {
             }
         </Content>
         <HumongousButton
-          disabled={!isConnected || tickets.length === 0}
+          disabled={tickets.length === 0}
           float
           onPress={() => this.handlePaymentButtonPress()}
           text={i18n.button}

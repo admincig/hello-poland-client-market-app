@@ -31,5 +31,6 @@ export default {
     } = await startTrnRequest(trnRequestParams);
 
     callback(isSuccess, isCanceled, errorCode);
-  }
+  },
+  version: '3.0.7',
 };

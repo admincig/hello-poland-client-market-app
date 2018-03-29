@@ -192,7 +192,6 @@ class OrderPayment extends Component {
       description: `HelloPoland, ${sessionId}`,
       zip: '',
       language: 'pl',
-      urlReturn: p24Config.urlStatus.replace('{hash}', sessionId),
       urlStatus: p24Config.urlStatus.replace('{hash}', sessionId),
     };
   };

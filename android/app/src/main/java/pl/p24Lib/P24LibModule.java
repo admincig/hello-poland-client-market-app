@@ -104,10 +104,10 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
                 .zip(map.getString("zip"))
                 .city(map.getString("city"))
                 .phone(map.getString("phone"))
-                .language(map.getString("language"));
+                .language(map.getString("language"))
+                .urlStatus(map.getString("urlStatus"));
 
 //                optional
-//                .urlStatus(map.getString("urlStatus"))
 //                .method(map.getInt("method"))
 //                .timeLimit(map.getInt("timeLimit"))
 //                .channel(map.getInt("channel"))
