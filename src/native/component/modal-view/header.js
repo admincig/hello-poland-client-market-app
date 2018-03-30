@@ -42,9 +42,13 @@ class ModalHeader extends Component {
         ]}
         {...rest}
       >
-        <Left>
-          {LeftComponent}
-        </Left>
+        {LeftComponent ?
+          <Left>
+            {LeftComponent}
+          </Left>
+          :
+          null
+        }
         <Body>
           <Title style={{
             color: '#000',

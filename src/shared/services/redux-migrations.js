@@ -1,6 +1,30 @@
 // Keys must be integers. Place latest changes at the top of the object for better readability.
 
 export default {
+  8: (state) => ({
+    ...state,
+  }),
+  7: (state) => ({
+    ...state,
+    config: {},
+  }),
+  6: (state) => {
+    const {
+      config: {
+        redirects,
+        views,
+      }
+    } = state;
+
+    return {
+      ...state,
+      config: {
+        app: {},
+        redirects,
+        views,
+      },
+    };
+  },
   5: (state) => ({
     ...state,
     cart: {

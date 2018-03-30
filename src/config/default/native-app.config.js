@@ -8,11 +8,24 @@ export default {
   persistance: {
     whitelist: [
       'cart',
-      'config',
       'tickets',
       'user',
     ],
-    version: 5,
+    version: 8,
+  },
+  p24: {
+    settingsParams: {
+      saveBankCredentials : true,
+      readSmsPasswords : true,
+      enableBanksRwd : true,
+      banksRwdConfigUrl : "https://bh.przelewy24.pl/p24lib/getdata2.php",
+    },
+    transactionParams: {
+      // crc: 'ee0c1a05174cdbbc',
+      crc: '611e97ebd30f7be3',
+      merchantId: 71852,
+      urlStatus: `${host}/api/v1/orders/{hash}/ackPayment`
+    },
   },
   facebook: {
     auth: {
@@ -28,8 +41,8 @@ export default {
   },
   google: {
     auth: {
-      androidClientId: '876214520825-9vun30k1bo423jcsfu38ddjcs5jmkfq6.apps.googleusercontent.com',
-      iosClientId: '876214520825-jsnb7u85kle6rnafonvitlq9n0ill06p.apps.googleusercontent.com',
+      androidStandaloneAppClientId: '876214520825-9vun30k1bo423jcsfu38ddjcs5jmkfq6.apps.googleusercontent.com',
+      iosStandaloneAppClientId: '876214520825-jsnb7u85kle6rnafonvitlq9n0ill06p.apps.googleusercontent.com',
       webClientId: '876214520825-eodmqsked29157pqispetrmabrv6dd8m.apps.googleusercontent.com',
       scopes: [
         'email',
