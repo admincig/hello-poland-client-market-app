@@ -3,6 +3,7 @@ package host.exp.exponent;
 import android.os.Bundle;
 import android.content.Intent;
 
+import com.facebook.BuildConfig;
 import com.facebook.react.ReactPackage;
 
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class MainActivity extends DetachActivity {
 
   @Override
   public String publishedUrl() {
-    return "exp://exp.host/@fream/hello-poland-dev";
+    return "exp://exp.host/@fream/hello-poland";
   }
 
   @Override

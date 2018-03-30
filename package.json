@@ -14,7 +14,6 @@
     "react-test-renderer": "16.2.0"
   },
   "dependencies": {
-    "@expo/vector-icons": "^6.3.0",
     "axios": "^0.17.1",
     "buffer": "^5.0.8",
     "expo": "^25.0.0",
