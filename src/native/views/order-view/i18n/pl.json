@@ -1,0 +1,39 @@
+{
+  "buttonLabel": {
+    "last": "Zobacz bilety",
+    "next": "Dalej",
+    "error": "Wróć do koszyka"
+  },
+  "city": "Miasto",
+  "country": "Kraj",
+  "email": "Adres e-mail",
+  "error": {
+    "409": [
+      "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
+      "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
+    ],
+    "500": [
+      "Wystąpił błąd podczas przetwarzania zamówienia.",
+      "Spróbuj ponownie za jakis czas."
+    ]
+  },
+  "firstName": "Imię",
+  "lastName": "Nazwisko",
+  "login": "Zaloguj się",
+  "phone": "Numer telefonu",
+  "pleaseLogin": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+  "stepTitle": {
+    "1": "Dane kontaktowe",
+    "2": "Dostępność biletów",
+    "3": "Płatność",
+    "4": "Podsumowanie"
+  },
+  "success": [
+    "Wszystko gotowe, baw się dobrze!",
+    "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\"."
+  ],
+  "title": "Zamówienie",
+  "validation": {
+    "error": "Niepoprawne dane"
+  }
+}

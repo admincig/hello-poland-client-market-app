@@ -48,8 +48,10 @@ export default function createHttpClient(store, config = {}) {
       // Do something with response error
       if (status === 401) {
         store.dispatch(userActions.errorUnauthorized());
-        // eslint-disable-next-line no-console
-        console.log(`[HTTPClient] - ${status} - Session expired.`, data);
+        if (__DEV__) {
+          // eslint-disable-next-line no-console
+          console.log(`[HTTPClient] - ${status} - Session expired.`, data);
+        }
       }
       return Promise.reject(error);
     },
