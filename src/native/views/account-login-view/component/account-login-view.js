@@ -34,15 +34,17 @@ class AccountLoginView extends Component {
     isTOSAccepted: false,
   };
 
-  componentWillReceiveProps({ isAuthenticated, location, viewConfig }) {
+  componentWillReceiveProps({ isAuthenticated, location, user, viewConfig }) {
     const { search } = location;
     const params = search.length && search.substring(1).split('&');
 
 
     if (isAuthenticated) {
       if (params && params[0].indexOf('redirect') !== -1) {
-        const path = params[0].substring(params[0].indexOf('=') + 1);
-        this.redirectToView(path, params.slice(1));
+        if (user) {
+          const path = params[0].substring(params[0].indexOf('=') + 1);
+          this.redirectToView(path, params.slice(1));
+        }
       } else {
         this.redirectToAccountView(viewConfig)
       }
@@ -135,6 +137,7 @@ AccountLoginView.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
+  user: PropTypes.shape({}),
 };
 
 export default AccountLoginView;

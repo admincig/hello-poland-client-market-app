@@ -266,7 +266,7 @@ class OrderView extends Component {
   };
 
   prepareDetails = ({ isAuthenticated, details, user}) => {
-    if (isAuthenticated && !Object.keys(details).length) {
+    if (user && isAuthenticated && !Object.keys(details).length) {
       return this.getDetailsFromUser(user);
     }
 

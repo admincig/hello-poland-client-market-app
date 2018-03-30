@@ -13,97 +13,6 @@ const styles = StyleSheet.create({
   },
 });
 
-var testMerchantID = 64195;
-var testCrcSandbox = "d27e4cb580e9bbfe";
-var testCrcSecure = "b36147eeac447028";
-var sandboxEnabled = true;
-var inputValue = 'E5CA68A4A0-A7E322-473964-C0D39A715A';
-
-function getCrc() {
-  return  sandboxEnabled ? testCrcSandbox : testCrcSecure;
-}
-
-function getUUID() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-    const r = Math.random() * 16 | 0;
-    const v = c === 'x' ? r : (r & 0x3 | 0x8);
-
-    return v.toString(16);
-  });
-}
-
-function getTransactionParams() {
-  return {
-    merchantId : testMerchantID,
-    crc : getCrc(),
-    sessionId : getUUID(),
-    amount : 1,
-    currency : "PLN",
-    description : "test payment description",
-    email : "test@test.pl",
-    country : "PL",
-    client : "John Smith",
-    address : "Test street",
-    zip : "60-600",
-    city : "Poznań",
-    phone : "1246423234",
-    language : "pl"
-  };
-}
-
-function getPassageTestTransactionParams() {
-  var transactionParams = getTransactionParams();
-  var amount = 0;
-  var passageCart = [];
-
-  for (var i = 0; i < 10; i++) {
-    var price = 2 * (100 + i);
-    var item = {
-      name : "Product name " + i,
-      description : "Product description " + i,
-      number : i,
-      quantity : 2,
-      price : price / 2,
-      targetAmount : price,
-      targetPosId : i / 2 === 1 ? 51986 : 51987
-    };
-
-    amount += item["price"];
-    passageCart.push(item);
-  }
-
-  transactionParams["amount"] = amount;
-  transactionParams["passageCart"] = passageCart;
-  return transactionParams;
-}
-
-function getSettingsParams() {
-  return {
-    saveBankCredentials : true,
-    readSmsPasswords : true,
-    enableBanksRwd : true,
-    banksRwdConfigUrl : "https://bh.przelewy24.pl/p24lib/getdata2.php"
-  };
-}
-
-function doPassage() {
-  var trnDirectParams = {
-    transactionParams : getPassageTestTransactionParams(),
-    isSandbox : sandboxEnabled,
-    settingsParams : getSettingsParams()
-  };
-
-  P24LibModule.startTrnDirectWithParams(trnDirectParams, (success, cancel, error) => {
-    if (success) {
-      console.log("Transfer success");
-    } else if(cancel) {
-      console.log("Transfer canceled");
-    } else {
-      console.log("Transfer error. Code: " + error);
-    }
-  });
-}
-
 class OrderPayment extends Component {
   componentWillMount() {
     this.handlePassagePayment();
@@ -138,8 +47,7 @@ class OrderPayment extends Component {
     const passageCart = this.getPassageCart(cart, transactionConfig);
 
     return {
-      // isSandbox: __DEV__,
-      isSandbox: true,
+      isSandbox: __DEV__,
       settingsParams,
       transactionParams: {
         ...transactionParams,
@@ -160,7 +68,7 @@ class OrderPayment extends Component {
 
     const passageCartItem = {
       name,
-      description: `HelloPoland, ${sessionId}`,
+      description: `Hello Poland, ${sessionId}`,
       number: id,
       targetPosId: merchantId,
       targetAmount: price,
