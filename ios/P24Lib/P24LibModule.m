@@ -92,6 +92,7 @@ RCT_EXPORT_METHOD(startExpressWithParams:(NSDictionary*)params callback:(RCTResp
   transaction.email = params[@"email"];
   transaction.phone = params[@"phone"];
   transaction.desc = params[@"description"];
+  transaction.urlStatus = params[@"urlStatus"];
   
   if ([params valueForKey:@"passageCart"] != nil) {
     [self setPassageCart:transaction params:params];
