@@ -8,14 +8,10 @@ import rootReducer from './reducer';
 import logic from './logic';
 
 export default function configureStore(initialState) {
-  // eslint-disable-next-line no-underscore-dangle
-  const dtConfig = {
-    port: 8000,
-    realtime: true,
-  };
   const { config: { app: appConfig } } = initialState;
   const { http, persistance } = appConfig;
 
+  console.log(http, __DEV__);
   let persistConfig = {
     debug: __DEV__,
     key: 'root', // AsyncStorage key

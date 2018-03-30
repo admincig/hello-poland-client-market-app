@@ -1,10 +1,10 @@
 {
   "expo": {
     "name": "Hello Poland",
-    "slug": "hello-poland",
-    "version": "0.1.28",
+    "slug": "hello-poland-dev",
+    "version": "0.1.29.beta-4",
     "privacy": "unlisted",
-    "icon": "./src/native/assets/app-icon.png",
+    "icon": "./src/native/assets/kit-icon.png",
     "sdkVersion": "25.0.0",
     "facebookScheme": "fb142205959799885",
     "primaryColor": "#f92c4f",
@@ -13,6 +13,11 @@
       "image": "./src/native/assets/app-icon.png"
     },
     "android": {
+      "config": {
+        "googleSignIn": {
+          "certificateHash": "95AFAE94F2603DFCE9A32AEF60665B3BADF83A74"
+        }
+      },
       "package": "pl.hellopoland.marketapp",
       "permissions": [],
       "versionCode": 1

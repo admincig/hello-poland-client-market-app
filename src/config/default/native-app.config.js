@@ -40,8 +40,8 @@ export default {
   },
   google: {
     auth: {
-      androidClientId: '876214520825-9vun30k1bo423jcsfu38ddjcs5jmkfq6.apps.googleusercontent.com',
-      iosClientId: '876214520825-jsnb7u85kle6rnafonvitlq9n0ill06p.apps.googleusercontent.com',
+      androidStandaloneAppClientId: '876214520825-9vun30k1bo423jcsfu38ddjcs5jmkfq6.apps.googleusercontent.com',
+      iosStandaloneAppClientId: '876214520825-jsnb7u85kle6rnafonvitlq9n0ill06p.apps.googleusercontent.com',
       webClientId: '876214520825-eodmqsked29157pqispetrmabrv6dd8m.apps.googleusercontent.com',
       scopes: [
         'email',
