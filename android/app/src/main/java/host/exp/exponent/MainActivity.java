@@ -3,7 +3,6 @@ package host.exp.exponent;
 import android.os.Bundle;
 import android.content.Intent;
 
-import com.facebook.BuildConfig;
 import com.facebook.react.ReactPackage;
 
 import java.util.ArrayList;

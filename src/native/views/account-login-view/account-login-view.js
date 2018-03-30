@@ -12,6 +12,7 @@ import ViewComponent from './component/account-login-view';
 
 const mapStateToProps = state => ({
   isAuthenticated: userSelectors.isAuthenticated(state),
+  user: userSelectors.getUser(state),
   viewConfig: configSelectors.getViewByName(state, 'AccountView'),
 });
 
