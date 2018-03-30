@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "hello-poland-dev",
-    "version": "0.1.29.beta-4",
+    "version": "0.1.29.beta-7",
     "privacy": "unlisted",
     "icon": "./src/native/assets/kit-icon.png",
     "sdkVersion": "25.0.0",
