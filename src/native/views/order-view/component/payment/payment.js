@@ -109,6 +109,8 @@ class OrderPayment extends Component {
     const { onStatusChange } = this.props;
     const params = this.getParams();
 
+    console.log('HelloPoland Payment:');
+    console.log(params);
     P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {
       let status = PAYMENT_STATUS.ERROR;
 
