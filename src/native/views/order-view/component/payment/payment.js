@@ -70,7 +70,7 @@ class OrderPayment extends Component {
       name,
       description: `Hello Poland, ${sessionId}`,
       number: id,
-      targetPosId: merchantId,
+      targetPosId: 71937,
       targetAmount: price,
       price,
       quantity: 1,
