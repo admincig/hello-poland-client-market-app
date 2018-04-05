@@ -28,7 +28,7 @@ export default {
   },
   facebook: {
     auth: {
-      appId: '146440259361558',
+      appId: '142205959799885',
       options: {
         permissions: [
           'email',

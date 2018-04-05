@@ -1,16 +1,25 @@
 {
   "expo": {
     "name": "Hello Poland",
-    "slug": "hello-poland",
-    "version": "0.1.36",
+    "slug": "market-app",
+    "version": "0.1.37",
     "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "25.0.0",
     "facebookScheme": "fb142205959799885",
     "primaryColor": "#f92c4f",
+    "isDetached": true,
+    "detach": {
+      "scheme": "expffad7589058343c1bf72a79fa95cf8b0",
+      "iosExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/ios-v2.3.3-sdk25.0.0-e7a4361a-631d-4caf-9692-1880d71c394a.tar.gz",
+      "androidExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/android-v2.3.0-sdk25.0.0-0c32461b-a7c6-4ddc-b85b-32a80c4f18d9.tar.gz"
+    },
     "splash": {
       "resizeMode": "contain",
       "image": "./src/native/assets/app-icon.png"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
     },
     "android": {
       "config": {
@@ -26,12 +35,6 @@
       "bundleIdentifier": "pl.hellopoland.marketapp",
       "publishBundlePath": "ios/hello-poland/Supporting/shell-app.bundle",
       "publishManifestPath": "ios/hello-poland/Supporting/shell-app-manifest.json"
-    },
-    "isDetached": true,
-    "detach": {
-      "scheme": "expffad7589058343c1bf72a79fa95cf8b0",
-      "iosExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/ios-v2.3.3-sdk25.0.0-e7a4361a-631d-4caf-9692-1880d71c394a.tar.gz",
-      "androidExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/android-v2.3.0-sdk25.0.0-0c32461b-a7c6-4ddc-b85b-32a80c4f18d9.tar.gz"
     }
   }
 }
