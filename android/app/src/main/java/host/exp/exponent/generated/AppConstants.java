@@ -12,7 +12,7 @@ import host.exp.exponent.Constants;
 public class AppConstants {
 
     public static final String VERSION_NAME = "2.3.0";
-    public static String INITIAL_URL = "exp://exp.host/@fream/hello-poland";
+    public static String INITIAL_URL = "exp://exp.host/@hellopoland/market-app";
     public static final boolean IS_DETACHED = true;
     public static final String SHELL_APP_SCHEME = "expffad7589058343c1bf72a79fa95cf8b0";
     public static final String RELEASE_CHANNEL = "default";

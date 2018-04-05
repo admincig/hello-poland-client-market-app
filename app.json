@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "market-app",
-    "version": "0.1.37",
+    "version": "0.1.39",
     "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "25.0.0",
@@ -17,9 +17,6 @@
     "splash": {
       "resizeMode": "contain",
       "image": "./src/native/assets/app-icon.png"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
     },
     "android": {
       "config": {
