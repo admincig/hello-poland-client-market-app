@@ -30,6 +30,11 @@
     },
     "ios": {
       "bundleIdentifier": "pl.hellopoland.marketapp",
+      "config": {
+        "googleSignIn": {
+          "reservedClientId": "319066854009-37dc24k6el5cp5iu9on2ng37j0usi8j7.apps.googleusercontent.com"
+        }
+      },
       "publishBundlePath": "ios/hello-poland/Supporting/shell-app.bundle",
       "publishManifestPath": "ios/hello-poland/Supporting/shell-app-manifest.json"
     }
