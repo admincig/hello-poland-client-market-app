@@ -44,7 +44,7 @@ class OrderPayment extends Component {
       p24Config: transactionConfig,
     });
 
-    const passageCart = this.getPassageCart(cart, transactionConfig);
+    const passageCart = this.getPassageCart(cart, { hash, ...transactionConfig });
 
     return {
       isSandbox: __DEV__,
@@ -58,7 +58,7 @@ class OrderPayment extends Component {
 
   getPassageCart = (cart, p24Config) => cart.reduce((acc, cartItem) => {
     const { entries, id, name } = cartItem;
-    const { merchantId, sessionId } = p24Config;
+    const { hash: sessionId } = p24Config;
 
     const price = entries.reduce((acc, entry) => {
       const { price, quantity } = entry;
@@ -98,7 +98,7 @@ class OrderPayment extends Component {
       client: `${firstName} ${lastName}`,
       country: 'PL',
       currency: 'PLN',
-      description: `HelloPoland, ${sessionId}`,
+      description: `Market App, ${sessionId}`,
       zip: '',
       language: 'pl',
       urlStatus: p24Config.urlStatus.replace('{hash}', sessionId),

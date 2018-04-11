@@ -15,7 +15,7 @@ export default {
   },
   p24: {
     settingsParams: {
-      saveBankCredentials : true,
+      saveBankCredentials : false,
       readSmsPasswords : true,
       enableBanksRwd : true,
       banksRwdConfigUrl : "https://bh.przelewy24.pl/p24lib/getdata2.php",
