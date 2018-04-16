@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
 
 class AccountLoginView extends Component {
   state = {
-    isTOSAccepted: false,
+    isTOSAccepted: true,
   };
 
   componentWillReceiveProps({ isAuthenticated, location, user, viewConfig }) {
@@ -118,6 +118,7 @@ class AccountLoginView extends Component {
           />
           <View style={styles.consent} >
             <Agreement
+              checked={isTOSAccepted}
               onPress={(event, isTOSAccepted) => this.handleCheckboxPress({ isTOSAccepted })}
             >
               <Text>

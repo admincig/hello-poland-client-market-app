@@ -58,7 +58,7 @@ android {
   }
   signingConfigs {
     debug {
-      storeFile file('/home/jprzybylski/workspace/repos/hpl/hellopoland-android.jks')
+      storeFile file('/home/jprzybylski/workspace/repos/hpl/market-app.production.jks')
       keyAlias 'hellopoland'
       keyPassword 'pR2Axxkxy9swFKcKfYW298VdjSEtsa'
       storePassword 'z8YcnaWjP8x9iQS7qc2n6X3P3Czoqb'
