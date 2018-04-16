@@ -37,11 +37,11 @@ const fields = [
 const textConstr = {
   lengthMin: {
     value: 3,
-    message: 'Wartość musi miec więcej niż {value} znaków'
+    message: 'Wartość musi mieć więcej niż {value} znaków'
   },
   lengthMax: {
     value: 100,
-    message: 'Wartość musi miec mniej niż {value} znaków'
+    message: 'Wartość musi mieć mniej niż {value} znaków'
   },
 };
 
