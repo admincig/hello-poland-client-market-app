@@ -39,6 +39,7 @@ target 'hello-poland' do
   pod 'GLog',
     :podspec => "../node_modules/react-native/third-party-podspecs/GLog.podspec",
     :inhibit_warnings => true
+  pod 'Crashlytics', '3.10.1'
 
 
   post_install do |installer|

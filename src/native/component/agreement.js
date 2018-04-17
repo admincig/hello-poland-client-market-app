@@ -1,9 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Body, Button, CheckBox} from 'native-base';
-
-const isAndroid = Platform.OS === 'android';
 
 const styles = StyleSheet.create({
   body: {
@@ -13,7 +11,6 @@ const styles = StyleSheet.create({
   },
   checkbox: {
     alignSelf: 'flex-start',
-    paddingTop: isAndroid ? 3 : 0,
   },
   container: {
     flexDirection: 'row',
@@ -22,10 +19,10 @@ const styles = StyleSheet.create({
 
 class Agreement extends Component {
   state = {
-    isChecked: false,
+    isChecked: true,
   };
 
-  componentWillMount() {
+  componentDidMount() {
     const { checked } = this.props;
 
     if (!checked) {

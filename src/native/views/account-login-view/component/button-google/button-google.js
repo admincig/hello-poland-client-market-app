@@ -15,6 +15,7 @@ class LoginGoogle extends Component {
     } = this.props;
 
     const response = await signInWithGoogleAsync(authConfig);
+    console.log('HPL G+ Response:', response);
 
     onPress(response);
   };

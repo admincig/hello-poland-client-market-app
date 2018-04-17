@@ -22,8 +22,8 @@ android {
     applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 25
-    versionCode 1
-    versionName '0.1.34'
+    versionCode 11
+    versionName '0.1.52'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
     }
@@ -58,7 +58,7 @@ android {
   }
   signingConfigs {
     debug {
-      storeFile file('/home/jprzybylski/workspace/repos/hpl/hellopoland-android.jks')
+      storeFile file('/home/jprzybylski/workspace/repos/hpl/market-app.production.jks')
       keyAlias 'hellopoland'
       keyPassword 'pR2Axxkxy9swFKcKfYW298VdjSEtsa'
       storePassword 'z8YcnaWjP8x9iQS7qc2n6X3P3Czoqb'
