@@ -41,5 +41,7 @@ android/local.properties
 .DS_Store
 ios/build/
 ios/.build/
+ios/Podfile.lock
 ios/Pods
 ios/**/xcuserdata/
+ios/*.xcworkspace/
