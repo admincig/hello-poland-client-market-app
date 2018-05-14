@@ -47,7 +47,7 @@ class OrderPayment extends Component {
     const passageCart = this.getPassageCart(cart, { hash, ...transactionConfig });
 
     return {
-      isSandbox: __DEV__ || true,
+      isSandbox: true,
       settingsParams,
       transactionParams: {
         ...transactionParams,
