@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "market-app",
-    "version": "0.1.52",
+    "version": "0.1.54",
     "privacy": "unlisted",
     "icon": "./src/native/assets/app-icon.png",
     "sdkVersion": "25.0.0",
@@ -27,10 +27,10 @@
       },
       "package": "pl.hellopoland.marketapp",
       "permissions": [],
-      "versionCode": 11
+      "versionCode": 13
     },
     "ios": {
-      "buildNumber": "0.1.52",
+      "buildNumber": "0.1.54",
       "bundleIdentifier": "pl.hellopoland.marketapp",
       "config": {
         "googleSignIn": {

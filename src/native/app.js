@@ -69,10 +69,10 @@ function mapDispatchToProps(dispatch) {
 }
 
 export default compose(
+  withRouter,
   withNetworkConnectivity({
     withRedux: true,
   }),
-  withRouter,
   connect(
     mapStateToProps,
     mapDispatchToProps,
