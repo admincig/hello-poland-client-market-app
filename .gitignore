@@ -30,18 +30,24 @@ coverage/
 
 # Expo files
 .expo/
+kernel-manifest.json
+kernel.android.bundle
+shell-app.bundle
+shell-app-manifest.json
 
 # Android
 android/.gradle/
+android/**/DetachBuildConstants*
 android/app/build/
 android/build/
 android/local.properties
+android/maven/
 
 # iOS
 .DS_Store
 ios/build/
 ios/.build/
-ios/Podfile.lock
 ios/Pods
 ios/**/xcuserdata/
 ios/*.xcworkspace/
+ios/hello-poland/Supporting/EXBuildConstants*.*
