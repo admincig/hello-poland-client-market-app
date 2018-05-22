@@ -24,7 +24,7 @@ export default {
       // crc: 'ee0c1a05174cdbbc',
       crc: '611e97ebd30f7be3',
       merchantId: 71852,
-      urlStatus: `${host}/api/v1/orders/{hash}/ackPayment`
+      urlStatus: `${host}/v1/orders/{hash}/ackPayment`
     },
   },
   facebook: {
