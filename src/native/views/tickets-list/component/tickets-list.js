@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-native';
-import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, RefreshControl, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Container, Content, Text } from 'native-base';
-import Offline from '../../../component/offline';
+import EmptyResults from '../../../component/empty-results/empty-results';
 import TicketGroup from '../../../component/ticket-group/ticket-group';
 import i18n from '../i18n/pl';
 
@@ -43,14 +43,16 @@ const ACTIONS = [
 ];
 
 class TicketsList extends Component {
-  componentWillMount() {
-    const { fetchTicketsList, isConnected, setTitle } = this.props;
+  state = {
+    isRefreshing: false,
+  };
 
-    if (isConnected) {
-      fetchTicketsList();
-    }
+  componentDidMount() {
+    const { setTitle } = this.props;
 
     setTitle(i18n.title);
+
+    this.handleTicketsFetch();
   }
 
   handleActionPress = (actionType, ticketId) => {
@@ -74,6 +76,14 @@ class TicketsList extends Component {
     }
   };
 
+  handleTicketsFetch = () => {
+    const { fetchTicketsList, isConnected } = this.props;
+
+    if (isConnected) {
+      fetchTicketsList();
+    }
+  };
+
   getViewURL = (path, params) => {
     return Object.keys(params).reduce((next, key) => {
       return next.replace(`:${key}`, params[key]);
@@ -81,11 +91,20 @@ class TicketsList extends Component {
   };
 
   render() {
-    const { tickets, ticketsViewConfig: { path } } = this.props;
+    const { isAuthenticated, tickets, ticketsViewConfig: { path } } = this.props;
+    const { isRefreshing } = this.state;
 
     return (
       <Container style={styles.container} >
-        <Content contentContainerStyle={styles.content} >
+        <Content
+          contentContainerStyle={styles.content}
+          refreshControl={(
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={this.handleTicketsFetch}
+            />
+          )}
+        >
           {tickets.length ?
             tickets.map((ticket, index) => (
               <Link
@@ -103,7 +122,14 @@ class TicketsList extends Component {
             ))
             :
             <View style={styles.emptyList}>
-              <Text>{i18n.emptyList}</Text>
+              {isAuthenticated ?
+                <EmptyResults
+                  message={i18n.emptyList}
+                  refreshHandler={this.handleTicketsFetch}
+                />
+                :
+                <Text>{i18n.unauthorized}</Text>
+              }
             </View>
           }
         </Content>
@@ -115,6 +141,7 @@ class TicketsList extends Component {
 TicketsList.propTypes = {
   deleteTicket: PropTypes.func.isRequired,
   fetchTicketsList: PropTypes.func.isRequired,
+  isAuthenticated: PropTypes.bool.isRequired,
   isConnected: PropTypes.bool,
   setTitle: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({

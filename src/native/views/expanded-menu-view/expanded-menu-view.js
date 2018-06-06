@@ -51,9 +51,9 @@ class ExpandedMenuView extends Component {
 
     if (length - index !== 1) {
       goBack();
+    } else {
+      setTitle('Menu');
     }
-
-    setTitle('Menu');
   }
 
   render() {
