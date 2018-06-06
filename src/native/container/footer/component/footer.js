@@ -108,16 +108,6 @@ class LayoutFooter extends Component {
               const props = item.isAlt ? item.altProps : item.props;
               const key = item.component || props.label;
 
-              if (!item.component) {
-                return (
-                  <NavButton
-                    key={key}
-                    onPress={() => this.handleMenuPress()}
-                    {...props}
-                  />
-                );
-              }
-
               return (
                 <NavLink
                   key={key}

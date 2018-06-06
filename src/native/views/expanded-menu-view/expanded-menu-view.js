@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { withRouter } from 'react-router';
 import { StyleSheet } from 'react-native';
 import { compose } from 'redux';
 import { Content, Left, List, ListItem, Right, Text } from 'native-base';
@@ -41,6 +42,15 @@ const styles = StyleSheet.create({
 });
 
 class ExpandedMenuView extends Component {
+  componentDidMount() {
+    const { history } = this.props;
+    const { index, length, goBack } = history;
+
+    if (length - index !== 1) {
+      goBack();
+    }
+  }
+
   render() {
     return (
       <Content contentContainerStyle={styles.content}>
@@ -71,6 +81,7 @@ class ExpandedMenuView extends Component {
 }
 
 export default compose(
+  withRouter,
   Layout({
     backButton: true,
     footer: true,

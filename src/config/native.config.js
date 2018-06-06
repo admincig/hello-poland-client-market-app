@@ -1,6 +1,10 @@
 import { Constants } from 'expo';
 import defaults from './default/native.config';
 
+function isProduction(releaseChannel = '') {
+  return !(__DEV__ || releaseChannel.indexOf('feature') !== -1);
+}
+
 const {
   app: appDefaults,
   redirects,
@@ -13,10 +17,10 @@ const app = {
 
 const { manifest } = Constants;
 
-if (__DEV__ || (manifest.releaseChannel && manifest.releaseChannel === 'staging')) {
+if (!isProduction(manifest.releaseChannel)) {
   const host = 'https://hpl.fream.pl';
 
-  app.host = host;
+  app.host = `${host}`;
   app.http.baseURL = `${host}/api/v1`;
 
   // app.google.auth.androidStandaloneAppClientId = '319066854009-a8v305sfvacpkdqq7t63v9fvcij3r8ts.apps.googleusercontent.com';
