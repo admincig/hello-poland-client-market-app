@@ -2,7 +2,10 @@ import { Constants } from 'expo';
 import defaults from './default/native.config';
 
 function isProduction(releaseChannel = '') {
-  return !(__DEV__ || releaseChannel.indexOf('feature') !== -1);
+  const isFeature = releaseChannel.indexOf('feature') !== -1;
+  const isStaging = releaseChannel.indexOf('staging') !== -1;
+
+  return !(__DEV__ || isFeature || isStaging);
 }
 
 const {
