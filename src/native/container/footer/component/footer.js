@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { Footer, FooterTab } from 'native-base';
 import NavButton from './nav-button';
 import NavLink from './nav-link';
@@ -47,6 +47,13 @@ class LayoutFooter extends Component {
         props: {
           src: TicketNavLink,
           label: i18n.ticketsList,
+        },
+      },
+      {
+        component: 'ExpandedMenuView',
+        props: {
+          icon: 'more-horizontal',
+          label: i18n.moreItems,
         },
       },
       {
@@ -99,10 +106,21 @@ class LayoutFooter extends Component {
             menuItems.map(item => {
               let { path } = item.view;
               const props = item.isAlt ? item.altProps : item.props;
+              const key = item.component || props.label;
+
+              if (!item.component) {
+                return (
+                  <NavButton
+                    key={key}
+                    onPress={() => this.handleMenuPress()}
+                    {...props}
+                  />
+                );
+              }
 
               return (
                 <NavLink
-                  key={item.component}
+                  key={key}
                   to={path || '/'}
                   component={NavButton}
                   {...props}

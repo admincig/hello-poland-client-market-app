@@ -1,4 +1,5 @@
-const host = 'https://api.hello-poland.pl';
+// const host = 'https://api.hello-poland.pl';
+const host = 'https://hpl.fream.pl';
 
 export default {
   host,

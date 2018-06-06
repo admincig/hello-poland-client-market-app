@@ -7,6 +7,7 @@ export const variables = {
 export const styles = {
   cardBody: {
     color: '#686868',
+    textAlign: 'justify',
   },
   cardContainer: {
     marginTop: variables.cardMargin,

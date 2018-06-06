@@ -16,14 +16,13 @@ repositories {
 
 android {
   compileSdkVersion 26
-  buildToolsVersion '26.0.2'
   flavorDimensions "versionCode"
   defaultConfig {
     applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 26
-    versionCode 18
-    versionName '0.1.59'
+    versionCode 20
+    versionName '0.1.60'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
     }

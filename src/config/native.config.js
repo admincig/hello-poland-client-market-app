@@ -1,3 +1,4 @@
+import { Constants } from 'expo';
 import defaults from './default/native.config';
 
 const {
@@ -10,7 +11,9 @@ const app = {
   ...appDefaults,
 };
 
-if (__DEV__) {
+const { manifest } = Constants;
+
+if (__DEV__ || (manifest.releaseChannel && manifest.releaseChannel === 'staging')) {
   const host = 'https://hpl.fream.pl';
 
   app.host = host;
