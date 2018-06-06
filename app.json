@@ -30,7 +30,7 @@
       "versionCode": 23
     },
     "ios": {
-      "buildNumber": "0.1.62",
+      "buildNumber": "0.1.63",
       "bundleIdentifier": "pl.hellopoland.marketapp",
       "config": {
         "googleSignIn": {
