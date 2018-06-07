@@ -16,13 +16,14 @@ repositories {
 
 android {
   compileSdkVersion 26
+  buildToolsVersion '26.0.2'
   flavorDimensions "versionCode"
   defaultConfig {
     applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 26
-    versionCode 23
-    versionName '0.1.63'
+    versionCode 24
+    versionName '0.1.64'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
     }
@@ -50,7 +51,7 @@ android {
       debuggable true
     }
     release {
-      minifyEnabled true
+      minifyEnabled false
       proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
       zipAlignEnabled true
     }
