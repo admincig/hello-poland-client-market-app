@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { RefreshControl } from 'react-native';
 import { Content } from 'native-base';
 import ListHeader from './list-header';
 import ListItems from './list-items';
@@ -34,7 +35,15 @@ class SightsList extends Component {
     } = this.props;
 
     return (
-      <Content contentContainerStyle={styles.content}>
+      <Content
+        contentContainerStyle={styles.content}
+        refreshControl={(
+          <RefreshControl
+            refreshing={false}
+            onRefresh={this.fetchItems}
+          />
+        )}
+      >
         <ListHeader
           clearHandler={clearSearchResults}
           fetchHandler={fetchSearchResults}

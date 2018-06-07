@@ -1,6 +1,6 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import {actions as headerActions} from "../../container/header/redux/header";
+import { actions as headerActions } from "../../container/header/redux/header";
 import {
   actions as sightsActions,
   selectors as sightsSelectors
