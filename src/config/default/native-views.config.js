@@ -55,4 +55,11 @@ export default {
     path: '/order',
     subviews: [],
   },
+  601: {
+    id: 601,
+    component: 'ExpandedMenuView',
+    elements: [],
+    path: '/menu',
+    subviews: [],
+  }
 };

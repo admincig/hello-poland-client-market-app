@@ -7,5 +7,6 @@
     "CANCEL": "Anuluj",
     "DELETE": "Usuń zakup"
   },
-  "title": "Bilety"
+  "title": "Bilety",
+  "unauthorized": "Zaloguj się, aby zobaczyć bilety."
 }
