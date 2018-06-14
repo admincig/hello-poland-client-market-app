@@ -2,9 +2,10 @@ import { NativeModules } from 'react-native';
 
 const { P24LibModule } = NativeModules;
 
-const { startExpress, startTrnDirect, startTrnRequest } = P24LibModule;
+const { setCertificatePinningEnabled, startExpress, startTrnDirect, startTrnRequest } = P24LibModule;
 
 export default {
+  setCertificatePinningEnabled,
   startExpressWithParams: async (trnRequestParams, callback) => {
     const {
       errorCode,
@@ -32,5 +33,5 @@ export default {
 
     callback(isSuccess, isCanceled, errorCode);
   },
-  version: '3.0.7',
+  version: '3.1.0',
 };

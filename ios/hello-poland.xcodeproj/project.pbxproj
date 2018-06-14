@@ -12,12 +12,12 @@
 		23E6F48172A0494F9691DF14 /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AFF031D434004440B287E1A4 /* Foundation.ttf */; };
 		2488B96E2052C13600F5D94C /* P24LibModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 2488B9692052C13600F5D94C /* P24LibModule.m */; };
 		2488B96F2052C13600F5D94C /* P24ProtocolHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */; };
-		2488B9702052C13600F5D94C /* lP24.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2488B96C2052C13600F5D94C /* lP24.a */; };
 		35664978EDF9495E9DB0CEBB /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0445AEA0C3CD40A4B912153E /* MaterialIcons.ttf */; };
 		4F607EFA15FB48479AFE0A84 /* Ionicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C89C3F3FB706422A868C019E /* Ionicons.ttf */; };
 		6BFD2C14253D4DA88FD707A8 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */; };
 		74A15FF05CE54C209C7C92E4 /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB3B884E09A5470E91CEB0F9 /* MaterialCommunityIcons.ttf */; };
 		8D95B07357D346FCBE640B48 /* Roboto_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */; };
+		8EAA4F0420D13C030017B589 /* lP24.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EAA4F0320D13C020017B589 /* lP24.a */; };
 		94E1E962FE794058AC40D974 /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F46913D918A648F6806CC2C7 /* Entypo.ttf */; };
 		957DFA18A7D14FB3AEA37130 /* Roboto.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C3B87E7DB6364AB5811A55A8 /* Roboto.ttf */; };
 		B501732B1DC01252003445D9 /* EXShell.plist in Resources */ = {isa = PBXBuildFile; fileRef = B501732A1DC01252003445D9 /* EXShell.plist */; };
@@ -48,11 +48,11 @@
 		2488B9692052C13600F5D94C /* P24LibModule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24LibModule.m; sourceTree = "<group>"; };
 		2488B96A2052C13600F5D94C /* P24.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24.h; sourceTree = "<group>"; };
 		2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24ProtocolHandler.m; sourceTree = "<group>"; };
-		2488B96C2052C13600F5D94C /* lP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = lP24.a; sourceTree = "<group>"; };
 		2488B96D2052C13600F5D94C /* P24LibModule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24LibModule.h; sourceTree = "<group>"; };
 		2C1548D9E4CB1AEFA5CCAE6D /* Pods-hello-poland.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hello-poland.debug.xcconfig"; path = "Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland.debug.xcconfig"; sourceTree = "<group>"; };
 		2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Roboto_medium.ttf; path = "../node_modules/native-base/Fonts/Roboto_medium.ttf"; sourceTree = "<group>"; };
 		8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/native-base/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
+		8EAA4F0320D13C020017B589 /* lP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = lP24.a; sourceTree = "<group>"; };
 		96CFB92FC4BE4F018F820159 /* libRNVectorIcons.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libRNVectorIcons.a; sourceTree = "<group>"; };
 		A47FE4D7F70906B7DC8CE39B /* Pods-hello-poland.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hello-poland.release.xcconfig"; path = "Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland.release.xcconfig"; sourceTree = "<group>"; };
 		A613F0E00A7441F9908D2659 /* rubicon-icon-font.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "rubicon-icon-font.ttf"; path = "../node_modules/native-base/Fonts/rubicon-icon-font.ttf"; sourceTree = "<group>"; };
@@ -88,7 +88,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EBB8117C1BFA0514F79CAF74 /* libPods-hello-poland.a in Frameworks */,
-				2488B9702052C13600F5D94C /* lP24.a in Frameworks */,
+				8EAA4F0420D13C030017B589 /* lP24.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -115,11 +115,11 @@
 		2488B9672052C13600F5D94C /* P24Lib */ = {
 			isa = PBXGroup;
 			children = (
+				8EAA4F0320D13C020017B589 /* lP24.a */,
 				2488B9682052C13600F5D94C /* P24ProtocolHandler.h */,
 				2488B9692052C13600F5D94C /* P24LibModule.m */,
 				2488B96A2052C13600F5D94C /* P24.h */,
 				2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */,
-				2488B96C2052C13600F5D94C /* lP24.a */,
 				2488B96D2052C13600F5D94C /* P24LibModule.h */,
 			);
 			path = P24Lib;
