@@ -14,12 +14,6 @@ export default {
     version: 8,
   },
   p24: {
-    settingsParams: {
-      saveBankCredentials : false,
-      readSmsPasswords : true,
-      enableBanksRwd : true,
-      banksRwdConfigUrl : "https://bh.przelewy24.pl/p24lib/getdata2.php",
-    },
     transactionParams: {
       // crc: 'ee0c1a05174cdbbc',
       crc: '611e97ebd30f7be3',
