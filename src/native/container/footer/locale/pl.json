@@ -2,6 +2,6 @@
   "loginView": "Zaloguj",
   "moreItems": "Menu",
   "profileView": "Profil",
-  "sightsList": "Newsy",
-  "ticketsList": "Bilety"
+  "ticketsList": "Bilety",
+  "wallView": "Newsy"
 }

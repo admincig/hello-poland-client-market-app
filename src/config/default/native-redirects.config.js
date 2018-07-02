@@ -2,6 +2,6 @@ export default [
   {
     id: 901,
     from: '/',
-    to: 210,
+    to: 216,
   }
 ];

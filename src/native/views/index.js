@@ -7,6 +7,7 @@ import SightsList from './sights-list/sights-list';
 import SightsView from './sights-view/sights-view';
 import TicketsList from './tickets-list/tickets-list';
 import TicketsView from './tickets-view/tickets-view';
+import WallView from './wall-view/wall-view';
 
 export default {
   AccountLoginView,
@@ -18,4 +19,5 @@ export default {
   SightsView,
   TicketsList,
   TicketsView,
+  WallView,
 };

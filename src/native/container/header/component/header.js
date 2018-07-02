@@ -42,13 +42,13 @@ class LayoutHeader extends Component {
         noShadow={!shadow}
         style={styles.container}
       >
-        <Left>
-          {backButton ?
+        {backButton ?
+          <Left>
             <BackButton />
-            :
-            null
-          }
-        </Left>
+          </Left>
+          :
+          null
+        }
         <Body>
           <Title style={styles.title}>{title}</Title>
         </Body>
