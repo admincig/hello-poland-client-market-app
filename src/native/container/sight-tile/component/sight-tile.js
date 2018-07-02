@@ -98,6 +98,7 @@ class SightTile extends Component {
 
     const price = priceToString(minPrice, { decimal: 0 });
 
+    // console.log('price', typeof price, price, Number.isNaN(price));
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
@@ -108,9 +109,13 @@ class SightTile extends Component {
         </CardItem>
         <CardItem style={styles.header} >
           <Text style={[styles.heading, styles.title]}>{name}</Text>
-          <Text style={[styles.heading, styles.price]}>
-            {`${i18n.pricePrefix} ${price} zł`}
-          </Text>
+          {!Number.isNaN(price) ?
+            <Text style={[styles.heading, styles.price]}>
+              {`${i18n.pricePrefix} ${price} zł`}
+            </Text>
+            :
+            null
+          }
         </CardItem>
         {expanded && description && description.length ?
           <CardItem>

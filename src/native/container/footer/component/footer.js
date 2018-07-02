@@ -36,10 +36,10 @@ class LayoutFooter extends Component {
   state = {
     menuItems: [
       {
-        component: 'SightsList',
+        component: 'WallView',
         props: {
           icon: 'home',
-          label: i18n.sightsList,
+          label: i18n.wallView,
         },
       },
       {
