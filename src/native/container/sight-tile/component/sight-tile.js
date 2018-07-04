@@ -102,10 +102,14 @@ class SightTile extends Component {
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
-          <Image
-            source={{uri: `${baseURL}${mainImage}`}}
-            style={styles.banner}
-          />
+          {mainImage ?
+            <Image
+              source={{uri: mainImage.ImageURL}}
+              style={styles.banner}
+            />
+            :
+            <View style={styles.banner} />
+          }
         </CardItem>
         <CardItem style={styles.header} >
           <Text style={[styles.heading, styles.title]}>{name}</Text>
@@ -174,7 +178,9 @@ SightTile.propTypes = {
     id: PropTypes.number,
     name: PropTypes.string,
     minPrice: PropTypes.number,
-    mainImage: PropTypes.string,
+    mainImage: PropTypes.shape({
+      ImageUrl: PropTypes.string,
+    }),
   }).isRequired,
   viewConfig: PropTypes.shape({}).isRequired,
   updateSightEntries: PropTypes.func.isRequired,

@@ -9,16 +9,16 @@ const styles = StyleSheet.create({
   },
 });
 
-const SightImages = ({ baseURL, images, mainImage }) => (
+const SightImages = ({ images, mainImage }) => (
   <View>
     <Image
-      source={{uri: `${baseURL}${mainImage}`}}
+      source={{uri: mainImage}}
       style={styles.image}
     />
     {images && images.length ?
       images.map((image) => (
         <Image
-          source={{uri: `${baseURL}${image}`}}
+          source={{uri: image}}
           style={styles.image}
         />
       ))
@@ -29,7 +29,6 @@ const SightImages = ({ baseURL, images, mainImage }) => (
 );
 
 SightImages.propTypes = {
-  baseURL: PropTypes.string.isRequired,
   mainImage: PropTypes.string.isRequired,
   images: PropTypes.arrayOf(PropTypes.string)
 };

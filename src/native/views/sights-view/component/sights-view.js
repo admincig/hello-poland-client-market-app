@@ -98,26 +98,26 @@ class SightView extends Component {
   };
 
   render() {
-    const { baseURL, isConnected, sight } = this.props;
+    const { isConnected, sight } = this.props;
     const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, phone } = sight;
+    const { email, mainImage, phone } = sight;
     const contact = {
       email,
       phone,
     };
+    const { ImageURL } = mainImage || {};
 
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
           <SightImages
-            baseURL={baseURL}
             images={sight.images}
-            mainImage={sight.mainImage}
+            mainImage={ImageURL}
           />
           <SightHeader
             score={sight.score}
@@ -138,7 +138,8 @@ class SightView extends Component {
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
-          price={this.getLowestTicketPrice(sight.tickets)}
+          // price={this.getLowestTicketPrice(sight.tickets)}
+          price={0}
         />
         <TicketModal
           agreements={sight.agreements}
@@ -159,7 +160,6 @@ class SightView extends Component {
 
 SightView.propTypes = {
   addSightEntries: PropTypes.func.isRequired,
-  baseURL: PropTypes.string.isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
