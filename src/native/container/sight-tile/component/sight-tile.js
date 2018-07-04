@@ -97,14 +97,14 @@ class SightTile extends Component {
     const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
+    const imageURI = `${baseURL}${mainImage.vga}`;
 
-    // console.log('price', typeof price, price, Number.isNaN(price));
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
           {mainImage ?
             <Image
-              source={{uri: mainImage.ImageURL}}
+              source={{uri: imageURI}}
               style={styles.banner}
             />
             :
@@ -178,9 +178,7 @@ SightTile.propTypes = {
     id: PropTypes.number,
     name: PropTypes.string,
     minPrice: PropTypes.number,
-    mainImage: PropTypes.shape({
-      ImageUrl: PropTypes.string,
-    }),
+    mainImage: PropTypes.shape({}),
   }).isRequired,
   viewConfig: PropTypes.shape({}).isRequired,
   updateSightEntries: PropTypes.func.isRequired,

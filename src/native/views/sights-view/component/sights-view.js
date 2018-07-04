@@ -9,7 +9,7 @@ import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
-import SightTickets from './tickets';
+import SightEvents from './events';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
@@ -43,7 +43,7 @@ class SightView extends Component {
     const { fetchItem, match } = this.props;
     const { params } = match;
 
-    fetchItem(params.id);
+    // fetchItem(params.id);
   };
 
   getLowestTicketPrice = (tickets) => {
@@ -98,26 +98,27 @@ class SightView extends Component {
   };
 
   render() {
-    const { isConnected, sight } = this.props;
+    const { baseURL, isConnected, sight, events, tickets } = this.props;
     const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, mainImage, phone } = sight;
+    const { email, mainImage, phone, website } = sight;
     const contact = {
       email,
       phone,
+      website,
     };
-    const { ImageURL } = mainImage || {};
 
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
           <SightImages
+            baseURL={baseURL}
             images={sight.images}
-            mainImage={ImageURL}
+            mainImage={mainImage}
           />
           <SightHeader
             score={sight.score}
@@ -126,7 +127,7 @@ class SightView extends Component {
           />
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
-          <SightTickets tickets={sight.tickets} />
+          <SightEvents events={events} tickets={tickets}/>
           {sight.location
             ? <SightLocation location={sight.location} />
             : null
@@ -138,12 +139,11 @@ class SightView extends Component {
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
-          // price={this.getLowestTicketPrice(sight.tickets)}
-          price={0}
+          price={this.getLowestTicketPrice(tickets)}
         />
         <TicketModal
           agreements={sight.agreements}
-          entries={sight.tickets}
+          entries={tickets}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{
@@ -160,11 +160,14 @@ class SightView extends Component {
 
 SightView.propTypes = {
   addSightEntries: PropTypes.func.isRequired,
+  baseURL: PropTypes.string.isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
   sight: PropTypes.shape({}).isRequired,
+  events: PropTypes.arrayOf(PropTypes.shape({})),
+  tickets: PropTypes.arrayOf(PropTypes.shape({})),
 };
 
 export default SightView;

@@ -13,9 +13,12 @@ import SightsView from './component/sights-view';
 import i18n from './i18n/pl';
 
 const mapStateToProps = state => ({
+  baseURL: configSelectors.getAppConfig(state).http.baseURL,
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   isConnected: state.network.isConnected,
   sight: sightsSelectors.getSight(state),
+  events: sightsSelectors.getEvents(state),
+  tickets: sightsSelectors.getTickets(state),
 });
 
 const mapDispatchToProps = dispatch => ({

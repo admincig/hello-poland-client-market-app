@@ -12,7 +12,7 @@ class SightsList extends Component {
   };
 
   componentWillMount() {
-    this.fetchItems();
+    // this.fetchItems();
     this.setHeaderTitle('');
   }
 

@@ -28,32 +28,24 @@ class SightTickets extends Component {
       return null;
     }
 
-    return (
-      <FlatCard>
-        <FlatCardItem header>
-          <Text style={flatStyles.header}>{i18n.tickets}</Text>
+    return tickets.map((ticket) => {
+      const { id, name, price} = ticket;
+      const displayedPrice = this.getDisplayedPrice(price);
+
+      if (displayedPrice === null) {
+        return null;
+      }
+
+      return (
+        <FlatCardItem
+          key={id}
+          style={[styles.list]}
+        >
+          <Text style={flatStyles.cardBody}>{name}</Text>
+          <Text style={flatStyles.cardBody}>{displayedPrice}</Text>
         </FlatCardItem>
-        {tickets.map((ticket) => {
-            const { id, name, price} = ticket;
-            const displayedPrice = this.getDisplayedPrice(price);
-
-            if (displayedPrice === null) {
-              return null;
-            }
-
-            return (
-              <FlatCardItem
-                key={id}
-                style={[styles.list]}
-              >
-                <Text style={flatStyles.cardBody}>{name}</Text>
-                <Text style={flatStyles.cardBody}>{displayedPrice}</Text>
-              </FlatCardItem>
-            )
-          })
-        }
-      </FlatCard>
-    );
+      )
+    })
   };
 }
 
