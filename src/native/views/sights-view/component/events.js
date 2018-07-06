@@ -54,7 +54,11 @@ class SightEvents extends Component {
 }
 
 SightEvents.propTypes = {
-  events: PropTypes.arrayOf(PropTypes.shape({})),
+  events: PropTypes.arrayOf(PropTypes.shape({
+    generalAdmission: PropTypes.bool.isRequired,
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+  })),
   tickets: PropTypes.arrayOf(PropTypes.shape({})),
 };
 

@@ -17,8 +17,6 @@ const mapStateToProps = state => ({
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   isConnected: state.network.isConnected,
   sight: sightsSelectors.getSight(state),
-  events: sightsSelectors.getEvents(state),
-  tickets: sightsSelectors.getTickets(state),
 });
 
 const mapDispatchToProps = dispatch => ({

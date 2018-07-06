@@ -43,10 +43,14 @@ class SightView extends Component {
     const { fetchItem, match } = this.props;
     const { params } = match;
 
-    // fetchItem(params.id);
+    fetchItem(params.id);
   };
 
   getLowestTicketPrice = (tickets) => {
+    if (!tickets || !tickets.length) {
+      return -1;
+    }
+
     const ticketsCopy = _cloneDeep(tickets);
 
     const ticket = ticketsCopy.sort((a, b) => {
@@ -98,14 +102,14 @@ class SightView extends Component {
   };
 
   render() {
-    const { baseURL, isConnected, sight, events, tickets } = this.props;
+    const { baseURL, isConnected, sight } = this.props;
     const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, mainImage, phone, website } = sight;
+    const { email, mainImage, phone, sightEvents, tickets, website } = sight;
     const contact = {
       email,
       phone,
@@ -127,7 +131,7 @@ class SightView extends Component {
           />
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
-          <SightEvents events={events} tickets={tickets}/>
+          <SightEvents events={sightEvents} tickets={tickets}/>
           {sight.location
             ? <SightLocation location={sight.location} />
             : null
@@ -166,8 +170,6 @@ SightView.propTypes = {
   fetchItem: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
   sight: PropTypes.shape({}).isRequired,
-  events: PropTypes.arrayOf(PropTypes.shape({})),
-  tickets: PropTypes.arrayOf(PropTypes.shape({})),
 };
 
 export default SightView;

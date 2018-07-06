@@ -189,20 +189,8 @@ const fetchSearchResultsSuccess = data => ({
 
 const initialState = {
   // list: emptyArray,
-  list: [
-    { ...sightModel },
-    { ...sightModel },
-    { ...sightModel },
-  ],
-  item: {
-    ...sightModel,
-  },
-  events: [
-    eventModel,
-  ],
-  tickets: [
-    ticketModel,
-  ],
+  list: [],
+  item: {},
 };
 
 function reducer(state = initialState, action) {
@@ -302,9 +290,6 @@ const getSightById = (state, id) => {
 
 const getSights = state => getState(state).list;
 
-const getEvents = state => getState(state).events;
-
-const getTickets = state => getState(state).tickets;
 
 /*
  * EXPORTS
@@ -348,10 +333,8 @@ export const logic = {
 };
 
 export const selectors = {
-  getEvents,
   getSight,
   getSightById,
   getSights,
   getState,
-  getTickets,
 };

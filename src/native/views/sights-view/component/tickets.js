@@ -28,8 +28,7 @@ class SightTickets extends Component {
       return null;
     }
 
-    return tickets.map((ticket) => {
-      const { id, name, price} = ticket;
+    return tickets.map(({ id, name, price}) => {
       const displayedPrice = this.getDisplayedPrice(price);
 
       if (displayedPrice === null) {
@@ -50,7 +49,11 @@ class SightTickets extends Component {
 }
 
 SightTickets.propTypes = {
-  tickets: PropTypes.array,
+  tickets: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+  })),
 };
 
 SightTickets.defaultProps = {
