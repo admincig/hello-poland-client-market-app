@@ -32,9 +32,9 @@ class SightEvents extends Component {
         <FlatCardItem>
           {events.map(({ generalAdmission, id: eventId, name }) => (
             <View key={eventId}>
-              <View style={[styles.container, { flex: 1 }]}>
+              <View style={[styles.container, { flex: 1, marginTop: 10 }]}>
                 <Text style={{color: '#f92c4f'}}>{name}</Text>
-                {generalAdmission ?
+                {!generalAdmission ?
                   <Icon
                     name='arrow-right'
                     onPress={() => this.handleEventPress(eventId)}

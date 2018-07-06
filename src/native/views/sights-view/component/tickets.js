@@ -25,7 +25,11 @@ class SightTickets extends Component {
     const { tickets } = this.props;
 
     if (!tickets || !tickets.length) {
-      return null;
+      return (
+        <FlatCardItem style={[styles.list]}>
+          <Text style={flatStyles.cardBody}>Brak biletów</Text>
+        </FlatCardItem>
+      );
     }
 
     return tickets.map(({ id, name, price}) => {
