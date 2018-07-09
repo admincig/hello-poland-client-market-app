@@ -27,7 +27,7 @@
       },
       "package": "pl.hellopoland.marketapp",
       "permissions": [],
-      "versionCode": 28
+      "versionCode": 29
     },
     "ios": {
       "buildNumber": "0.1.67",
