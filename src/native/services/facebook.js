@@ -8,13 +8,10 @@ export async function logInWithReadPermissionsAsync(appId, options) {
       ...options,
     });
 
-    const profile = await fetch(`https://graph.facebook.com/me?access_token=${response.token}`);
-    const user = await profile.json();
-
     if (response.type === 'success') {
       return {
-        ...response,
-        user,
+        socialMediaAccessToken: response.token,
+        type: response.type,
       };
     }
   } catch (e) {

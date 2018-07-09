@@ -1,4 +1,5 @@
 import { createLogic } from 'redux-logic';
+import {createResponseErrorFactory} from "../services/http-client";
 
 export const name = 'user';
 const prefix = `shared/${name}/`;
@@ -18,6 +19,8 @@ const LOGIN_FAILURE = `${prefix}LOGIN_FAILURE`;
 const LOGIN_SUCCESS = `${prefix}LOGIN_SUCCESS`;
 const LOGOUT = `${prefix}LOGOUT`;
 const LOGOUT_SUCCESS = `${prefix}LOGOUT_SUCCESS`;
+const REFRESH_ACCESS_TOKEN = `${prefix}REFRESH_ACCESS_TOKEN`;
+const REFRESH_ACCESS_TOKEN_SUCCESS = `${prefix}REFRESH_ACCESS_TOKEN_SUCCESS`;
 
 export const types = {
   ERROR_UNAUTHORIZED,
@@ -30,6 +33,8 @@ export const types = {
   LOGIN_SUCCESS,
   LOGOUT_SUCCESS,
   LOGOUT,
+  REFRESH_ACCESS_TOKEN,
+  REFRESH_ACCESS_TOKEN_SUCCESS,
 };
 
 
@@ -65,7 +70,7 @@ const fetchUserSuccess = data => ({
 const login = (data, options) => ({
   type: LOGIN,
   payload: {
-    url: '/login/socialMedia',
+    url: '/login',
     method: 'post',
     ...options,
     data,
@@ -86,13 +91,27 @@ const logout = options => ({
   type: LOGOUT,
   payload: {
     url: '/logout',
-    method: 'get',
+    method: 'post',
     ...options,
   },
 });
 
 const logoutSuccess = () => ({
   type: LOGOUT_SUCCESS,
+});
+
+const refreshAccessToken = (options) => ({
+  type: REFRESH_ACCESS_TOKEN,
+  payload: {
+    url: '/refresh',
+    method: 'post',
+    ...options,
+  },
+});
+
+const refreshAccessTokenSuccess = data => ({
+  type: REFRESH_ACCESS_TOKEN_SUCCESS,
+  data,
 });
 
 export const actions = {
@@ -106,57 +125,31 @@ export const actions = {
   loginSuccess,
   logout,
   logoutSuccess,
+  refreshAccessToken,
+  refreshAccessTokenSuccess,
 };
 
 
 /*
  * SELECTORS
  */
-
 const getState = state => state[name];
+
+const getCredentials = state => getState(state).credentials;
+
+const getError = state => getState(state).error;
 
 const getUser = state => getState(state).user;
 
 const isAuthenticated = state => getState(state).isAuthenticated;
 
 export const selectors = {
+  getCredentials,
+  getError,
   getState,
   getUser,
   isAuthenticated,
 };
-
-
-/*
- * REDUCERS
- */
-
-const initialState = {
-  isAuthenticated: false,
-  user: null,
-};
-
-const reducer = (state = initialState, action) => {
-  const actions = {
-    [FETCH_USER_SUCCESS]: () => ({
-      ...state,
-      user: action.data,
-      isAuthenticated: true,
-    }),
-    [LOGIN_SUCCESS]: () => ({
-      ...state,
-      isAuthenticated: true,
-    }),
-    [LOGOUT_SUCCESS]: () => ({
-      ...state,
-      isAuthenticated: false,
-      user: null,
-    }),
-  };
-
-  return (actions[action.type] && actions[action.type]()) || state;
-};
-
-export default reducer;
 
 
 /*
@@ -195,14 +188,22 @@ const loginLogic = createLogic({
   type: [
     LOGIN,
   ],
-  async process({ action: { payload }, httpClient }) {
-    const axios = await httpClient(payload);
+  async process({ action: { payload }, httpClient }, dispatch, done) {
+    try {
+      const { data, status } = await httpClient(payload);
 
-    if (axios.status === 200 || status === 204) {
-      return loginSuccess();
+      if (status === 200 || status === 204) {
+        dispatch(loginSuccess(data));
+      } else {
+        dispatch(loginFailure());
+      }
+    } catch ({ response }) {
+      const responseError = createResponseErrorFactory(response);
+
+      dispatch(loginFailure(responseError));
     }
 
-    return null;
+    done();
   },
 });
 
@@ -210,14 +211,18 @@ const logoutLogic = createLogic({
   type: [
     LOGOUT,
   ],
-  async process({ action: { payload }, httpClient }) {
-    const { status } = await httpClient(payload);
+  process({ action: { payload }, getState, httpClient }, dispatch, done) {
+    const state = getState();
+    const credentials = getCredentials(state);
 
-    if (status === 200 || status === 204) {
-      return logoutSuccess();
-    }
+    httpClient({
+      ...payload,
+      data: credentials,
+    });
 
-    return null;
+    dispatch(logoutSuccess());
+
+    done();
   },
 });
 
@@ -235,6 +240,7 @@ const unauthorizedLogic = createLogic({
     if (isUserAuthenticated) {
       dispatch(logout());
     }
+
     done();
   },
 });
@@ -247,3 +253,61 @@ export const logic = {
   unauthorizedLogic,
 };
 
+
+/*
+ * REDUCERS
+ */
+
+const initialState = {
+  credentials: null,
+  error: null,
+  isAuthenticated: false,
+  user: null,
+};
+
+const reducer = (state = initialState, action) => {
+  const actions = {
+    [FETCH_USER_SUCCESS]: () => ({
+      ...state,
+      error: null,
+      isAuthenticated: true,
+      user: action.data,
+    }),
+    [LOGIN]: () => ({
+      ...state,
+      error: null,
+    }),
+    [LOGIN_FAILURE]: () => ({
+      ...state,
+      error: {
+        ...action.data,
+      },
+    }),
+    [LOGIN_SUCCESS]: () => ({
+      ...state,
+      credentials: {
+        ...action.data,
+      },
+      error: null,
+      isAuthenticated: true,
+    }),
+    [LOGOUT_SUCCESS]: () => ({
+      ...state,
+      credentials: null,
+      error: null,
+      isAuthenticated: false,
+      user: null,
+    }),
+    [REFRESH_ACCESS_TOKEN_SUCCESS]: () => ({
+      ...state,
+      credentials: {
+        ...action.data,
+      },
+      error: null,
+    }),
+  };
+
+  return (actions[action.type] && actions[action.type]()) || state;
+};
+
+export default reducer;
