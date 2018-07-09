@@ -59,6 +59,14 @@ class SightTile extends Component {
     sight: {}
   };
 
+  getImageURI = (baseURL, mainImage) => {
+    if (baseURL && baseURL.lenght && mainImage && mainImage.vga) {
+      return `${baseURL}${mainImage.vga}`;
+    }
+
+    return null
+  };
+
   closeModal = () => {
     this.setState({
       modalVisible: false,
@@ -97,12 +105,12 @@ class SightTile extends Component {
     const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
-    const imageURI = `${baseURL}${mainImage.vga}`;
+    const imageURI = this.getImageURI(baseURL, mainImage);
 
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
-          {mainImage ?
+          {imageURI ?
             <Image
               source={{uri: imageURI}}
               style={styles.banner}
