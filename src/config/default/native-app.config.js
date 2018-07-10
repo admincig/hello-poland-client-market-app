@@ -3,7 +3,7 @@ const host = 'https://api.hello-poland.pl';
 export default {
   host,
   http: {
-    baseURL: `${host}/v1/marketś`,
+    baseURL: `${host}/v1/market`,
   },
   persistance: {
     whitelist: [
