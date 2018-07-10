@@ -25,40 +25,39 @@ class SightTickets extends Component {
     const { tickets } = this.props;
 
     if (!tickets || !tickets.length) {
-      return null;
+      return (
+        <FlatCardItem style={[styles.list]}>
+          <Text style={flatStyles.cardBody}>Brak biletów</Text>
+        </FlatCardItem>
+      );
     }
 
-    return (
-      <FlatCard>
-        <FlatCardItem header>
-          <Text style={flatStyles.header}>{i18n.tickets}</Text>
+    return tickets.map(({ id, name, price}) => {
+      const displayedPrice = this.getDisplayedPrice(price);
+
+      if (displayedPrice === null) {
+        return null;
+      }
+
+      return (
+        <FlatCardItem
+          key={id}
+          style={[styles.list]}
+        >
+          <Text style={flatStyles.cardBody}>{name}</Text>
+          <Text style={flatStyles.cardBody}>{displayedPrice}</Text>
         </FlatCardItem>
-        {tickets.map((ticket) => {
-            const { id, name, price} = ticket;
-            const displayedPrice = this.getDisplayedPrice(price);
-
-            if (displayedPrice === null) {
-              return null;
-            }
-
-            return (
-              <FlatCardItem
-                key={id}
-                style={[styles.list]}
-              >
-                <Text style={flatStyles.cardBody}>{name}</Text>
-                <Text style={flatStyles.cardBody}>{displayedPrice}</Text>
-              </FlatCardItem>
-            )
-          })
-        }
-      </FlatCard>
-    );
+      )
+    })
   };
 }
 
 SightTickets.propTypes = {
-  tickets: PropTypes.array,
+  tickets: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+  })),
 };
 
 SightTickets.defaultProps = {
