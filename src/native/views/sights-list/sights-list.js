@@ -1,10 +1,10 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import { actions as headerActions } from "../../container/header/redux/header";
+import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as sightsActions,
   selectors as sightsSelectors
-} from "../../../shared/redux/sights";
+} from '../../../shared/redux/sights';
 import Layout from '../../container/layout';
 import SightsList from './component/sights-list';
 

@@ -7,12 +7,14 @@ import { bindActionCreators, compose } from 'redux';
 import { Content, Left, List, ListItem, Right, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
 import Layout from '../../container/layout';
+import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 
 const menuItems = [
   {
+    component: 'SightsList',
     props: {
-      label: 'Atrakcje'
+      label: 'Atrakcje',
     },
   },
   {
@@ -56,16 +58,30 @@ class ExpandedMenuView extends Component {
     }
   }
 
+  handleItemPress = (component) => {
+    if (component) {
+      const { history, views } = this.props;
+      const requestedView = views.filter((view) => view.component === component)[0];
+
+      if (requestedView) {
+        history.push(requestedView.path);
+      }
+    }
+  };
+
   render() {
     return (
       <Content contentContainerStyle={styles.content}>
         <List>
           {
             menuItems.map((item) => {
-              const { props } = item;
+              const { component, props } = item;
 
               return (
-                <ListItem key={props.label}>
+                <ListItem
+                  key={props.label}
+                  onPress={() => this.handleItemPress(component)}
+                >
                   <Left>
                     <Text>{props.label}</Text>
                   </Left>
@@ -87,7 +103,12 @@ class ExpandedMenuView extends Component {
 
 ExpandedMenuView.propTypes = {
   setTitle: PropTypes.func.isRequired,
+  views: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
+
+const mapStateToProps = state => ({
+  views: configSelectors.getViewsAsArray(state),
+});
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
@@ -98,7 +119,7 @@ const mapDispatchToProps = dispatch => ({
 export default compose(
   withRouter,
   connect(
-    null,
+    mapStateToProps,
     mapDispatchToProps,
   ),
   Layout({

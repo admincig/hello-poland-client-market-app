@@ -55,6 +55,13 @@ export default {
     path: '/order',
     subviews: [],
   },
+  216: {
+    id: 216,
+    component: 'WallView',
+    elements: [],
+    path: '/wall',
+    subviews: [],
+  },
   601: {
     id: 601,
     component: 'ExpandedMenuView',
