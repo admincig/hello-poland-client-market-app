@@ -27,14 +27,14 @@
       },
       "package": "pl.hellopoland.marketapp",
       "permissions": [],
-      "versionCode": 31
+      "versionCode": 32
     },
     "ios": {
       "buildNumber": "0.1.68",
       "bundleIdentifier": "pl.hellopoland.marketapp",
       "config": {
         "googleSignIn": {
-          "reservedClientId": "com.googleusercontent.apps.319066854009-vd6lt8aj3373igh6tf9qu78n8krmenme"
+          "reservedClientId": "com.googleusercontent.apps.319066854009-37dc24k6el5cp5iu9on2ng37j0usi8j7"
         }
       },
       "publishBundlePath": "ios/hello-poland/Supporting/shell-app.bundle",
