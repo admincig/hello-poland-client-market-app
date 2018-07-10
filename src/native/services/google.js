@@ -7,7 +7,10 @@ export async function signInWithGoogleAsync(authConfig) {
     const response = await Google.logInAsync(authConfig);
 
     if (response.type === 'success') {
-      return response;
+      return {
+        type: response.type,
+        socialMediaAccessToken: response.idToken,
+      };
     }
   } catch(e) {
     return {
