@@ -25,9 +25,15 @@ class SightDescription extends Component {
     isCollapsed: true,
   };
 
-  formatDescription = (description, isCollapsed) => (
-    isCollapsed ? `${description.substr(0, 255)}...` : description
-  );
+  maxDescriptionLength = 255;
+
+  formatDescription = (description, isCollapsed) => {
+    if (isCollapsed && description.length > this.maxDescriptionLength) {
+      return `${description.substr(0, 255)}...`;
+    }
+
+    return description;
+  };
 
   getButtonIcon = (isCollapsed) => isCollapsed ? 'chevron-down' : 'chevron-up';
 
@@ -56,20 +62,24 @@ class SightDescription extends Component {
           <Text style={flatStyles.cardBody}>
             {this.formatDescription(description, isCollapsed)}
           </Text>
-          <Button
-            onPress={() => this.toggleCollapsed(isCollapsed)}
-            style={styles.button}
-            transparent
-          >
-            <Icon
-              color={variables.primaryColor}
-              name={this.getButtonIcon(isCollapsed)}
-              size={22}
-            />
-            <Text style={styles.more}>
-              {this.getButtonMessage(isCollapsed)}
-            </Text>
-          </Button>
+          {description.length > this.maxDescriptionLength ?
+            <Button
+              onPress={() => this.toggleCollapsed(isCollapsed)}
+              style={styles.button}
+              transparent
+            >
+              <Icon
+                color={variables.primaryColor}
+                name={this.getButtonIcon(isCollapsed)}
+                size={22}
+              />
+              <Text style={styles.more}>
+                {this.getButtonMessage(isCollapsed)}
+              </Text>
+            </Button>
+            :
+            null
+          }
         </FlatCardItem>
       </FlatCard>
     );

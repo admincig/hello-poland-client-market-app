@@ -59,6 +59,14 @@ class SightTile extends Component {
     sight: {}
   };
 
+  getImageURI = (baseURL, mainImage) => {
+    if (baseURL && baseURL.lenght && mainImage && mainImage.vga) {
+      return `${baseURL}${mainImage.vga}`;
+    }
+
+    return null
+  };
+
   closeModal = () => {
     this.setState({
       modalVisible: false,
@@ -97,15 +105,19 @@ class SightTile extends Component {
     const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
+    const imageURI = this.getImageURI(baseURL, mainImage);
 
-    // console.log('price', typeof price, price, Number.isNaN(price));
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
-          <Image
-            source={{uri: `${baseURL}${mainImage}`}}
-            style={styles.banner}
-          />
+          {imageURI ?
+            <Image
+              source={{uri: imageURI}}
+              style={styles.banner}
+            />
+            :
+            <View style={styles.banner} />
+          }
         </CardItem>
         <CardItem style={styles.header} >
           <Text style={[styles.heading, styles.title]}>{name}</Text>
@@ -174,7 +186,7 @@ SightTile.propTypes = {
     id: PropTypes.number,
     name: PropTypes.string,
     minPrice: PropTypes.number,
-    mainImage: PropTypes.string,
+    mainImage: PropTypes.shape({}),
   }).isRequired,
   viewConfig: PropTypes.shape({}).isRequired,
   updateSightEntries: PropTypes.func.isRequired,

@@ -12,6 +12,7 @@
   },
   "description": "Opis atrakcji",
   "email": "e-mail:",
+  "events": "Wydarzenia",
   "location": "Lokalizacja",
   "phone": "tel:",
   "showLess": "pokaż mniej",
@@ -19,5 +20,5 @@
   "title": "Atrakcje",
   "openingHours": "Godziny otwarcia",
   "pricePrefix": "od",
-  "tickets": "Ceny biletów"
+  "tickets": "Bilety"
 }

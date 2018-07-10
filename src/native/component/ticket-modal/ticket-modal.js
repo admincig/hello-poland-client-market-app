@@ -80,7 +80,7 @@ export default class TicketSelectModal extends Component {
   getISODate = (entries) => {
     let date = (new Date()).toISOString();
 
-    if (entries && entries[0].date) {
+    if (entries && entries[0] && entries[0].date) {
       date = entries[0].date;
     }
 
@@ -206,9 +206,9 @@ export default class TicketSelectModal extends Component {
     });
   };
 
-  hasCheckedAgreements = (agreements) => agreements.every(({ value }) => value === true);
+  hasCheckedAgreements = (agreements) => agreements && agreements.every(({ value }) => value === true);
 
-  hasSelectedTickets = (entries) => entries.some(({ quantity }) => quantity > 0);
+  hasSelectedTickets = (entries) => entries && entries.some(({ quantity }) => quantity > 0);
 
   isActionButtonDisabled = () => {
     const {
@@ -228,13 +228,13 @@ export default class TicketSelectModal extends Component {
   isPredefinedDate = () => {
     const { entries } = this.props;
 
-    return entries.some(({ predefinedDate }) => predefinedDate === true);
+    return entries && entries.some(({ predefinedDate }) => predefinedDate === true);
   };
 
   mapPropsToState = (props) => {
     const { agreements: propAgreements, sight, entries } = props;
 
-    const agreements = propAgreements.map((item, index) => ({ key: index })) || [];
+    const agreements = propAgreements && propAgreements.map((item, index) => ({ key: index })) || [];
 
     this.setState({
       agreements,
@@ -335,14 +335,14 @@ export default class TicketSelectModal extends Component {
 };
 
 TicketSelectModal.propTypes = {
-  agreements: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  agreements: PropTypes.arrayOf(PropTypes.shape({})),
   entries: PropTypes.arrayOf(PropTypes.shape({
     date: PropTypes.string,
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
     quantity: PropTypes.number,
-  })).isRequired,
+  })),
   onActionButtonPress: PropTypes.func,
   sight: PropTypes.shape({
     city: PropTypes.string,
@@ -353,6 +353,8 @@ TicketSelectModal.propTypes = {
 };
 
 TicketSelectModal.defaultProps = {
+  agreements: [],
+  entries: [],
   onActionButtonPress: () => {},
   visible: false,
 };

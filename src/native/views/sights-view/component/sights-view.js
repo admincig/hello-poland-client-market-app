@@ -9,7 +9,7 @@ import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
-import SightTickets from './tickets';
+import SightEvents from './events';
 import SightLocation from './location';
 import SightContact from './contact';
 import FloatingButton from './floating-button';
@@ -47,6 +47,10 @@ class SightView extends Component {
   };
 
   getLowestTicketPrice = (tickets) => {
+    if (!tickets || !tickets.length) {
+      return -1;
+    }
+
     const ticketsCopy = _cloneDeep(tickets);
 
     const ticket = ticketsCopy.sort((a, b) => {
@@ -105,10 +109,11 @@ class SightView extends Component {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, phone } = sight;
+    const { email, mainImage, phone, sightEvents, tickets, website } = sight;
     const contact = {
       email,
       phone,
+      website,
     };
 
     return (
@@ -117,7 +122,7 @@ class SightView extends Component {
           <SightImages
             baseURL={baseURL}
             images={sight.images}
-            mainImage={sight.mainImage}
+            mainImage={mainImage}
           />
           <SightHeader
             score={sight.score}
@@ -126,7 +131,7 @@ class SightView extends Component {
           />
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
-          <SightTickets tickets={sight.tickets} />
+          <SightEvents events={sightEvents} tickets={tickets}/>
           {sight.location
             ? <SightLocation location={sight.location} />
             : null
@@ -138,11 +143,11 @@ class SightView extends Component {
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
-          price={this.getLowestTicketPrice(sight.tickets)}
+          price={this.getLowestTicketPrice(tickets)}
         />
         <TicketModal
           agreements={sight.agreements}
-          entries={sight.tickets}
+          entries={tickets}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{

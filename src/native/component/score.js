@@ -57,7 +57,11 @@ const Score = ({ score }) => (
 );
 
 Score.propTypes = {
-  score: PropTypes.string.isRequired,
+  score: PropTypes.string,
+};
+
+Score.defaultProps = {
+  score: '0,0',
 };
 
 export default Score;
