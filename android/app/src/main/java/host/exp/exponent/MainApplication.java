@@ -27,8 +27,8 @@ public class MainApplication extends ExpoApplication {
 
       // Needed for `react-native link`
 //      new MainReactPackage(),
-        new P24LibReactPackage(),
-        new VectorIconsPackage()
+        new VectorIconsPackage(),
+        new P24LibReactPackage()
     );
   }
   @Override
