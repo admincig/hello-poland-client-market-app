@@ -10,7 +10,7 @@ import {
 } from '../../../shared/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
-import { selectors as userSelectors } from '../../../shared/redux/user';
+import { selectors as profileSelectors } from '../../../shared/redux/profile';
 import ViewComponent from './component/order-view';
 import Layout from '../../container/layout';
 
@@ -18,13 +18,13 @@ const mapStateToProps = state => ({
   cart: cartSelectors.getSightEntries(state),
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   entries: cartSelectors.getTicketEntries(state),
-  isAuthenticated: userSelectors.isAuthenticated(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
   orderHash: orderSelectors.getHash(state),
   p24Config: configSelectors.getAppConfig(state).p24,
   ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
-  user: userSelectors.getUser(state),
+  user: profileSelectors.getProfile(state),
 });
 
 const mapDispatchToProps = dispatch => ({

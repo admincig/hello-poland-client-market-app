@@ -51,7 +51,6 @@ class SightView extends Component {
       return -1;
     }
 
-    debugger;
     const sightEventsCopy = _cloneDeep(sightEvents);
     const tickets = sightEventsCopy.reduce((acc, { tickets }) => ([...acc, ...tickets]), []);
 
