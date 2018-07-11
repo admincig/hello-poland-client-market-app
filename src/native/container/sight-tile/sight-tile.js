@@ -10,7 +10,6 @@ import {
 import SightTile from './component/sight-tile';
 
 const mapStateToProps = state => ({
-  baseURL: configSelectors.getAppConfig(state).http.baseURL,
   requestData: sightsSelectors.getSight(state),
   viewConfig: configSelectors.getViewByName(state, 'SightsView'),
 });
