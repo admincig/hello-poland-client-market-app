@@ -18,7 +18,7 @@ class SightEvents extends Component {
   handleEventPress = (eventId) => console.log(eventId);
 
   render() {
-    const { events, tickets } = this.props;
+    const { events } = this.props;
 
     if (!Object.keys(events).length) {
       return null;
@@ -30,7 +30,7 @@ class SightEvents extends Component {
           <Text style={flatStyles.header}>{i18n.tickets}</Text>
         </FlatCardItem>
         <FlatCardItem>
-          {events.map(({ generalAdmission, id: eventId, name }) => (
+          {events.map(({ generalAdmission, id: eventId, name, tickets }) => (
             <View key={eventId}>
               <View style={[styles.container, { flex: 1, marginTop: 10 }]}>
                 <Text style={{color: '#f92c4f'}}>{name}</Text>
@@ -59,12 +59,10 @@ SightEvents.propTypes = {
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
   })),
-  tickets: PropTypes.arrayOf(PropTypes.shape({})),
 };
 
 SightEvents.defaultProps = {
   events: [],
-  tickets: []
 };
 
 export default SightEvents;

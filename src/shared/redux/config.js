@@ -5,7 +5,7 @@ import _isEqual from 'lodash/isEqual';
 import _isNumber from 'lodash/isNumber';
 import _isString from 'lodash/isString';
 
-import { types as authTypes } from './user';
+import { types as authTypes } from './profile';
 
 export const name = 'config';
 const prefix = `shared/${name}/`;

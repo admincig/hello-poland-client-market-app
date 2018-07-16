@@ -9,16 +9,16 @@ const styles = StyleSheet.create({
   },
 });
 
-const getImageURI = (baseURL, mainImage) => {
-  if (baseURL && baseURL.lenght && mainImage && mainImage.vga) {
-    return `${baseURL}${mainImage.vga}`;
+const getImageURI = (image) => {
+  if (image && (image.vga || image.original)) {
+    return image.vga || image.original;
   }
 
   return null
 };
 
-const SightImages = ({ baseURL, images, mainImage }) => {
-  const imageURI = getImageURI(baseURL, mainImage);
+const SightImages = ({ images, mainImage }) => {
+  const imageURI = getImageURI(mainImage);
 
   return (
     <View>
@@ -30,13 +30,11 @@ const SightImages = ({ baseURL, images, mainImage }) => {
         :
         <View style={styles.image} />
       }
-
     </View>
   );
-}
+};
 
 SightImages.propTypes = {
-  baseURL: PropTypes.string.isRequired,
   mainImage: PropTypes.shape({}).isRequired,
   images: PropTypes.arrayOf(PropTypes.shape({})),
 };

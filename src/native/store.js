@@ -2,7 +2,7 @@ import { createStore, applyMiddleware, compose } from 'redux';
 import { createLogicMiddleware } from 'redux-logic';
 import { createMigrate, persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
-import createHttpClient from '../shared/services/http-client';
+import createHTTPClient from '../shared/services/http-client';
 import storeMigrations from '../shared/services/redux-migrations';
 import rootReducer from './reducer';
 import logic from './logic';
@@ -41,7 +41,10 @@ export default function configureStore(initialState) {
 
   const persistor = persistStore(store);
 
-  logicMiddleware.addDeps({ httpClient: createHttpClient(store, http) });
+  logicMiddleware.addDeps({ httpClient: createHTTPClient(store) });
+
+  // Uncomment to debug redux in browser console
+  logicMiddleware.monitor$.subscribe(o$ => console.log(o$));
 
   return {
     persistor,

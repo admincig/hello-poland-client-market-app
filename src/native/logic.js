@@ -4,7 +4,7 @@ import { logic as configLogic } from '../shared/redux/config';
 import { logic as orderLogic } from '../shared/redux/order';
 import { logic as sightsLogic } from '../shared/redux/sights';
 import { logic as ticketsLogic } from '../shared/redux/tickets';
-import { logic as userLogic } from '../shared/redux/user';
+import { logic as userLogic } from '../shared/redux/profile';
 
 import { parseLogic } from '../shared/services/redux-commons';
 

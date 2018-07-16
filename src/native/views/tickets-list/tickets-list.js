@@ -7,12 +7,12 @@ import {
   actions as ticketActions,
   selectors as ticketSelectors,
 } from '../../../shared/redux/tickets';
-import { selectors as userSelectors } from '../../../shared/redux/user';
+import { selectors as profileSelectors } from '../../../shared/redux/profile';
 import Layout from '../../container/layout';
 import ViewComponent from './component/tickets-list';
 
 const mapStateToProps = state => ({
-  isAuthenticated: userSelectors.isAuthenticated(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
   isConnected: state.network.isConnected,
   tickets: ticketSelectors.getTickets(state),
   ticketsViewConfig: configSelectors.getViewByName(state, 'TicketsView'),

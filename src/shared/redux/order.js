@@ -1,6 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
-import { types as userTypes } from './user'
+import { types as userTypes } from './profile'
 
 export const name = 'order';
 const prefix = `shared/${name}/`;

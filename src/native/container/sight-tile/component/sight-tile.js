@@ -59,9 +59,9 @@ class SightTile extends Component {
     sight: {}
   };
 
-  getImageURI = (baseURL, mainImage) => {
-    if (baseURL && baseURL.lenght && mainImage && mainImage.vga) {
-      return `${baseURL}${mainImage.vga}`;
+  getImageURI = (image) => {
+    if (image && (image.vga || image.original)) {
+      return image.vga || image.original;
     }
 
     return null
@@ -94,7 +94,6 @@ class SightTile extends Component {
 
   render() {
     const {
-      baseURL,
       expanded,
       history,
       requestData,
@@ -105,7 +104,7 @@ class SightTile extends Component {
     const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
-    const imageURI = this.getImageURI(baseURL, mainImage);
+    const imageURI = this.getImageURI(mainImage);
 
     return (
       <Card style={styles.card} >
@@ -177,7 +176,6 @@ class SightTile extends Component {
 }
 
 SightTile.propTypes = {
-  baseURL: PropTypes.string.isRequired,
   expanded: PropTypes.bool,
   fetchSight: PropTypes.func.isRequired,
   requestData: PropTypes.shape({}),
