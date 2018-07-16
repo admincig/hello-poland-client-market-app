@@ -3,22 +3,22 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
-  actions as userActions,
-  selectors as userSelectors,
-} from '../../../shared/redux/user';
+  actions as profileActions,
+  selectors as profileSelectors,
+} from '../../../shared/redux/profile';
 import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
 import ViewComponent from './component/account-login-view';
 
 const mapStateToProps = state => ({
-  isAuthenticated: userSelectors.isAuthenticated(state),
-  user: userSelectors.getUser(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
+  user: profileSelectors.getProfile(state),
   viewConfig: configSelectors.getViewByName(state, 'AccountView'),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    login: userActions.login,
+    login: profileActions.login,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });

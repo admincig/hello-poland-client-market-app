@@ -2,24 +2,24 @@ import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import {
-  actions as userActions,
-  selectors as userSelectors,
-} from '../../../shared/redux/user';
+  actions as profileActions,
+  selectors as profileSelectors,
+} from '../../../shared/redux/profile';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
 import ViewComponent from './component/account-view';
 
 const mapStateToProps = state => ({
-  isAuthenticated: userSelectors.isAuthenticated(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
   loginViewConfig: configSelectors.getViewByName(state, 'AccountLoginView'),
-  user: userSelectors.getUser(state),
+  user: profileSelectors.getProfile(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    fetchUser: userActions.fetchUser,
-    logout: userActions.logout,
+    fetchProfile: profileActions.fetchProfile,
+    logout: profileActions.logout,
     setTitle: headerActions.setTitle,
   }, dispatch),
 });

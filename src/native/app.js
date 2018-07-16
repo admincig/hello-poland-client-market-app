@@ -6,14 +6,14 @@ import { withRouter } from 'react-router';
 import { withNetworkConnectivity } from 'react-native-offline';
 import { Container } from 'native-base';
 import { selectors as configSelectors } from '../shared/redux/config';
-import { actions as userActions } from '../shared/redux/user';
+import { actions as profileActions } from '../shared/redux/profile';
 import createRoutes from './services/router-native';
 
 class App extends Component {
   componentWillMount() {
-    const { fetchUser, redirects, views } = this.props;
+    const { fetchProfile, redirects, views } = this.props;
     this.generateRoutes(views, redirects);
-    fetchUser();
+    fetchProfile();
   }
 
   componentWillReceiveProps({ redirects, views }) {
@@ -44,7 +44,7 @@ class App extends Component {
 }
 
 App.propTypes = {
-  fetchUser: PropTypes.func.isRequired,
+  fetchProfile: PropTypes.func.isRequired,
   redirects: PropTypes.arrayOf(PropTypes.object).isRequired,
   views: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
@@ -63,7 +63,7 @@ function mapStateToProps(state) {
 function mapDispatchToProps(dispatch) {
   return {
     ...bindActionCreators({
-    fetchUser: userActions.fetchUser,
+      fetchProfile: profileActions.fetchProfile,
   }, dispatch),
   };
 }

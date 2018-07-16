@@ -6,7 +6,7 @@ import header, { name as headerName } from './container/header/redux/header';
 import order, { name as orderName } from '../shared/redux/order';
 import sights, { name as sightsName } from '../shared/redux/sights';
 import tickets, { name as ticketsName } from '../shared/redux/tickets';
-import user, { name as userName } from '../shared/redux/user';
+import user, { name as userName } from '../shared/redux/profile';
 
 const reducer = combineReducers({
   [cartName]: cart,
