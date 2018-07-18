@@ -7,24 +7,15 @@ import NavLink from './nav-link';
 import i18n from '../locale/pl.json'
 import TicketNavLink from '../../../../shared/assets/images/ticket-navlink.png';
 
-const isAndroid = Platform.OS === 'android';
-
-const variables = {
-  padding: 12,
-  primaryColor: '#f92c4f',
-  borderRadius: 8,
-  palanquinDark: 'PalanquinDark_semibold',
-  secondaryColor: '#f50e67',
-  tertiaryColor: 'rgba(255, 255, 255, 0.2)',
-};
-
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     borderWidth: 0,
+    paddingHorizontal: 10,
   },
   element: {
-    marginTop: isAndroid ? 22 : 0
+    backgroundColor: '#fff',
+    borderWidth: 0,
   },
   icon: {
     marginLeft: 12,
@@ -50,21 +41,17 @@ class LayoutFooter extends Component {
         },
       },
       {
+        component: 'SightEventsList',
+        props: {
+          icon: 'calendar',
+          label: 'Wydarzenia',
+        },
+      },
+      {
         component: 'ExpandedMenuView',
         props: {
           icon: 'more-horizontal',
           label: i18n.moreItems,
-        },
-      },
-      {
-        component: 'AccountView',
-        altProps: {
-          icon: 'log-in',
-          label: i18n.loginView,
-        },
-        props: {
-          icon: 'user',
-          label: i18n.profileView,
         },
       },
     ],
@@ -101,7 +88,7 @@ class LayoutFooter extends Component {
 
     return (
       <Footer style={styles.container}>
-        <FooterTab style={styles.container}>
+        <FooterTab style={styles.element}>
           {
             menuItems.map(item => {
               let { path } = item.view;
@@ -115,7 +102,7 @@ class LayoutFooter extends Component {
                   component={NavButton}
                   {...props}
                 />
-              )
+              );
             })
           }
         </FooterTab>
