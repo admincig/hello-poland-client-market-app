@@ -33,6 +33,12 @@ const menuItems = [
     },
   },
   {
+    component: 'AccountView',
+    props: {
+      label: 'Mój Profil'
+    },
+  },
+  {
     props: {
       label: 'Ustawienia'
     },

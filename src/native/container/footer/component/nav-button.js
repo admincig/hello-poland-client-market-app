@@ -10,19 +10,27 @@ const variables = {
 };
 
 const styles = StyleSheet.create({
+  button: {
+    paddingRight: 6,
+    paddingLeft: 6,
+    flex: 0,
+  },
   text: {
     color: '#000',
+    paddingLeft: 0,
+    paddingRight: 0,
   },
 });
 
 const NavButton = ({ icon, label, src, ...props }) => {
-  const { active, onPress } = props; // undefined
+  const { active, onPress } = props || {}; // undefined
 
   return (
     <Button
       active={active}
       onPress={onPress}
       vertical
+      style={styles.button}
     >
       {icon.length ?
         <Icon
@@ -36,7 +44,6 @@ const NavButton = ({ icon, label, src, ...props }) => {
           style={{height: 24, width: 24}}
         />
       }
-
       {label.length ?
         <Text style={styles.text}>
           {label}
