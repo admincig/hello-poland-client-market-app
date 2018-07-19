@@ -69,13 +69,13 @@ export default {
     path: '/sight-events',
     subviews: [],
   },
-  // 218: {
-  //   id: 218,
-  //   component: 'SightEventsView',
-  //   elements: [],
-  //   path: '/sight-events/:id',
-  //   subviews: [],
-  // },
+  218: {
+    id: 218,
+    component: 'SightEventsView',
+    elements: [],
+    path: '/sight-events/:id',
+    subviews: [],
+  },
   601: {
     id: 601,
     component: 'ExpandedMenuView',
