@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, View } from 'react-native';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import { Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
+import { Link } from 'react-router-native';
 import { FlatCard, FlatCardItem, styles as flatStyles } from '../../../component/flat-card/flat-card';
 import SightTickets from './tickets';
 import i18n from '../i18n/pl';
@@ -15,7 +16,11 @@ const styles = StyleSheet.create({
 });
 
 class SightEvents extends Component {
-  handleEventPress = (eventId) => console.log(eventId);
+  handleArrowPress = (eventId) => {
+    const { sightEventViewConfig } = this.props;
+
+    console.log(eventId);
+  };
 
   render() {
     const { events } = this.props;
@@ -34,15 +39,18 @@ class SightEvents extends Component {
             <View key={eventId}>
               <View style={[styles.container, { flex: 1, marginTop: 10 }]}>
                 <Text style={{color: '#f92c4f'}}>{name}</Text>
-                {!generalAdmission ?
-                  <Icon
-                    name='arrow-right'
-                    onPress={() => this.handleEventPress(eventId)}
-                    size={22}
-                  />
-                  :
-                  null
-                }
+                <Link
+                  activeOpacity={1}
+                  component={TouchableOpacity}
+                  to={`/sight-events/${eventId}`}
+                >
+                  <Icon name='arrow-right' size={22} style={[
+                    {
+                      paddingHorizontal: 4,
+                      paddingVertical: 4,
+                    },
+                  ]} />
+                </Link>
               </View>
               <SightTickets tickets={tickets} />
             </View>

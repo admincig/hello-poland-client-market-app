@@ -1,0 +1,24 @@
+{
+  "closed": "nieczynne",
+  "contact": "Kontakt",
+  "days": {
+    "1": "Poniedziałek",
+    "2": "Wtorek",
+    "3": "Środa",
+    "4": "Czwartek",
+    "5": "Piątek",
+    "6": "Sobota",
+    "7": "Niedziela"
+  },
+  "description": "Opis wydarzenia",
+  "email": "e-mail:",
+  "events": "Bilety",
+  "location": "Lokalizacja",
+  "phone": "tel:",
+  "showLess": "pokaż mniej",
+  "showMore": "pokaż więcej",
+  "title": "Wydarzenia",
+  "openingHours": "Godziny otwarcia",
+  "pricePrefix": "od",
+  "tickets": "Bilety"
+}

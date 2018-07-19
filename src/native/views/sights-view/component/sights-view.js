@@ -1,26 +1,18 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Container, Content } from 'native-base';
-import _cloneDeep from 'lodash/cloneDeep';
-import _isNumber from 'lodash/isNumber';
 import Loader from '../../../component/loader/loader';
 import Offline from '../../../component/offline';
 import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
-import SightEvents from './events';
 import SightLocation from './location';
 import SightContact from './contact';
-import FloatingButton from './floating-button';
-import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import Events from '../../../component/ViewSection/Events';
 import { styles } from './styles';
 
 class SightView extends Component {
-  state = {
-    modalVisible: false,
-  };
-
   componentWillMount() {
     this.fetchSight();
   }
@@ -46,54 +38,8 @@ class SightView extends Component {
     fetchItem(params.id);
   };
 
-  getLowestTicketPrice = (sightEvents) => {
-    if (!sightEvents || !sightEvents.length) {
-      return -1;
-    }
-
-    const sightEventsCopy = _cloneDeep(sightEvents);
-    const tickets = sightEventsCopy.reduce((acc, { tickets }) => ([...acc, ...tickets]), []);
-
-    const ticket = tickets.sort((a, b) => {
-      if (a.price < b.price) {
-        return -1;
-      }
-
-      if (a.price > b.price) {
-        return 1;
-      }
-
-      return 0;
-    })[0];
-
-    if (!ticket || !_isNumber(ticket.price)) {
-      return -1;
-    }
-
-    return ticket.price;
-  };
-
-  handleTicketModalActionButtonPress = (sightEntry) => {
-    const { addSightEntries, cartViewConfig, history } = this.props;
-
-    addSightEntries(sightEntry);
-    history.push(cartViewConfig.path);
-  };
-
   isReady = (data) => {
     return !!Object.keys(data).length;
-  };
-
-  openModal = () => {
-    this.setState({
-      modalVisible: true,
-    });
-  };
-
-  closeModal = () => {
-    this.setState({
-      modalVisible: false,
-    });
   };
 
   setHeaderTitle = (title) => {
@@ -104,7 +50,6 @@ class SightView extends Component {
 
   render() {
     const { isConnected, sight } = this.props;
-    const { modalVisible } = this.state;
 
     if (!this.isReady(sight)) {
       return isConnected ? <Loader /> : <Offline />;
@@ -131,7 +76,7 @@ class SightView extends Component {
           />
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
-          <SightEvents events={sightEvents} />
+          <Events events={sightEvents} />
           {sight.location
             ? <SightLocation location={sight.location} />
             : null
@@ -141,22 +86,6 @@ class SightView extends Component {
             : null
           }
         </Content>
-        <FloatingButton
-          onPress={() => this.openModal()}
-          price={this.getLowestTicketPrice(sightEvents)}
-        />
-        <TicketModal
-          agreements={sight.agreements}
-          entries={sightEvents[0].tickets || []}
-          onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-          onRequestClose={() => this.closeModal()}
-          sight={{
-            city: sight.location ? sight.location.city : '',
-            id: sight.id,
-            name: sight.name,
-          }}
-          visible={modalVisible}
-        />
       </Container>
     );
   }

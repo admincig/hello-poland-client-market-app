@@ -18,6 +18,7 @@ const menuItems = [
     },
   },
   {
+    component: 'SightEventsList',
     props: {
       label: 'Wydarzenia'
     },

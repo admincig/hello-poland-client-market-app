@@ -6,6 +6,7 @@ import OrderView from './order-view/order-view';
 import SightsList from './sights-list/sights-list';
 import SightsView from './sights-view/sights-view';
 import SightEventsList from './sight-events-list/sight-events-list';
+import SightEventsView from './sight-events-view/sight-events-view';
 import TicketsList from './tickets-list/tickets-list';
 import TicketsView from './tickets-view/tickets-view';
 import WallView from './wall-view/wall-view';
@@ -19,6 +20,7 @@ export default {
   SightsList,
   SightsView,
   SightEventsList,
+  SightEventsView,
   TicketsList,
   TicketsView,
   WallView,
