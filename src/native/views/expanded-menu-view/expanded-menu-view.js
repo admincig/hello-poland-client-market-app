@@ -18,6 +18,7 @@ const menuItems = [
     },
   },
   {
+    component: 'SightEventsList',
     props: {
       label: 'Wydarzenia'
     },
@@ -30,6 +31,12 @@ const menuItems = [
   {
     props: {
       label: 'Stwórz swój pakiet'
+    },
+  },
+  {
+    component: 'AccountView',
+    props: {
+      label: 'Mój Profil'
     },
   },
   {

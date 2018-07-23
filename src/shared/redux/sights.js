@@ -224,7 +224,7 @@ function reducer(state = initialState, action) {
  * LOGIC
  */
 
-const clearSearchResultsLogic = createLogic({
+const clearSightSearchResultsLogic = createLogic({
   type: CLEAR_SEARCH_RESULTS,
   latest: true,
   debounce: debounceTime,
@@ -233,7 +233,7 @@ const clearSearchResultsLogic = createLogic({
   },
 });
 
-const fetchItemLogic = createLogic({
+const fetchSightItemLogic = createLogic({
   type: FETCH_ITEM,
   cancelType: [FETCH_ITEM_CANCEL],
   latest: true,
@@ -244,7 +244,7 @@ const fetchItemLogic = createLogic({
   },
 });
 
-const fetchListLogic = createLogic({
+const fetchSightListLogic = createLogic({
   type: FETCH_LIST,
   cancelType: [FETCH_LIST_CANCEL],
   latest: true,
@@ -255,7 +255,7 @@ const fetchListLogic = createLogic({
   },
 });
 
-const fetchSearchResultsLogic = createLogic({
+const fetchSightSearchResultsLogic = createLogic({
   type: FETCH_SEARCH_RESULTS,
   cancelType: [FETCH_SEARCH_RESULTS_CANCEL],
   latest: true,
@@ -326,10 +326,10 @@ export const actions = {
 };
 
 export const logic = {
-  clearSearchResultsLogic,
-  fetchItemLogic,
-  fetchListLogic,
-  fetchSearchResultsLogic,
+  clearSightSearchResultsLogic,
+  fetchSightItemLogic,
+  fetchSightListLogic,
+  fetchSightSearchResultsLogic,
 };
 
 export const selectors = {

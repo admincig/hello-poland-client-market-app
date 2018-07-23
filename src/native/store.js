@@ -44,7 +44,7 @@ export default function configureStore(initialState) {
   logicMiddleware.addDeps({ httpClient: createHTTPClient(store) });
 
   // Uncomment to debug redux in browser console
-  logicMiddleware.monitor$.subscribe(o$ => console.log(o$));
+  // logicMiddleware.monitor$.subscribe(o$ => console.log(o$));
 
   return {
     persistor,

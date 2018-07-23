@@ -62,6 +62,20 @@ export default {
     path: '/wall',
     subviews: [],
   },
+  217: {
+    id: 217,
+    component: 'SightEventsList',
+    elements: [],
+    path: '/sight-events',
+    subviews: [],
+  },
+  218: {
+    id: 218,
+    component: 'SightEventsView',
+    elements: [],
+    path: '/sight-events/:id',
+    subviews: [],
+  },
   601: {
     id: 601,
     component: 'ExpandedMenuView',
