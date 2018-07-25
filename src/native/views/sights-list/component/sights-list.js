@@ -50,7 +50,7 @@ class SightsList extends Component {
         />
         <ListItems
           fetchList={fetchList}
-          items={sights}
+          items={sights || []}
         />
       </Content>
     );
@@ -59,10 +59,14 @@ class SightsList extends Component {
 
 SightsList.propTypes = {
   clearSearchResults: PropTypes.func.isRequired,
-  sights: PropTypes.arrayOf(PropTypes.object).isRequired,
+  sights: PropTypes.arrayOf(PropTypes.object),
   fetchList: PropTypes.func.isRequired,
   fetchSearchResults: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
+};
+
+SightsList.defaultProps = {
+  sights: [],
 };
 
 export default SightsList;

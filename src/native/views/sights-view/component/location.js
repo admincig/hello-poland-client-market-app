@@ -18,10 +18,24 @@ const styles = StyleSheet.create({
 });
 
 class SightLocation extends Component {
+  isReady = (location) => {
+    if (!location || !Object.keys(location).length) {
+      return false;
+    }
+
+    const { city, street } = location;
+
+    if ((!street || street.length) || (!city || city.length)) {
+      return false;
+    }
+
+    return true;
+  };
+
   render() {
     const { location } = this.props;
 
-    if (!Object.keys(location).length) {
+    if (!this.isReady(location)) {
       return null;
     }
 

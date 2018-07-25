@@ -154,7 +154,7 @@ class SightTile extends Component {
           :
           null
         }
-        {requestData.id === id ?
+        {requestData && requestData.id === id ?
           <TicketModal
             agreements={requestData.agreements}
             entries={requestData.tickets}
