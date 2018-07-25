@@ -170,7 +170,6 @@ async function refreshTokenRequest(axiosConfig, payload) {
  * @return {Promise<Error> || Object}
  */
 async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
-  console.log('JWTHTTPUnauthorizedInterceptor', axiosResponse);
   const { config, response } = axiosResponse;
   const { status } = response || {};
 

@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
-import { actions as orderActions } from '../../../shared/redux/order';
 import {
   actions as cartActions,
   selectors as cartSelectors,
@@ -11,7 +10,7 @@ import {
 import {
   actions as sightsActions,
   selectors as sightsSelectors
-} from '../../../shared/redux/sights';
+} from 'hellopoland-react-commons/src/redux/sights';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
 

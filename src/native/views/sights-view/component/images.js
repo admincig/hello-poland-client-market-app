@@ -35,7 +35,7 @@ const SightImages = ({ images, mainImage }) => {
 };
 
 SightImages.propTypes = {
-  mainImage: PropTypes.shape({}).isRequired,
+  mainImage: PropTypes.shape({}),
   images: PropTypes.arrayOf(PropTypes.shape({})),
 };
 

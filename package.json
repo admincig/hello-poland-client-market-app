@@ -1,6 +1,6 @@
 {
-  "name": "HelloPoland",
-  "version": "0.1.73",
+  "name": "hello-poland",
+  "version": "0.1.74",
   "private": true,
   "repository": {
     "type": "git",
@@ -17,6 +17,7 @@
     "axios": "^0.17.1",
     "buffer": "^5.0.8",
     "expo": "^25.0.0",
+    "hellopoland-react-commons": "git+ssh://git@git.fream.pl:hello-poland/hellopoland-react-commons.git#0.1.0",
     "lodash": "^4.17.5",
     "moment": "^2.20.1",
     "native-base": "^2.4.4",

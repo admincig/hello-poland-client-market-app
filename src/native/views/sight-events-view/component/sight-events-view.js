@@ -82,7 +82,7 @@ class SightEventsView extends Component {
   };
 
   isReady = (data) => {
-    return !!Object.keys(data).length;
+    return !!(data && Object.keys(data).length);
   };
 
   openModal = () => {
@@ -169,7 +169,7 @@ SightEventsView.propTypes = {
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
-  sightEvent: PropTypes.shape({}).isRequired,
+  sightEvent: PropTypes.shape({}),
 };
 
 export default SightEventsView;
