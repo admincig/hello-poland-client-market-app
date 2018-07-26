@@ -48,6 +48,13 @@ class LayoutFooter extends Component {
         },
       },
       {
+        component: 'SightsList',
+        props: {
+          icon: 'map-pin',
+          label: 'Atrakcje',
+        },
+      },
+      {
         component: 'ExpandedMenuView',
         props: {
           icon: 'more-horizontal',
