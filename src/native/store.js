@@ -9,9 +9,8 @@ import logic from './logic';
 
 export default function configureStore(initialState) {
   const { config: { app: appConfig } } = initialState;
-  const { http, persistance } = appConfig;
+  const { persistance } = appConfig;
 
-  console.log(http, __DEV__);
   let persistConfig = {
     debug: __DEV__,
     key: 'root', // AsyncStorage key

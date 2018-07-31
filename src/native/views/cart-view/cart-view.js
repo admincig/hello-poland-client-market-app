@@ -10,7 +10,7 @@ import {
 import {
   actions as sightsActions,
   selectors as sightsSelectors
-} from 'hellopoland-react-commons/src/redux/sights';
+} from '@hello-poland/commons/native/redux/sights';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
 

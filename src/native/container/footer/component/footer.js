@@ -41,17 +41,17 @@ class LayoutFooter extends Component {
         },
       },
       {
-        component: 'SightEventsList',
-        props: {
-          icon: 'calendar',
-          label: 'Wydarzenia',
-        },
-      },
-      {
         component: 'SightsList',
         props: {
           icon: 'map-pin',
           label: 'Atrakcje',
+        },
+      },
+      {
+        component: 'SightEventsList',
+        props: {
+          icon: 'calendar',
+          label: 'Wydarzenia',
         },
       },
       {

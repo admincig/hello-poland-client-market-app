@@ -48,6 +48,8 @@ class SightEventsView extends Component {
   };
 
   getLowestTicketPrice = (sightEvents) => {
+    return 1;
+
     if (!sightEvents || !sightEvents.length) {
       return -1;
     }
@@ -111,13 +113,14 @@ class SightEventsView extends Component {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, mainImage, phone, sightEvents, website } = sightEvent;
+    const { email, mainImage, phone, tickets, website } = sightEvent;
     const contact = {
       email,
       phone,
       website,
     };
 
+    console.log(sightEvent);
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
@@ -132,11 +135,8 @@ class SightEventsView extends Component {
           />
           <SightOpeningHours openingHours={sightEvent.openingHours} />
           <SightDescription description={sightEvent.description} />
-          <Tickets tickets={sightEvent.tickets} />
-          {sightEvent.location
-            ? <SightLocation location={sightEvent.location} />
-            : null
-          }
+          {/*<Tickets tickets={tickets} />*/}
+          <SightLocation location={sightEvent.location} />
           {email && phone
             ? <SightContact contact={contact} />
             : null

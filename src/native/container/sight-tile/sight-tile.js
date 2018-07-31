@@ -6,7 +6,7 @@ import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
   actions as sightsActions,
   selectors as sightsSelectors,
-} from 'hellopoland-react-commons/src/redux/sights';
+} from '@hello-poland/commons/native/redux/sights';
 import SightTile from './component/sight-tile';
 
 const mapStateToProps = state => ({
