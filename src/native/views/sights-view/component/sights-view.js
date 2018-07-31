@@ -39,7 +39,7 @@ class SightView extends Component {
   };
 
   isReady = (data) => {
-    return !!Object.keys(data).length;
+    return data && !!Object.keys(data).length;
   };
 
   setHeaderTitle = (title) => {
@@ -77,10 +77,7 @@ class SightView extends Component {
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
           <Events events={sightEvents} />
-          {sight.location
-            ? <SightLocation location={sight.location} />
-            : null
-          }
+          <SightLocation location={sight.location} />
           {email && phone
             ? <SightContact contact={contact} />
             : null
@@ -97,7 +94,11 @@ SightView.propTypes = {
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
-  sight: PropTypes.shape({}).isRequired,
+  sight: PropTypes.shape({}),
+};
+
+SightView.defaultProps = {
+  sight: null,
 };
 
 export default SightView;

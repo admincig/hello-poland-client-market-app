@@ -85,7 +85,7 @@ class AccountView extends Component {
 
 AccountView.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
-  fetchUser: PropTypes.func.isRequired,
+  fetchProfile: PropTypes.func.isRequired,
   loginViewConfig: PropTypes.shape({}).isRequired,
   logout: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,

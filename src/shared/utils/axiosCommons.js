@@ -170,11 +170,10 @@ async function refreshTokenRequest(axiosConfig, payload) {
  * @return {Promise<Error> || Object}
  */
 async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
-  console.log('JWTHTTPUnauthorizedInterceptor', axiosResponse);
   const { config, response } = axiosResponse;
   const { status } = response || {};
 
-
+  // console.log('JWTHTTPUnauthorizedInterceptor');
   if (status !== 401) {
     return errorInterceptor(axiosResponse);
   }
@@ -222,6 +221,7 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
     clearTokenRequest();
   }
 
+  // console.log('JWTHTTPUnauthorizedInterceptor end');
   return axios(sanitizeSchema({
     ...config,
     headers: {
