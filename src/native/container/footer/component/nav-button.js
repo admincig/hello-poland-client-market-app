@@ -1,8 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Image, StyleSheet } from 'react-native';
+import { Image, Platform, StyleSheet } from 'react-native';
 import { Button, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
+
+const isAndroid = Platform.OS === 'android';
 
 const variables = {
   activeColor: '#f92c4f',
@@ -11,12 +13,13 @@ const variables = {
 
 const styles = StyleSheet.create({
   button: {
-    paddingRight: 6,
-    paddingLeft: 6,
-    flex: 0,
+    paddingRight: 0,
+    paddingLeft: 0,
+    flex: 1,
   },
   text: {
     color: '#000',
+    fontSize: isAndroid ? 8 : 11,
     paddingLeft: 0,
     paddingRight: 0,
   },
