@@ -4,8 +4,8 @@ import cart, { name as cartName } from '../shared/redux/cart';
 import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
 import order, { name as orderName } from '../shared/redux/order';
-import sightEvents, { name as sightEventsName } from '@hello-poland/commons/native/redux/sightEvents';
-import sights, { name as sightsName } from '@hello-poland/commons/native/redux/sights';
+import sightEvents, { name as sightEventsName } from '@hello-poland/commons/lib/redux/sightEvents';
+import sights, { name as sightsName } from '@hello-poland/commons/lib/redux/sights';
 import tickets, { name as ticketsName } from '../shared/redux/tickets';
 import user, { name as userName } from '../shared/redux/profile';
 

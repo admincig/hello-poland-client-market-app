@@ -173,7 +173,6 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
   const { config, response } = axiosResponse;
   const { status } = response || {};
 
-  // console.log('JWTHTTPUnauthorizedInterceptor');
   if (status !== 401) {
     return errorInterceptor(axiosResponse);
   }

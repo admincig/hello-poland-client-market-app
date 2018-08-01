@@ -7,7 +7,7 @@ import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as sightEventsActions,
   selectors as sightEventsSelectors
-} from '@hello-poland/commons/native/redux/sightEvents';
+} from '@hello-poland/commons/lib/redux/sightEvents';
 import Layout from '../../container/layout';
 import SightsView from './component/sight-events-view';
 import i18n from './i18n/pl';
