@@ -95,11 +95,15 @@ export default function getFormattedPoolDate(
     return withFormattedEventTime(result, startDate, endDate);
   }
 
-  result = getFormattedFrequency(frequencyData, locale);
+  if (frequencyData) {
+    result = getFormattedFrequency(frequencyData, locale);
 
-  result = withFormattedEventTime(result, startDate, endDate);
+    result = withFormattedEventTime(result, startDate, endDate);
 
-  result = withFormattedPoolDate(result, startDate, endDate);
+    result = withFormattedPoolDate(result, startDate, endDate);
+  } else {
+    result = 'Codziennie';
+  }
 
   return result;
 };
@@ -107,7 +111,11 @@ export default function getFormattedPoolDate(
 export const getFormattedPoolTime = (startDate, endDate) => {
   const formattedStartDate = getFormattedDate(startDate);
 
-  if (endDate === null) {
+  if (startDate == null && endDate == null) {
+    return '';
+  }
+
+  if (endDate == null) {
     return formattedStartDate;
   }
 

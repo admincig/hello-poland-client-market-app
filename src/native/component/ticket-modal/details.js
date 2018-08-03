@@ -28,12 +28,16 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   row: {
+    // backgroundColor: 'red',
     alignItems: 'center',
     flexDirection: 'row',
     marginBottom: 10,
   },
   text: {
     color: variables.secondaryColor,
+  },
+  textWrapper: {
+    flexWrap: 'wrap',
   },
   spacer: {
     height: 43,
@@ -46,28 +50,42 @@ const styles = StyleSheet.create({
 });
 
 class Details extends Component {
-  renderRow = (iconName, text) => (text.length ?
-    <View style={styles.row}>
-      <Icon
-        color='#3e3e3e'
-        name={iconName}
-        size={32}
-        style={styles.icon}
-      />
-      <Text style={styles.text}>{text}</Text>
-    </View>
-    :
-    <View style={styles.spacer} />
-  );
-
   render() {
     const { date, location, title } = this.props;
+
+    const items = [
+      { iconName: 'map-pin', label: location },
+      { iconName: 'calendar', label: date },
+    ];
 
     return (
       <Card style={styles.card}>
         <Text style={styles.title}>{title}</Text>
-        {location.length ? this.renderRow('map-pin', location) : null}
-        {this.renderRow('calendar', date)}
+        {items.length ?
+          items.map(({ iconName, label }) => {
+            const key = label;
+
+            if (!label) {
+              return <View key={key} style={styles.spacer}/>;
+            }
+
+            return (
+              <View key={key} style={styles.row}>
+                <Icon
+                  color='#3e3e3e'
+                  name={iconName}
+                  size={32}
+                  style={styles.icon}
+                />
+                <View style={styles.textWrapper}>
+                  <Text style={styles.text}>{label}</Text>
+                </View>
+              </View>
+            )
+          })
+          :
+          null
+        }
       </Card>
     );
   }

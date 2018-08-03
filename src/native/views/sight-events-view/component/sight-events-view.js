@@ -140,7 +140,7 @@ class SightEventsView extends Component {
         />
         <TicketModal
           agreements={sightEvent.agreements}
-          entries={sightEvent.tickets || []}
+          entries={sightEvent.ticketPoolDefinitions[0].ticketDefinitions || []}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{

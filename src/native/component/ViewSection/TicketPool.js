@@ -49,13 +49,13 @@ const styles = StyleSheet.create({
 });
 
 const ViewSectionTicketPool = ({ children, ticketPoolDefinition }) => {
-  const { endDate, frequencyData, cyclic, startDate } = ticketPoolDefinition;
+  const { endDate, frequencyData, cyclicalPool, startDate } = ticketPoolDefinition;
 
   return (
     <View>
       <Text style={styles.poolTime}>
         {
-          getFormattedPoolDate({ endDate, frequencyData, isCyclic: cyclic, startDate }, i18n)
+          getFormattedPoolDate({ endDate, frequencyData, isCyclic: cyclicalPool, startDate }, i18n)
             .toUpperCase()
         }
       </Text>
