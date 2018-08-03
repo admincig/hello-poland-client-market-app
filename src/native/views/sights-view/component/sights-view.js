@@ -1,15 +1,17 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Container, Content } from 'native-base';
+import _isPlainObject from 'lodash/isPlainObject';
 import Loader from '../../../component/loader/loader';
 import Offline from '../../../component/offline';
 import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
-import SightLocation from './location';
-import SightContact from './contact';
+import ContactInformation from '../../../component/ViewSection/ContactInformation';
 import Events from '../../../component/ViewSection/Events';
+import Location from '../../../component/ViewSection/Location'
+import getContactProps from '../../../component/ViewSection/utils/contact';
 import { styles } from './styles';
 
 class SightView extends Component {
@@ -38,8 +40,8 @@ class SightView extends Component {
     fetchItem(params.id);
   };
 
-  isReady = (data) => {
-    return data && !!Object.keys(data).length;
+  shouldComponentRender = (props) => {
+    return _isPlainObject(props) && !!Object.keys(props).length;
   };
 
   setHeaderTitle = (title) => {
@@ -49,25 +51,20 @@ class SightView extends Component {
   };
 
   render() {
-    const { isConnected, sight } = this.props;
+    if (!this.shouldComponentRender(this.props.sight)) {
+      const { isConnected } = this.props;
 
-    if (!this.isReady(sight)) {
       return isConnected ? <Loader /> : <Offline />;
     }
 
-    const { email, mainImage, phone, sightEvents, website } = sight;
-    const contact = {
-      email,
-      phone,
-      website,
-    };
+    const { sight } = this.props;
 
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
           <SightImages
             images={sight.images}
-            mainImage={mainImage}
+            mainImage={sight.mainImage}
           />
           <SightHeader
             score={sight.score}
@@ -76,12 +73,9 @@ class SightView extends Component {
           />
           <SightOpeningHours openingHours={sight.openingHours} />
           <SightDescription description={sight.description} />
-          <Events events={sightEvents} />
-          <SightLocation location={sight.location} />
-          {email && phone
-            ? <SightContact contact={contact} />
-            : null
-          }
+          <Events events={sight.sightEvents} />
+          <Location location={sight.location} />
+          <ContactInformation fields={getContactProps(sight)} />
         </Content>
       </Container>
     );
