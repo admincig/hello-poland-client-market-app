@@ -18,7 +18,7 @@ export default compose(
     mapDispatchToProps,
   ),
   Layout({
-    backButton: false,
+    backButton: true,
     footer: true,
   }),
 )(ViewComponent);
