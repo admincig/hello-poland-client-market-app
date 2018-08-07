@@ -92,18 +92,16 @@ export default function getFormattedPoolDate(
 
     result = `${result}, ${date}`;
 
-    return withFormattedEventTime(result, startDate, endDate);
-  }
-
-  if (frequencyData) {
-    result = getFormattedFrequency(frequencyData, locale);
-
     result = withFormattedEventTime(result, startDate, endDate);
 
-    result = withFormattedPoolDate(result, startDate, endDate);
-  } else {
-    result = 'Codziennie';
+    return result;
   }
+
+  result = getFormattedFrequency(frequencyData, locale);
+
+  result = withFormattedEventTime(result, startDate, endDate);
+
+  result = withFormattedPoolDate(result, startDate, endDate);
 
   return result;
 };
@@ -136,6 +134,13 @@ export const hasDefinedEventTime = date => {
   return !isEqual(normalizedDate, parse(date));
 };
 
+export const hasSameStartEndDate = (startDate, endDate) => {
+  const normalizedStartDate = normalizeDate(startDate);
+  const normalizedEndDate = normalizeDate(endDate);
+
+  return isEqual(normalizedStartDate, normalizedEndDate);
+};
+
 export const normalizeDate = date => {
   return setHours(setMinutes(setSeconds(setMilliseconds(date, 0), 0), 0), 0);
 };
@@ -152,7 +157,9 @@ export const withFormattedEventTime = (text, startDate, endDate) => {
 };
 
 export const withFormattedPoolDate = (text, startDate, endDate) => {
-  if (endDate !== null) {
+  const hasSameDate = hasSameStartEndDate(startDate, endDate);
+
+  if (!hasSameDate) {
     const formattedDate = getFormattedPoolTime(startDate, endDate);
 
     return `${text} (${formattedDate})`;

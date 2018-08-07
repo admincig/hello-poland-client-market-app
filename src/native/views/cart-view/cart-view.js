@@ -8,9 +8,9 @@ import {
   selectors as cartSelectors,
 } from '../../../shared/redux/cart';
 import {
-  actions as sightsActions,
-  selectors as sightsSelectors
-} from '@hello-poland/commons/lib/redux/sights';
+  actions as sightEventsActions,
+  selectors as sightEventssSelectors
+} from '@hello-poland/commons/lib/redux/sightEvents';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
 
@@ -18,8 +18,8 @@ const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).http.baseURL,
   orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
-  recommended: sightsSelectors.getSights(state),
-  sight: sightsSelectors.getSight(state),
+  recommended: sightEventssSelectors.getSightEvents(state),
+  sightEvent: sightEventssSelectors.getSightEvent(state),
   ticketEntries: cartSelectors.getTicketEntries(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
@@ -27,8 +27,8 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     deleteSightEntries: cartActions.deleteSightEntries,
-    fetchRecommended: sightsActions.fetchList,
-    fetchSight: sightsActions.fetchItem,
+    fetchRecommended: sightEventsActions.fetchList,
+    fetchSightEvent: sightEventsActions.fetchItem,
     setTitle: headerActions.setTitle,
     updateSightEntries: cartActions.updateSightEntries,
   }, dispatch),

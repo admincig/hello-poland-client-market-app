@@ -73,11 +73,40 @@ class SightTile extends Component {
     });
   };
 
+  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
+    return ticketDefinitions.map((ticketDefinition) => {
+      const { id, name, price, quantity } = ticketDefinition;
+
+      return {
+        date,
+        id,
+        name,
+        price,
+        quantity,
+      };
+    });
+  };
+
+  getTicketModalEntries = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
+      return [];
+    }
+
+    if (ticketPoolDefinitions.length === 1) {
+      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
+      const date= ticketDefinitions[0].startDate;
+
+      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
+    }
+
+    return [];
+  };
+
   handleBuyTicketPress = async (id) => {
-    const { fetchSight, requestData } = this.props;
+    const { fetchSightEvent, requestData } = this.props;
 
     if (!requestData || requestData.id !== id) {
-      fetchSight(id);
+      fetchSightEvent(id);
     }
 
     this.setState({
@@ -157,7 +186,7 @@ class SightTile extends Component {
         {requestData && requestData.id === id ?
           <TicketModal
             agreements={requestData.agreements}
-            entries={requestData.tickets}
+            entries={this.getTicketModalEntries(requestData.ticketPoolDefinitions)}
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal()}
             sight={{
@@ -177,7 +206,7 @@ class SightTile extends Component {
 
 SightTile.propTypes = {
   expanded: PropTypes.bool,
-  fetchSight: PropTypes.func.isRequired,
+  fetchSightEvent: PropTypes.func.isRequired,
   requestData: PropTypes.shape({}),
   sight: PropTypes.shape({
     description: PropTypes.string,

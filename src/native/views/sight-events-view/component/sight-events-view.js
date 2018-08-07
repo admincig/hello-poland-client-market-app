@@ -48,15 +48,14 @@ class SightEventsView extends Component {
     fetchItem(params.id);
   };
 
-  getLowestTicketPrice = (sightEvents) => {
-    return 1;
-
-    if (!sightEvents || !sightEvents.length) {
+  getLowestTicketPrice = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || !ticketPoolDefinitions.length) {
       return -1;
     }
 
-    const sightEventsCopy = _cloneDeep(sightEvents);
-    const tickets = sightEventsCopy.reduce((acc, { tickets }) => ([...acc, ...tickets]), []);
+    const ticketPoolDefinitionsCopy = _cloneDeep(ticketPoolDefinitions);
+    const tickets = ticketPoolDefinitionsCopy
+      .reduce((acc, { ticketDefinitions }) => ([...acc, ...ticketDefinitions]), []);
 
     const ticket = tickets.sort((a, b) => {
       if (a.price < b.price) {
@@ -75,6 +74,35 @@ class SightEventsView extends Component {
     }
 
     return ticket.price;
+  };
+
+  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
+    return ticketDefinitions.map((ticketDefinition) => {
+      const { id, name, price, quantity } = ticketDefinition;
+
+      return {
+        date,
+        id,
+        name,
+        price,
+        quantity,
+      };
+    });
+  };
+
+  getTicketModalEntries = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
+      return [];
+    }
+
+    if (ticketPoolDefinitions.length === 1) {
+      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
+      const date= ticketDefinitions[0].startDate;
+
+      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
+    }
+
+    return [];
   };
 
   handleTicketModalActionButtonPress = (sightEntry) => {
@@ -136,11 +164,11 @@ class SightEventsView extends Component {
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
-          price={this.getLowestTicketPrice([sightEvent])}
+          price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
           agreements={sightEvent.agreements}
-          entries={sightEvent.ticketPoolDefinitions[0].ticketDefinitions || []}
+          entries={this.getTicketModalEntries(sightEvent.ticketPoolDefinitions)}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{
