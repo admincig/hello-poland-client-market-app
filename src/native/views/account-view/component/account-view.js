@@ -27,13 +27,15 @@ class AccountView extends Component {
     }
   }
 
-  componentWillMount() {
-    const { isAuthenticated, loginViewConfig } = this.props;
+  componentDidMount() {
+    const { fetchProfile, isAuthenticated, loginViewConfig } = this.props;
 
     this.setHeaderTitle(i18n.title, this.props);
 
     if (!isAuthenticated) {
       this.redirectToLoginView(loginViewConfig);
+    } else {
+      fetchProfile();
     }
   }
 

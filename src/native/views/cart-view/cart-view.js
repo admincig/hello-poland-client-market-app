@@ -10,12 +10,12 @@ import {
 import {
   actions as sightEventsActions,
   selectors as sightEventssSelectors
-} from '@hello-poland/commons/lib/redux/sightEvents';
+} from '@hello-poland/commons/redux/sightEvents';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
 
 const mapStateToProps = state => ({
-  baseURL: configSelectors.getAppConfig(state).http.baseURL,
+  baseURL: configSelectors.getAppConfig(state).public.axios.baseURL,
   orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
   recommended: sightEventssSelectors.getSightEvents(state),

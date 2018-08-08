@@ -48,7 +48,7 @@ LoginFacebook.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-  config: configSelectors.getAppConfig(state).facebook,
+  config: configSelectors.getAppConfig(state).public.facebook,
 });
 
 export default connect(mapStateToProps)(LoginFacebook);

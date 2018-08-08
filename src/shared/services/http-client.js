@@ -5,7 +5,7 @@ import { selectors as configSelectors } from '../redux/config';
 import {
   actions as profileActions,
   selectors as profileSelectors,
-} from '../redux/profile';
+} from '@hello-poland/commons/redux/profile';
 
 const {
   errorLogInterceptor,
@@ -57,7 +57,7 @@ export default function createHTTPClient(store) {
   const instance = axios.create();
   const state = store.getState();
   const appConfig = configSelectors.getAppConfig(state);
-  const { http: axiosConfig } = appConfig;
+  const { axios: axiosConfig } = appConfig.public;
 
   // Configure axios
   Object.entries(axiosConfig).forEach(([key, value]) => {

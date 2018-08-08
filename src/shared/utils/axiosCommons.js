@@ -152,12 +152,17 @@ function clearTokenRequest() {
  * @return {Promise<*>}
  */
 async function refreshTokenRequest(axiosConfig, payload) {
+  debugger;
   if (refreshTokenRequestPromise) {
     return refreshTokenRequestPromise;
   }
 
-  const ax = axios.create(axiosConfig);
-  refreshTokenRequestPromise = ax(payload);
+  const config = {
+    ...axiosConfig,
+    ...payload,
+  };
+
+  refreshTokenRequestPromise = axios(config);
 
   return refreshTokenRequestPromise;
 }
@@ -173,6 +178,7 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
   const { config, response } = axiosResponse;
   const { status } = response || {};
 
+
   if (status !== 401) {
     return errorInterceptor(axiosResponse);
   }
@@ -187,23 +193,27 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
   }
 
   const { accessToken, refreshToken } = credentials;
-  const { payload } = actions.refreshAccessToken({
-    data: {
-      accessToken,
-      refreshToken,
-    },
-    headers: {
-      authorization: `Bearer ${refreshToken}`,
-    },
-  });
 
+  const reqData = {
+    accessToken,
+    refreshToken,
+  };
+  const headers = {
+    authorization: `Bearer ${refreshToken}`,
+  };
+
+  const { payload } = actions.refreshAccessToken(reqData, { headers });
+
+  debugger;
   const appConfig = selectors.getAppConfig(state);
   const { axios: axiosConfig } = appConfig.public;
   let nextAccessToken;
 
+  debugger;
   try {
     const { data } = await refreshTokenRequest(axiosConfig, payload);
 
+    debugger;
     store.dispatch(actions.refreshAccessTokenSuccess({
       accessToken: data.accessToken,
       refreshToken: data.refreshToken,
@@ -213,6 +223,7 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
   } catch (error) {
     const { data } = payload;
 
+    debugger;
     store.dispatch(actions.errorUnauthorized({ data }));
 
     return errorLogInterceptor(`[HTTPClient] - ${status} - Session expired.`)(error);
@@ -220,7 +231,7 @@ async function JWTHTTPUnauthorizedInterceptor(axiosResponse) {
     clearTokenRequest();
   }
 
-  // console.log('JWTHTTPUnauthorizedInterceptor end');
+  debugger;
   return axios(sanitizeSchema({
     ...config,
     headers: {
@@ -243,7 +254,6 @@ function JWTInterceptor(axiosRequest) {
   const { selectors } = redux;
 
   const credentials = selectors.getCredentials(state);
-
 
   if (!credentials) {
     return sanitizeSchema(axiosRequest);

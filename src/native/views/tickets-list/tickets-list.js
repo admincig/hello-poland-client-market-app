@@ -7,7 +7,7 @@ import {
   actions as ticketActions,
   selectors as ticketSelectors,
 } from '../../../shared/redux/tickets';
-import { selectors as profileSelectors } from '../../../shared/redux/profile';
+import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import Layout from '../../container/layout';
 import ViewComponent from './component/tickets-list';
 
