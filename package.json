@@ -14,6 +14,7 @@
     "react-test-renderer": "16.2.0"
   },
   "dependencies": {
+    "@fream/axios-commons": "^1.0.0-beta.5",
     "@hello-poland/commons": "^0.1.4",
     "axios": "^0.17.1",
     "buffer": "^5.0.8",

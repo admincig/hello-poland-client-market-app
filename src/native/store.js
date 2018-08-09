@@ -26,7 +26,7 @@ export default function configureStore(initialState) {
       ...persistance,
     };
   }
-  
+
   const composeEnhancers = compose;
   const logicMiddleware = createLogicMiddleware(logic);
 
