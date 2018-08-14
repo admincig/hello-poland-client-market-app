@@ -9,7 +9,7 @@ import logic from './logic';
 
 export default function configureStore(initialState) {
   const { config: { app: appConfig } } = initialState;
-  const { persistance } = appConfig;
+  const { persistance } = appConfig.public;
 
   let persistConfig = {
     debug: __DEV__,

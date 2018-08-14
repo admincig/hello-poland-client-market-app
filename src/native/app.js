@@ -6,7 +6,7 @@ import { withRouter } from 'react-router';
 import { withNetworkConnectivity } from 'react-native-offline';
 import { Container } from 'native-base';
 import { selectors as configSelectors } from '../shared/redux/config';
-import { actions as profileActions } from '../shared/redux/profile';
+import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import createRoutes from './services/router-native';
 
 class App extends Component {

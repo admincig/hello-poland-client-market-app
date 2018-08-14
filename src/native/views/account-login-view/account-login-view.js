@@ -5,7 +5,7 @@ import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
   actions as profileActions,
   selectors as profileSelectors,
-} from '../../../shared/redux/profile';
+} from '@hello-poland/commons/redux/profile';
 import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
 import ViewComponent from './component/account-login-view';

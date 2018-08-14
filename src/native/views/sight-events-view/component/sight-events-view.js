@@ -3,15 +3,17 @@ import PropTypes from 'prop-types';
 import { Container, Content } from 'native-base';
 import _cloneDeep from 'lodash/cloneDeep';
 import _isNumber from 'lodash/isNumber';
+import _isPlainObject from 'lodash/isPlainObject';
 import Loader from '../../../component/loader/loader';
 import Offline from '../../../component/offline';
 import SightImages from './images';
 import SightHeader from './header';
 import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
-import SightLocation from './location';
-import SightContact from './contact';
+import ContactInformation from '../../../component/ViewSection/ContactInformation';
+import Location from '../../../component/ViewSection/Location';
 import Tickets from '../../../component/ViewSection/Tickets';
+import getContactProps from '../../../component/ViewSection/utils/contact';
 import FloatingButton from './floating-button';
 import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import { styles } from './styles';
@@ -22,7 +24,6 @@ class SightEventsView extends Component {
   };
 
   componentWillMount() {
-    console.log('SightEventView');
     this.fetchSightEvent();
   }
 
@@ -47,15 +48,14 @@ class SightEventsView extends Component {
     fetchItem(params.id);
   };
 
-  getLowestTicketPrice = (sightEvents) => {
-    return 1;
-
-    if (!sightEvents || !sightEvents.length) {
+  getLowestTicketPrice = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || !ticketPoolDefinitions.length) {
       return -1;
     }
 
-    const sightEventsCopy = _cloneDeep(sightEvents);
-    const tickets = sightEventsCopy.reduce((acc, { tickets }) => ([...acc, ...tickets]), []);
+    const ticketPoolDefinitionsCopy = _cloneDeep(ticketPoolDefinitions);
+    const tickets = ticketPoolDefinitionsCopy
+      .reduce((acc, { ticketDefinitions }) => ([...acc, ...ticketDefinitions]), []);
 
     const ticket = tickets.sort((a, b) => {
       if (a.price < b.price) {
@@ -76,15 +76,40 @@ class SightEventsView extends Component {
     return ticket.price;
   };
 
+  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
+    return ticketDefinitions.map((ticketDefinition) => {
+      const { id, name, price, quantity } = ticketDefinition;
+
+      return {
+        date,
+        id,
+        name,
+        price,
+        quantity,
+      };
+    });
+  };
+
+  getTicketModalEntries = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
+      return [];
+    }
+
+    if (ticketPoolDefinitions.length === 1) {
+      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
+      const date= ticketDefinitions[0].startDate;
+
+      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
+    }
+
+    return [];
+  };
+
   handleTicketModalActionButtonPress = (sightEntry) => {
     const { addSightEntries, cartViewConfig, history } = this.props;
 
     addSightEntries(sightEntry);
     history.push(cartViewConfig.path);
-  };
-
-  isReady = (data) => {
-    return !!(data && Object.keys(data).length);
   };
 
   openModal = () => {
@@ -105,22 +130,20 @@ class SightEventsView extends Component {
     setTitle(title);
   };
 
-  render() {
-    const { isConnected, sightEvent } = this.props;
-    const { modalVisible } = this.state;
+  shouldComponentRender = (props) => {
+    return _isPlainObject(props) && !!Object.keys(props).length;
+  };
 
-    if (!this.isReady(sightEvent)) {
+  render() {
+    if (!this.shouldComponentRender(this.props.sightEvent)) {
+      const { isConnected } = this.props;
+
       return isConnected ? <Loader /> : <Offline />;
     }
+    const { sightEvent } = this.props;
+    const { modalVisible } = this.state;
+    const { mainImage } = sightEvent;
 
-    const { email, mainImage, phone, tickets, website } = sightEvent;
-    const contact = {
-      email,
-      phone,
-      website,
-    };
-
-    console.log(sightEvent);
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
@@ -135,20 +158,17 @@ class SightEventsView extends Component {
           />
           <SightOpeningHours openingHours={sightEvent.openingHours} />
           <SightDescription description={sightEvent.description} />
-          {/*<Tickets tickets={tickets} />*/}
-          <SightLocation location={sightEvent.location} />
-          {email && phone
-            ? <SightContact contact={contact} />
-            : null
-          }
+          <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
+          <Location location={sightEvent.location} />
+          <ContactInformation fields={getContactProps(sightEvent)} />
         </Content>
         <FloatingButton
           onPress={() => this.openModal()}
-          price={this.getLowestTicketPrice([sightEvent])}
+          price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
           agreements={sightEvent.agreements}
-          entries={sightEvent.tickets || []}
+          entries={this.getTicketModalEntries(sightEvent.ticketPoolDefinitions)}
           onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
           onRequestClose={() => this.closeModal()}
           sight={{

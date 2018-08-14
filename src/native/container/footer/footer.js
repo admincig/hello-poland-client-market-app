@@ -1,7 +1,7 @@
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as configSelectors } from '../../../shared/redux/config';
-import { selectors as profileSelectors } from '../../../shared/redux/profile';
+import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import Footer from './component/footer';
 
 const mapStateToProps = state => ({

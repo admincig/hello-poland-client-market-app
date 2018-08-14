@@ -4,10 +4,10 @@ import cart, { name as cartName } from '../shared/redux/cart';
 import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
 import order, { name as orderName } from '../shared/redux/order';
-import sightEvents, { name as sightEventsName } from '@hello-poland/commons/lib/redux/sightEvents';
-import sights, { name as sightsName } from '@hello-poland/commons/lib/redux/sights';
+import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
+import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
 import tickets, { name as ticketsName } from '../shared/redux/tickets';
-import user, { name as userName } from '../shared/redux/profile';
+import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 
 const reducer = combineReducers({
   [cartName]: cart,
@@ -17,7 +17,13 @@ const reducer = combineReducers({
   [sightEventsName]: sightEvents(),
   [sightsName]: sights(),
   [ticketsName]: tickets,
-  [userName]: user,
+  [profileName]: profile(),
+  user: (state = { // deprecated. remove before publishing in production.
+    credentials: null,
+    error: null,
+    isAuthenticated: false,
+    profile: null,
+  }) => state,
   network,
 });
 

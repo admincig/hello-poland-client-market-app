@@ -51,17 +51,17 @@ const Score = ({ score }) => (
       source={ScoreStar}
       style={styles.icon}
     />
-    <Text style={styles.text}>{score}</Text>
+    <Text style={styles.text}>{score.toFixed(1)}</Text>
     <View style={styles.indent} />
   </View>
 );
 
 Score.propTypes = {
-  score: PropTypes.string,
+  score: PropTypes.number,
 };
 
 Score.defaultProps = {
-  score: '0,0',
+  score: 0.0,
 };
 
 export default Score;

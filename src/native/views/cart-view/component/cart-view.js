@@ -78,7 +78,7 @@ const ACTIONS = [
 class CartView extends Component {
   state = {
     orderModalVisible: false,
-    sight: null,
+    sightEvent: null,
     ticket: null,
     ticketModalVisible: false,
   };
@@ -110,9 +110,9 @@ class CartView extends Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    const { sight } = nextProps;
+    const { sightEvent } = nextProps;
 
-    this.setSightWithUpdatedEntries(sight);
+    this.setSightWithUpdatedEntries(sightEvent);
   }
 
   calculateTotalPrice = (tickets) => {
@@ -129,7 +129,7 @@ class CartView extends Component {
 
     if (type === modalType.TICKET) {
       stateAction = {
-        sight: null,
+        sightEvent: null,
         ticket: null,
       };
     }
@@ -137,6 +137,49 @@ class CartView extends Component {
     this.setState({
       [modalKey]: false,
       ...stateAction,
+    });
+  };
+
+  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
+    return ticketDefinitions.map((ticketDefinition) => {
+      const { id, name, price, quantity } = ticketDefinition;
+
+      return {
+        date,
+        id,
+        name,
+        price,
+        quantity,
+      };
+    });
+  };
+
+  getTicketModalEntries = (ticketPoolDefinitions) => {
+    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
+      return [];
+    }
+
+    if (ticketPoolDefinitions.length === 1) {
+      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
+      const date= ticketDefinitions[0].startDate;
+
+      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
+    }
+
+    return [];
+  };
+
+  getTicketDefinitionsFromPool = (ticketPoolDefinitions, ticket) => {
+    const ticketDefinitions = this.getTicketModalEntries(ticketPoolDefinitions);
+
+    return ticketDefinitions.map((element) => {
+      const ticketIndex = ticket.entries.findIndex((item) => item.id === element.id);
+
+      if (ticketIndex !== -1) {
+        return ticket.entries[ticketIndex];
+      }
+
+      return element;
     });
   };
 
@@ -160,9 +203,9 @@ class CartView extends Component {
         }
       },
       'updateSightEntries': () => {
-        const { fetchSight } = this.props;
+        const { fetchSightEvent } = this.props;
 
-        fetchSight(id);
+        fetchSightEvent(id);
 
         this.setState({
           ticket,
@@ -198,32 +241,24 @@ class CartView extends Component {
 
   setSightWithUpdatedEntries = (nextSight) => {
     const { ticket } = this.state;
-    let sight = null;
+    let sightEvent = null;
 
     if (ticket && nextSight && Object.keys(nextSight).length) {
-      sight = {
+      sightEvent = {
         ...nextSight,
       };
 
-      sight.tickets = sight.tickets.map((element) => {
-        const ticketIndex = ticket.entries.findIndex((item) => item.id === element.id);
-
-        if (ticketIndex !== -1) {
-          return ticket.entries[ticketIndex];
-        }
-
-        return element;
-      });
+      sightEvent.tickets = this.getTicketDefinitionsFromPool(sightEvent.ticketPoolDefinitions, ticket);
     }
 
     this.setState({
-      sight,
+      sightEvent,
     });
   };
 
   render() {
-    const { isConnected, recommended, tickets } = this.props;
-    const { sight, ticketModalVisible } = this.state;
+    const { recommended, tickets } = this.props;
+    const { sightEvent, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
     return (
@@ -262,8 +297,8 @@ class CartView extends Component {
               <CardSwipe
                 dataSource={recommended}
                 renderEmpty={() => <Text>Brak rekomendowanych atrakcji</Text>}
-                renderItem={(sight) => {
-                  return (<SightTile sight={sight} expanded />);
+                renderItem={(sightEvent) => {
+                  return (<SightTile sight={sightEvent} expanded />);
                 }}
               />
               :
@@ -276,16 +311,16 @@ class CartView extends Component {
           onPress={() => this.handlePaymentButtonPress()}
           text={i18n.button}
         />
-        {ticketModalVisible && sight && Object.keys(sight).length ?
+        {ticketModalVisible && sightEvent && Object.keys(sightEvent).length ?
           <TicketModal
-            agreements={sight.agreements}
-            entries={sight.tickets}
+            agreements={sightEvent.agreements}
+            entries={sightEvent.tickets}
             onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
             onRequestClose={() => this.closeModal(modalType.TICKET)}
             sight={{
-              city: sight.location ? sight.location.city : '',
-              id: sight.id,
-              name: sight.name,
+              city: sightEvent.location ? sightEvent.location.city : '',
+              id: sightEvent.id,
+              name: sightEvent.name,
             }}
             visible={ticketModalVisible}
           />
@@ -300,12 +335,12 @@ class CartView extends Component {
 CartView.propTypes = {
   deleteSightEntries: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func.isRequired,
-  fetchSight: PropTypes.func.isRequired,
+  fetchSightEvent: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
   orderViewConfig: PropTypes.shape({}).isRequired,
   setTitle: PropTypes.func.isRequired,
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
-  sight: PropTypes.shape({}),
+  sightEvent: PropTypes.shape({}),
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
@@ -313,7 +348,6 @@ CartView.propTypes = {
 
 CartView.defaultProps = {
   recommended: [],
-  sight: {},
 };
 
 export default CartView;

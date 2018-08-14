@@ -1,6 +1,6 @@
 import { createLogic } from 'redux-logic';
 
-export const name = 'user';
+export const name = 'profile';
 const prefix = `${name}/`;
 
 

@@ -2,10 +2,10 @@ import _cloneDeep from 'lodash/cloneDeep';
 import { logic as cartLogic } from '../shared/redux/cart';
 import { logic as configLogic } from '../shared/redux/config';
 import { logic as orderLogic } from '../shared/redux/order';
-import { logic as sightEventsLogic } from '@hello-poland/commons/lib/redux/sightEvents';
-import { logic as sightsLogic } from '@hello-poland/commons/lib/redux/sights';
+import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
+import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 import { logic as ticketsLogic } from '../shared/redux/tickets';
-import { logic as userLogic } from '../shared/redux/profile';
+import { logic as userLogic } from '@hello-poland/commons/redux/profile';
 
 import { parseLogic } from '../shared/services/redux-commons';
 

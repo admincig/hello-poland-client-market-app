@@ -147,6 +147,7 @@ class Picker extends Component {
 
   render() {
     const { entries } = this.props;
+    // debugger;
     const totalPrice = this.calculateTotalPrice(entries);
     const hasSelectedEntries = this.hasSelectedEntries(entries);
 

@@ -85,10 +85,17 @@ class TicketsView extends Component {
 
   mapEntriesToState = (entries) => {
     const result = entries.map((entry) => {
-      return entry.numbers.map((value) => ({
+      if (entry.numbers.length) {
+        return entry.numbers.map((value) => ({
+          name: entry.name,
+          value,
+        }));
+      }
+
+      return {
         name: entry.name,
-        value,
-      }));
+        value: '',
+      }
     });
 
     const mappedEntries = [].concat(...result);
@@ -129,13 +136,16 @@ class TicketsView extends Component {
             <CardSwipe
               dataSource={mappedEntries}
               onChange={(selectedItem) => this.handleCardChange(selectedItem)}
-              renderItem={(entry) => (
-                <TicketDetails
-                  barcode={this.getBarcodeByEntryValue(barcodes, entry.value)}
-                  entry={entry}
-                  ticket={ticket}
-                />
-              )}
+              renderItem={(entry) => {
+                console.log(entry);
+                return (
+                  <TicketDetails
+                    barcode={this.getBarcodeByEntryValue(barcodes, entry.value)}
+                    entry={entry}
+                    ticket={ticket}
+                  />
+                )
+              }}
             />
           </View>
         </Content>

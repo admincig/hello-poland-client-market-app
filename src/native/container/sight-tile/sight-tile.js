@@ -4,19 +4,19 @@ import { withRouter } from 'react-router-native';
 import { actions as cartActions } from '../../../shared/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import {
-  actions as sightsActions,
-  selectors as sightsSelectors,
-} from '@hello-poland/commons/lib/redux/sights';
+  actions as sightEventsActions,
+  selectors as sightEventsSelectors,
+} from '@hello-poland/commons/redux/sightEvents';
 import SightTile from './component/sight-tile';
 
 const mapStateToProps = state => ({
-  requestData: sightsSelectors.getSight(state),
+  requestData: sightEventsSelectors.getSightEvent(state),
   viewConfig: configSelectors.getViewByName(state, 'SightsView'),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    fetchSight: sightsActions.fetchItem,
+    fetchSightEvent: sightEventsActions.fetchItem,
     updateSightEntries: cartActions.updateSightEntries,
   }, dispatch),
 });

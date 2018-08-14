@@ -10,7 +10,7 @@ import {
 } from '../../../shared/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
-import { selectors as profileSelectors } from '../../../shared/redux/profile';
+import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import ViewComponent from './component/order-view';
 import Layout from '../../container/layout';
 
@@ -22,7 +22,7 @@ const mapStateToProps = state => ({
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
   orderHash: orderSelectors.getHash(state),
-  p24Config: configSelectors.getAppConfig(state).p24,
+  p24Config: configSelectors.getAppConfig(state).public.p24,
   ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
   user: profileSelectors.getProfile(state),
 });

@@ -48,7 +48,7 @@ LoginGoogle.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-  config: configSelectors.getAppConfig(state).google,
+  config: configSelectors.getAppConfig(state).public.google,
 });
 
 export default connect(mapStateToProps)(LoginGoogle);
