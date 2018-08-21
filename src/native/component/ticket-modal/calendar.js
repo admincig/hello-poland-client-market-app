@@ -78,7 +78,7 @@ export default class TicketSelectDate extends Component {
     const { onDaySelect } = this.props;
 
     if (onDaySelect) {
-      const date = moment(day.timestamp).format();
+      const date = moment(day.timestamp).format('YYYY-MM-DDTHH:mmZ');
       onDaySelect(date);
     }
   };
