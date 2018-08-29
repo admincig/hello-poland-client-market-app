@@ -300,7 +300,6 @@ class OrderView extends Component {
       totalSteps,
     } = this.state;
 
-    console.log('OrderView', this.props, this.state);
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >

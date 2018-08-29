@@ -31,7 +31,6 @@ if (!isProduction(manifest.releaseChannel)) {
   app.public.google.auth.webClientId = '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com';
 
   app.public.p24.transactionParams.crc = '611e97ebd30f7be3';
-  app.public.p24.transactionParams.urlStatus = `${host}/api/v1/market/orders/{hash}/ackPayment`;
 }
 
 export default {

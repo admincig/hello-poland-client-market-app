@@ -30,7 +30,6 @@ export default function configureStore(initialState) {
   const composeEnhancers = compose;
   const logicMiddleware = createLogicMiddleware(logic);
 
-  console.log(persistConfig, rootReducer);
   const persistedReducer = persistReducer(persistConfig, rootReducer);
 
   const store = createStore(persistedReducer, initialState, composeEnhancers(

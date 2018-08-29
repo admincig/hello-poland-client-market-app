@@ -18,91 +18,6 @@ class OrderPayment extends Component {
     this.handlePassagePayment();
   }
 
-  // getTotalPrice = (tickets) => tickets.reduce((acc, ticket) => {
-  //   const { entries } = ticket;
-  //
-  //   return acc + entries.reduce((acc, { price, quantity }) => acc + price * quantity, 0);
-  // }, 0);
-  //
-  // getParams = () => {
-  //   const {
-  //     cart,
-  //     hash,
-  //     order: {
-  //       details,
-  //     },
-  //     p24Config: {
-  //       transactionParams: transactionConfig,
-  //     },
-  //   } = this.props;
-  //
-  //   const transactionParams = this.getTransactionParams({
-  //     cart,
-  //     details,
-  //     hash,
-  //     p24Config: transactionConfig,
-  //   });
-  //
-  //   const passageCart = this.getPassageCart(cart, { hash, ...transactionConfig });
-  //
-  //   return {
-  //     isSandbox: true,
-  //     transactionParams: {
-  //       ...transactionParams,
-  //       passageCart,
-  //     },
-  //   };
-  // };
-  //
-  // getPassageCart = (cart, p24Config) => cart.reduce((acc, cartItem) => {
-  //   const { entries, id, name } = cartItem;
-  //   const { hash: sessionId } = p24Config;
-  //
-  //   const price = entries.reduce((acc, entry) => {
-  //     const { price, quantity } = entry;
-  //
-  //     return acc + price * quantity;
-  //   }, 0);
-  //
-  //   const passageCartItem = {
-  //     name,
-  //     description: `Hello Poland, ${sessionId}`,
-  //     number: id,
-  //     targetPosId: 71937,
-  //     targetAmount: price,
-  //     price,
-  //     quantity: 1,
-  //   };
-  //
-  //   return [
-  //     ...acc,
-  //     passageCartItem,
-  //   ];
-  // }, []);
-  //
-  // getTransactionParams = ({ cart, details, hash: sessionId, p24Config }) => {
-  //   const { city, email, firstName, lastName, phone } = details;
-  //
-  //   const amount = this.getTotalPrice(cart);
-  //
-  //   return {
-  //     ...p24Config,
-  //     sessionId,
-  //     address: '',
-  //     city: city || '',
-  //     email,
-  //     phone: phone || '',
-  //     amount,
-  //     client: `${firstName} ${lastName}`,
-  //     country: 'PL',
-  //     currency: 'PLN',
-  //     description: `Market App, ${sessionId}`,
-  //     zip: '',
-  //     language: 'pl',
-  //     urlStatus: p24Config.urlStatus.replace('{hash}', sessionId),
-  //   };
-  // };
-
   getParams = () => {
     const { p24Config, transaction } = this.props;
 
@@ -117,13 +32,11 @@ class OrderPayment extends Component {
   };
 
   handlePassagePayment = () => {
-    const { onStatusChange, transaction, p24Config } = this.props;
+    const { onStatusChange } = this.props;
     const params = this.getParams();
 
     P24LibModule.setCertificatePinningEnabled(true);
 
-    console.log('handlePassagePayment', transaction, params, p24Config);
-    console.log(JSON.stringify(params, null, 2));
     P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {
       let status = PAYMENT_STATUS.ERROR;
 
