@@ -1,18 +1,16 @@
 import axios from 'axios';
-import { compose } from 'redux';
 import cancellableRequest from '@fream/axios-commons/cancellableRequest';
-import withRedux from '@fream/axios-commons/utils/withRedux';
-import errorLogInterceptor from '@fream/axios-commons/interceptors/errorLogInterceptor';
 import errorInterceptor from '@fream/axios-commons/interceptors/errorInterceptor';
+import errorLogInterceptor from '@fream/axios-commons/interceptors/errorLogInterceptor';
+import requestLogInterceptor from '@fream/axios-commons/interceptors/requestLogInterceptor';
+import responseLogInterceptor from '@fream/axios-commons/interceptors/responseLogInterceptor';
 import JWTHTTPUnauthorizedInterceptor from '@fream/axios-commons/interceptors/JWTHTTPUnauthorizedInterceptor';
 import JWTInterceptor from '@fream/axios-commons/interceptors/JWTInterceptor';
-import responseLogInterceptor from '@fream/axios-commons/interceptors/responseLogInterceptor';
-import requestLogInterceptor from '@fream/axios-commons/interceptors/requestLogInterceptor';
-import { selectors as configSelectors } from '../redux/config';
 import {
   actions as profileActions,
   selectors as profileSelectors,
 } from '@hello-poland/commons/redux/profile';
+import config from '../../config/native.config';
 
 const requestInterceptors = [
   {
@@ -32,10 +30,7 @@ const responseInterceptors = [
   {
     redux: {
       actions: profileActions,
-      selectors: {
-        ...profileSelectors,
-        getAppConfig: configSelectors.getAppConfig,
-      },
+      selectors: profileSelectors,
     },
     reject: JWTHTTPUnauthorizedInterceptor,
     resolve: response => response,
@@ -52,9 +47,7 @@ const responseInterceptors = [
 
 export default function createHTTPClient(store) {
   const instance = axios.create();
-  const state = store.getState();
-  const appConfig = configSelectors.getAppConfig(state);
-  const { axios: axiosConfig } = appConfig.public;
+  const { axios: axiosConfig } = config.app.public;
 
   // Configure axios
   Object.entries(axiosConfig).forEach(([key, value]) => {
@@ -68,8 +61,10 @@ export default function createHTTPClient(store) {
   if (responseInterceptors.length) {
     responseInterceptors.forEach(({ redux, reject, resolve }) => {
       instance.interceptors.response.use(
-        compose(resolve, withRedux(store, redux)),
-        compose(reject, withRedux(store, redux)),
+        args => resolve({ ...args, store, redux }),
+        args => reject({
+          ...args, store, redux, axiosConfig,
+        }),
       );
     });
   }
@@ -77,8 +72,8 @@ export default function createHTTPClient(store) {
   if (requestInterceptors.length) {
     requestInterceptors.forEach(({ redux, reject, resolve }) => {
       instance.interceptors.request.use(
-        compose(resolve, withRedux(store, redux)),
-        compose(reject, withRedux(store, redux)),
+        args => resolve({ ...args, store, redux }),
+        args => reject({ ...args, store, redux }),
       );
     });
   }

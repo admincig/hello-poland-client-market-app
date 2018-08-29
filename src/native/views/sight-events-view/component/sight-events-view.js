@@ -23,10 +23,6 @@ class SightEventsView extends Component {
     modalVisible: false,
   };
 
-  componentWillMount() {
-    this.fetchSightEvent();
-  }
-
   componentWillUpdate(nextProps) {
     const { sightEvent } = nextProps;
 
@@ -35,17 +31,20 @@ class SightEventsView extends Component {
     }
   }
 
+  componentDidMount() {
+    this.fetchSightEventsItem();
+  }
+
   componentWillUnmount() {
     const { clearItem } = this.props;
 
     clearItem();
   }
 
-  fetchSightEvent = () => {
-    const { fetchItem, match } = this.props;
-    const { params } = match;
+  fetchSightEventsItem = () => {
+    const { params } = this.props.match;
 
-    fetchItem(params.id);
+    this.props.fetchItem({ id: params.id });
   };
 
   getLowestTicketPrice = (ticketPoolDefinitions) => {
