@@ -1,14 +1,13 @@
-import getISODay from 'date-fns/get_iso_day';
+import getISODay from 'date-fns/getISODay';
 import format from 'date-fns/format';
-import parse from 'date-fns/parse';
-import setHours from 'date-fns/set_hours';
-import setMilliseconds from 'date-fns/set_milliseconds';
-import setMinutes from 'date-fns/set_minutes';
-import setSeconds from 'date-fns/set_seconds';
-import isBefore from 'date-fns/is_before';
-import isEqual from 'date-fns/is_equal';
-import getHours from 'date-fns/get_hours';
-import getMinutes from 'date-fns/get_minutes';
+import setHours from 'date-fns/setHours';
+import setMilliseconds from 'date-fns/setMilliseconds';
+import setMinutes from 'date-fns/setMinutes';
+import setSeconds from 'date-fns/setSeconds';
+import isBefore from 'date-fns/isBefore';
+import isEqual from 'date-fns/isEqual';
+import getHours from 'date-fns/getHours';
+import getMinutes from 'date-fns/getMinutes';
 
 const frequencyTypeDefinition = {
   CUSTOM: 'CUSTOM',
@@ -20,7 +19,7 @@ const frequencyTypeDefinition = {
   YEARLY: 'YEARLY',
 };
 
-export const getFormattedDate = (date) => format(date, 'DD.MM.YYYY');
+export const getFormattedDate = (date) => format(date, 'dd.MM.YYYY');
 
 export const getFormattedEventTime = (startDate, endDate) => {
   const formattedStartTime = getFormattedTime(startDate);
@@ -131,7 +130,7 @@ export const getFormattedTime = date => format(date, 'HH:mm');
 export const hasDefinedEventTime = date => {
   const normalizedDate = normalizeDate(date);
 
-  return !isEqual(normalizedDate, parse(date));
+  return !isEqual(normalizedDate, date);
 };
 
 export const hasSameStartEndDate = (startDate, endDate) => {
