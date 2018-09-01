@@ -1,0 +1,62 @@
+{
+  "buttonLabel": {
+    "next": "Dalej",
+    "last": "Dodaj do koszyka"
+  },
+  "calendar": {
+    "monthNames": [
+      "Styczeń",
+      "Luty",
+      "Marzec",
+      "Kwiecień",
+      "Maj",
+      "Czerwiec",
+      "Lipiec",
+      "Sierpień",
+      "Wrzesień",
+      "Październik",
+      "Listopad",
+      "Grudzień"
+    ],
+    "monthNamesShort": [
+      "Sty",
+      "Lut",
+      "Mar",
+      "Kwi",
+      "Maj",
+      "Cze",
+      "Lip",
+      "Sie",
+      "Wrz",
+      "Paź",
+      "Lis",
+      "Gru"
+    ],
+    "dayNames": [
+      "Niedziela",
+      "Poniedziałek",
+      "Wtorek",
+      "Środa",
+      "Czwartek",
+      "Piątek",
+      "Sobota"
+    ],
+    "dayNamesShort": [
+      "Nie",
+      "Pon",
+      "Wto",
+      "Śro",
+      "Czw",
+      "Pią",
+      "Sob"
+    ]
+  },
+  "chceckAgreements": "Należy zaakceptować regulamin",
+  "selectTicket": "Należy wybrać bilet",
+  "title": {
+    "1": "Wybierz termin",
+    "2": "Wybierz rodzaj wejścia",
+    "3": "Wybierz bilety"
+  },
+  "totalPrice": "Suma"
+}

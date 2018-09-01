@@ -15,7 +15,8 @@ import Location from '../../../component/ViewSection/Location';
 import Tickets from '../../../component/ViewSection/Tickets';
 import getContactProps from '../../../component/ViewSection/utils/contact';
 import FloatingButton from './floating-button';
-import TicketModal from '../../../component/ticket-modal/ticket-modal';
+// import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/TicketModal';
 import { styles } from './styles';
 
 class SightEventsView extends Component {
@@ -143,6 +144,7 @@ class SightEventsView extends Component {
     const { modalVisible } = this.state;
     const { mainImage } = sightEvent;
 
+    console.log('SightEventsView', sightEvent.ticketPoolDefinitions);
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>
@@ -166,11 +168,11 @@ class SightEventsView extends Component {
           price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
-          agreements={sightEvent.agreements}
-          entries={this.getTicketModalEntries(sightEvent.ticketPoolDefinitions)}
-          onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-          onRequestClose={() => this.closeModal()}
-          sight={{
+          // agreements={sightEvent.agreements}
+          poolDefinitions={sightEvent.ticketPoolDefinitions}
+          onSubmit={(cartItem) => this.handleTicketModalActionButtonPress(cartItem)}
+          onClose={this.closeModal}
+          sightEvent={{
             city: sightEvent.location ? sightEvent.location.city : '',
             id: sightEvent.id,
             name: sightEvent.name,
