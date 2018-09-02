@@ -147,7 +147,6 @@ class OrderView extends Component {
 
     const { orderError } = this.state;
 
-    console.log(orderError);
     switch (step) {
       case 1:
         const { details } = order;

@@ -4,14 +4,14 @@ import { RefreshControl } from 'react-native';
 import { Content } from 'native-base';
 import ListHeader from './list-header';
 import ListItems from './list-items';
-import {styles} from "./styles.common";
+import { styles } from './styles.common';
 
 class SightsList extends Component {
   state = {
     isReady: false
   };
 
-  componentWillMount() {
+  componentDidMount() {
     this.fetchSightsList();
     this.setHeaderTitle('');
   }

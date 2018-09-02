@@ -12,7 +12,6 @@ class OrderSummary extends Component {
 
   render() {
     const { error } = this.props;
-    console.log(error)
 
     if (error.status) {
       return <OrderError error={error}/>;

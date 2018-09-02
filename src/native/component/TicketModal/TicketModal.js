@@ -88,7 +88,7 @@ class TicketModal extends Component {
                 <DetailsView
                   date={date ? format(date, 'dd.MM.YYYY HH:mm') : null}
                   location={`${sightEvent.name}, ${sightEvent.city}`}
-                  title={i18n.title[activeStep] + ' ' + activeStep}
+                  title={i18n.title[activeStep]}
                 />
                 {activeStep === 0
                   ? <ErrorView message={i18n.errorMessage}/>
