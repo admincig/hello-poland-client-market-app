@@ -7,15 +7,15 @@ import theme from '../../services/native-base-theme/variables/platform';
 
 const classes = StyleSheet.create({
   card: {
-    backgroundColor: theme.backgroundColor,
+    backgroundColor: theme.cardDefaultBg,
     borderRadius: 0,
     borderTopWidth: 0,
     marginTop: 0,
     marginRight: 0,
     marginBottom: 0,
     marginLeft: 0,
-    paddingLeft: theme.padding,
-    paddingRight: theme.padding,
+    paddingLeft: 24,
+    paddingRight: 24,
   },
   icon: {
     marginRight: 10,
@@ -29,19 +29,20 @@ const classes = StyleSheet.create({
     color: theme.secondaryColor,
   },
   textWrapper: {
+    flex: 1,
     flexWrap: 'wrap',
   },
   spacer: {
     height: 43,
   },
   title: {
-    color: theme.primaryColor,
-    fontFamily: theme.secondaryFont,
+    color: theme.brandPrimary,
+    fontFamily: theme.fontPalanquinSemibold,
     fontSize: 32,
   },
 });
 
-const TicketModalDetails = ({
+const DetailsView = ({
   date, location, title,
 }) => {
   const details = [
@@ -78,8 +79,10 @@ const TicketModalDetails = ({
   );
 };
 
-TicketModalDetails.propTypes = {
+DetailsView.propTypes = {
   date: PropTypes.string,
   location: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
 };
+
+export default DetailsView;

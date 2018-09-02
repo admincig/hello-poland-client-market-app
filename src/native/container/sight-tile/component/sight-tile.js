@@ -60,8 +60,8 @@ class SightTile extends Component {
   };
 
   getImageURI = (image) => {
-    if (image && (image.vga || image.original)) {
-      return image.vga || image.original;
+    if (image && (image.qvq || image.original)) {
+      return image.qvg || image.original;
     }
 
     return null

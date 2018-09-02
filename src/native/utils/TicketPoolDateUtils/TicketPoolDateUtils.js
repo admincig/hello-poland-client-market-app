@@ -24,7 +24,7 @@ class TicketPoolDateUtils {
 
   getData = () => this.data;
 
-  getDates = () => this.parse('getDatesFromSingleEvents');
+  getEventsDates = () => this.parse('getDatesFromSingleEvents');
 
   setData = (data) => {
     this.checkPropTypes({ data });

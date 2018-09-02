@@ -168,11 +168,11 @@ class SightEventsView extends Component {
           price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
-          // agreements={sightEvent.agreements}
           poolDefinitions={sightEvent.ticketPoolDefinitions}
-          onSubmit={(cartItem) => this.handleTicketModalActionButtonPress(cartItem)}
+          onSubmit={this.handleTicketModalActionButtonPress}
           onClose={this.closeModal}
           sightEvent={{
+            agreements: sightEvent.agreements || [],
             city: sightEvent.location ? sightEvent.location.city : '',
             id: sightEvent.id,
             name: sightEvent.name,

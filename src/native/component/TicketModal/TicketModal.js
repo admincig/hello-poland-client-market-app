@@ -1,66 +1,136 @@
-import React from 'react';
+import React, {Component} from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
+import format from 'date-fns/format';
 import theme from '../../services/native-base-theme/variables/platform';
 import BackButton from '../../container/back-button/back-button';
 import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index'
+import HumongousButton from '../humongous-button';
 import TicketModalController from './TicketModalController';
-import i18n from '../ticket-modal/i18n/pl';
-import Details from "../ticket-modal/details";
-import Agreements from "../ticket-modal/agreements";
-import ValidationMessage from "../validation-message";
+import AgreementsView from './AgreementsView';
+import CalendarView from './CalendarView';
+import DetailsView from './DetailsView';
+import EntryPickerView from './EntryPickerView';
+import ErrorView from './ErrorView';
+import i18n from './i18n/pl';
 
 const classes = StyleSheet.create({
   container: {
-    backgroundColor: theme.backgroundColor,
+    backgroundColor: '#fcfcfc',
   },
   content: {
     paddingBottom: 74,
   },
+  contentFlexed: {
+    flex: 1,
+  },
   header: {
-    backgroundColor: theme.secondaryColor,
+    backgroundColor: theme.cardDefaultBg,
   },
 });
 
-const TicketModal = ({
-  poolDefinitions, sightEvent, onClose, onSubmit, ...props
-}) => (
-  <TicketModalController
-    poolDefinitions={poolDefinitions}
-    sightEvent={sightEvent}
-    onSubmit={onSubmit}
-  >
-    {({
-        activeStep, date, ticketsQty, totalPrice, totalTicketsQty, checkedAgreements,
-        handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
-        handleAgreementChange,
-      }) => (
-        <ModalContainer
-          style={classes.container}
-          {...props}
-          onRequestClose={onClose}
-        >
-          <ModalHeader
-            leftComponent={activeStep !== 1
-              ? <BackButton onPress={handlePrevButtonClick} />
-              : null
-            }
-            noBorder
-            noShadow
-            onClosePress={onClose}
-            style={classes.header}
-          />
-          <ModalContent style={classes.content} >
-            <Details
-              date={date}
-              location={`${sightEvent.name}, ${sightEvent.city}`}
-              title={i18n.title[activeStep]}
-            />
-          </ModalContent>
-      </ModalContainer>
-    )}
-  </TicketModalController>
-);
+class TicketModal extends Component {
+  state = {
+    activeMonth: (new Date()).getMonth(),
+  };
+
+  getAvailableDatesAsMarkedDates = (activeMonth, availableDates) => {
+    const d = availableDates.reduce((acc, date) => {
+      return {
+        ...acc,
+        [date]: {
+          disabled: false,
+        },
+      };
+    }, {});
+
+    console.log('getAvailableDatesAsMarkedDates', availableDates, d);
+    return d;
+  };
+
+  render() {
+    const {
+      poolDefinitions, sightEvent, onClose, onSubmit, ...props
+    } = this.props;
+    const { activeMonth } = this.state;
+
+    return (
+      <TicketModalController
+        poolDefinitions={poolDefinitions}
+        sightEvent={sightEvent}
+        onSubmit={onSubmit}
+      >
+        {({
+            activeStep, checkedAgreements, date, isNextButtonActive, isPrevButtonActive,
+            totalPrice, totalTicketsQty, poolId,
+            getEntriesByPropName, getTicketDefinitions, handleAgreementChange, handleDateChange,
+            handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
+          }) => {
+          const entriesQty = getEntriesByPropName('quantity');
+
+          return (
+            <ModalContainer
+              style={classes.container}
+              {...props}
+              onRequestClose={onClose}
+            >
+              <ModalHeader
+                leftComponent={isPrevButtonActive
+                  ? <BackButton onPress={handlePrevButtonClick}/>
+                  : null
+                }
+                noBorder
+                noShadow
+                onClosePress={onClose}
+                style={classes.header}
+              />
+              <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
+                <DetailsView
+                  date={date ? format(date, 'dd.MM.YYYY HH:mm') : null}
+                  location={`${sightEvent.name}, ${sightEvent.city}`}
+                  title={i18n.title[activeStep] + ' ' + activeStep}
+                />
+                {activeStep === 0
+                  ? <ErrorView message={i18n.errorMessage}/>
+                  : null
+                }
+                {activeStep === 1
+                  ? <CalendarView
+                      markedDates={this.getAvailableDatesAsMarkedDates(activeMonth, availableDates)}
+                      onDayPress={(event) => console.log('day pressed', event)}
+                      onMonthChange={(event) => console.log('month changed', event)}
+                    />
+                  : null
+                }
+                {activeStep === 3
+                  ? <EntryPickerView
+                      entriesQty={entriesQty}
+                      onTicketsQtyChange={
+                        ({ id, value }) => handleEntryChange(id, { quantity: value })
+                      }
+                      entries={getTicketDefinitions(poolId)}
+                      totalPrice={totalPrice}
+                      totalTicketsQty={totalTicketsQty}
+                    />
+                  : null
+                }
+                {activeStep === 3
+                  ? <AgreementsView />
+                  : null
+                }
+              </ModalContent>
+              <HumongousButton
+                disabled={!isNextButtonActive}
+                float
+                onPress={handleNextButtonClick}
+                text={activeStep === 3 ? i18n.buttonLabel.last : i18n.buttonLabel.next}
+              />
+            </ModalContainer>
+        )}}
+      </TicketModalController>
+    );
+  }
+}
 
 TicketModal.propTypes = {
   poolDefinitions: PropTypes.arrayOf(PropTypes.shape({
