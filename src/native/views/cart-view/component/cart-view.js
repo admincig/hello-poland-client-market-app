@@ -5,7 +5,7 @@ import { Container, Content, Text } from 'native-base';
 import TicketCard from '../../../component/ticket-card/ticket-card';
 import SightTile from '../../../container/sight-tile/sight-tile';
 import CardSwipe from '../../../component/card-swipe';
-import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/TicketModal/TicketModal';
 import HumongousButton from "../../../component/humongous-button";
 import { priceToString } from '../../../../shared/utils/price';
 import i18n from '../i18n/pl';
@@ -205,7 +205,7 @@ class CartView extends Component {
       'updateSightEntries': () => {
         const { fetchSightEvent } = this.props;
 
-        fetchSightEvent(id);
+        fetchSightEvent({ id });
 
         this.setState({
           ticket,
@@ -223,6 +223,7 @@ class CartView extends Component {
     const { ticket } = this.state;
 
     updateSightEntries(ticket, sightEntry);
+    this.closeModal(modalType.TICKET)
   };
 
   openModal = (type) => {
@@ -313,11 +314,11 @@ class CartView extends Component {
         />
         {ticketModalVisible && sightEvent && Object.keys(sightEvent).length ?
           <TicketModal
-            agreements={sightEvent.agreements}
-            entries={sightEvent.tickets}
-            onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-            onRequestClose={() => this.closeModal(modalType.TICKET)}
-            sight={{
+            poolDefinitions={sightEvent.ticketPoolDefinitions}
+            onSubmit={this.handleTicketModalActionButtonPress}
+            onClose={() => this.closeModal(modalType.TICKET)}
+            sightEvent={{
+              agreements: sightEvent.agreements || [],
               city: sightEvent.location ? sightEvent.location.city : '',
               id: sightEvent.id,
               name: sightEvent.name,
