@@ -17,7 +17,7 @@ class TicketModalController extends Component {
 
     this.state = {
       activeStep: this.getInitialActiveStep(),
-      availableDates: this.poolUtils.getEventsDates(),
+      // availableDates: this.poolUtils.getEventsDates(),
       poolId: this.getInitialPoolId(),
       date: this.getInitialDate(), // "YYYY-MM-dd'T'HH:mmZ"
       entries: {}, // [entryId]: { [propName]: * }

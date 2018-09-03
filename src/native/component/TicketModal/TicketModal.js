@@ -96,7 +96,7 @@ class TicketModal extends Component {
                 }
                 {activeStep === 1
                   ? <CalendarView
-                      markedDates={this.getAvailableDatesAsMarkedDates(activeMonth, availableDates)}
+                      // markedDates={this.getAvailableDatesAsMarkedDates(activeMonth, availableDates)}
                       onDayPress={(event) => console.log('day pressed', event)}
                       onMonthChange={(event) => console.log('month changed', event)}
                     />
