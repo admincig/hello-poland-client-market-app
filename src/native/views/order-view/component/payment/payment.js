@@ -22,17 +22,16 @@ class OrderPayment extends Component {
   getParams = () => {
     const { p24Config, transaction } = this.props;
 
-    const passageCart = transaction.transactionParams.passageCart.map((item, index) => ({
-      ...item,
-      number: index + 1,
-    }));
+    // const passageCart = transaction.transactionParams.passageCart.map((item, index) => ({
+    //   ...item,
+    //   number: index + 1,
+    // }));
 
     return {
       ...transaction,
       transactionParams: {
         ...transaction.transactionParams,
         ...p24Config.transactionParams,
-        passageCart,
         sign: undefined,
         country: 'pl',
       },

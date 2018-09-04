@@ -259,7 +259,7 @@ class CartView extends Component {
 
   render() {
     const { recommended, tickets } = this.props;
-    const { sightEvent, ticketModalVisible } = this.state;
+    const { sightEvent, ticket, ticketModalVisible } = this.state;
     const totalPrice = this.calculateTotalPrice(tickets);
 
     return (
@@ -314,6 +314,7 @@ class CartView extends Component {
         />
         {ticketModalVisible && sightEvent && Object.keys(sightEvent).length ?
           <TicketModal
+            cartItem={ticket}
             poolDefinitions={sightEvent.ticketPoolDefinitions}
             onSubmit={this.handleTicketModalActionButtonPress}
             onClose={() => this.closeModal(modalType.TICKET)}

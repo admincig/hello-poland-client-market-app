@@ -50,12 +50,13 @@ class TicketModal extends Component {
 
   render() {
     const {
-      poolDefinitions, sightEvent, onClose, onSubmit, ...props
+      cartItem, poolDefinitions, sightEvent, onClose, onSubmit, ...props
     } = this.props;
     const { activeMonth } = this.state;
 
     return (
       <TicketModalController
+        cartItem={cartItem}
         poolDefinitions={poolDefinitions}
         sightEvent={sightEvent}
         onSubmit={onSubmit}
@@ -133,6 +134,7 @@ class TicketModal extends Component {
 }
 
 TicketModal.propTypes = {
+  cartItem: PropTypes.shape({}),
   poolDefinitions: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
@@ -151,6 +153,7 @@ TicketModal.propTypes = {
 };
 
 TicketModal.defaultProps = {
+  cartItem: null,
   onSubmit: null,
 };
 

@@ -20,7 +20,7 @@ class TicketModalController extends Component {
       // availableDates: this.poolUtils.getEventsDates(),
       poolId: this.getInitialPoolId(),
       date: this.getInitialDate(), // "YYYY-MM-dd'T'HH:mmZ"
-      entries: {}, // [entryId]: { [propName]: * }
+      entries: this.getInitialEntries(props.cartItem), // [entryId]: { [propName]: * }
       checkedAgreements: {}, // [agreementId]: checked<Boolean>
     };
   }
@@ -54,6 +54,26 @@ class TicketModalController extends Component {
     }
 
     return null;
+  };
+
+  getInitialEntries = (cartItem) => {
+    if (cartItem && cartItem.entries) {
+      return cartItem.entries.reduce((acc, entry) => {
+        const nextValue = {...acc};
+
+        if (!nextValue[entry.id]) {
+          nextValue[entry.id] = {};
+        }
+
+        if (entry.quantity) {
+          nextValue[entry.id].quantity = entry.quantity;
+        }
+
+        return nextValue;
+      }, {});
+    }
+
+    return {};
   };
 
   getInitialPoolId = () => {
@@ -297,6 +317,7 @@ class TicketModalController extends Component {
 }
 
 TicketModalController.propTypes = {
+  cartItem: PropTypes.shape({}),
   children: PropTypes.func.isRequired,
   poolDefinitions: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number.isRequired,
@@ -320,6 +341,7 @@ TicketModalController.propTypes = {
 };
 
 TicketModalController.defaultProps = {
+  cartItem: null,
   steps: 3,
 };
 
