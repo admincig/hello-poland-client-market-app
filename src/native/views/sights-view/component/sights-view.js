@@ -16,7 +16,7 @@ import { styles } from './styles';
 
 class SightView extends Component {
   componentWillMount() {
-    this.fetchSight();
+    this.fetchSightsItem();
   }
 
   componentWillUpdate(nextProps) {
@@ -33,11 +33,10 @@ class SightView extends Component {
     clearItem();
   }
 
-  fetchSight = () => {
-    const { fetchItem, match } = this.props;
-    const { params } = match;
+  fetchSightsItem = () => {
+    const { params } = this.props.match;
 
-    fetchItem(params.id);
+    this.props.fetchItem({ id: params.id });
   };
 
   shouldComponentRender = (props) => {

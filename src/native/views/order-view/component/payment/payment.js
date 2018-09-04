@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import P24LibModule from '../../../../services/p24lib';
 import Loader from '../../../../component/loader/loader';
 import { PAYMENT_STATUS } from '../enums';
+import index from "../../../index";
 
 const styles = StyleSheet.create({
   content: {
@@ -18,88 +19,23 @@ class OrderPayment extends Component {
     this.handlePassagePayment();
   }
 
-  getTotalPrice = (tickets) => tickets.reduce((acc, ticket) => {
-    const { entries } = ticket;
-
-    return acc + entries.reduce((acc, { price, quantity }) => acc + price * quantity, 0);
-  }, 0);
-
   getParams = () => {
-    const {
-      cart,
-      hash,
-      order: {
-        details,
-      },
-      p24Config: {
-        transactionParams: transactionConfig,
-      },
-    } = this.props;
+    const { p24Config, transaction } = this.props;
 
-    const transactionParams = this.getTransactionParams({
-      cart,
-      details,
-      hash,
-      p24Config: transactionConfig,
-    });
-
-    const passageCart = this.getPassageCart(cart, { hash, ...transactionConfig });
+    const passageCart = transaction.transactionParams.passageCart.map((item, index) => ({
+      ...item,
+      number: index + 1,
+    }));
 
     return {
-      isSandbox: true,
+      ...transaction,
       transactionParams: {
-        ...transactionParams,
+        ...transaction.transactionParams,
+        ...p24Config.transactionParams,
         passageCart,
+        sign: undefined,
+        country: 'pl',
       },
-    };
-  };
-
-  getPassageCart = (cart, p24Config) => cart.reduce((acc, cartItem) => {
-    const { entries, id, name } = cartItem;
-    const { hash: sessionId } = p24Config;
-
-    const price = entries.reduce((acc, entry) => {
-      const { price, quantity } = entry;
-
-      return acc + price * quantity;
-    }, 0);
-
-    const passageCartItem = {
-      name,
-      description: `Hello Poland, ${sessionId}`,
-      number: id,
-      targetPosId: 71937,
-      targetAmount: price,
-      price,
-      quantity: 1,
-    };
-
-    return [
-      ...acc,
-      passageCartItem,
-    ];
-  }, []);
-
-  getTransactionParams = ({ cart, details, hash: sessionId, p24Config }) => {
-    const { city, email, firstName, lastName, phone } = details;
-
-    const amount = this.getTotalPrice(cart);
-
-    return {
-      ...p24Config,
-      sessionId,
-      address: '',
-      city: city || '',
-      email,
-      phone: phone || '',
-      amount,
-      client: `${firstName} ${lastName}`,
-      country: 'PL',
-      currency: 'PLN',
-      description: `Market App, ${sessionId}`,
-      zip: '',
-      language: 'pl',
-      urlStatus: p24Config.urlStatus.replace('{hash}', sessionId),
     };
   };
 
@@ -129,7 +65,7 @@ class OrderPayment extends Component {
 
 OrderPayment.propTypes = {
   cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
-  hash: PropTypes.string.isRequired,
+  transaction: PropTypes.shape({}).isRequired,
   onStatusChange: PropTypes.func,
   p24Config: PropTypes.shape({}).isRequired,
 };

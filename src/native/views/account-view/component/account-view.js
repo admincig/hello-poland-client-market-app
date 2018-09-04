@@ -60,7 +60,7 @@ class AccountView extends Component {
   render() {
     const { user } = this.props;
 
-    if (!user) {
+    if (!user || !Object.keys(user).length) {
       return <Loader />
     }
 

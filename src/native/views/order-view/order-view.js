@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import {
   actions as orderActions,
   selectors as orderSelectors,
-} from '../../../shared/redux/order';
+} from '@hello-poland/commons/redux/order';
 import {
   actions as cartActions,
   selectors as cartSelectors
@@ -21,7 +21,7 @@ const mapStateToProps = state => ({
   isAuthenticated: profileSelectors.isAuthenticated(state),
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
-  orderHash: orderSelectors.getHash(state),
+  transaction: orderSelectors.getTransaction(state),
   p24Config: configSelectors.getAppConfig(state).public.p24,
   ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
   user: profileSelectors.getProfile(state),
@@ -30,7 +30,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     clearOrder: orderActions.clearOrder,
-    clearHash: orderActions.clearHash,
+    clearTransaction: orderActions.clearTransaction,
     clearSightEntries: cartActions.clearSightEntries,
     sendOrder: orderActions.sendOrder,
     sendOrderCancel: orderActions.sendOrderCancel,

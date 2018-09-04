@@ -12,12 +12,12 @@ class SightsList extends Component {
   };
 
   componentWillMount() {
-    this.fetchItems();
+    this.fetchSightsList();
     this.setHeaderTitle('');
   }
 
-  fetchItems = () => {
-    this.props.fetchList();
+  fetchSightsList = (...args) => {
+    this.props.fetchList(...args);
   };
 
   setHeaderTitle = (title) => {
@@ -29,7 +29,6 @@ class SightsList extends Component {
   render() {
     const {
       clearSearchResults,
-      fetchList,
       fetchSearchResults,
       sights,
     } = this.props;
@@ -40,7 +39,7 @@ class SightsList extends Component {
         refreshControl={(
           <RefreshControl
             refreshing={false}
-            onRefresh={this.fetchItems}
+            onRefresh={this.fetchSightsList}
           />
         )}
       >
@@ -49,7 +48,7 @@ class SightsList extends Component {
           fetchHandler={fetchSearchResults}
         />
         <ListItems
-          fetchList={fetchList}
+          fetchList={this.fetchSightsList}
           items={sights || []}
         />
       </Content>

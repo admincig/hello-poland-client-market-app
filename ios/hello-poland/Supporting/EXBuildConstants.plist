@@ -14,6 +14,6 @@
 	<key>STANDALONE_CONTEXT_TYPE</key>
 	<string>user</string>
 	<key>developmentUrl</key>
-	<string>expffad7589058343c1bf72a79HOfa95cf8b0://localhost:80</string>
+	<string>expffad7589058343c1bf72a79HOfa95cf8b0://10.0.1.40:19000</string>
 </dict>
 </plist>

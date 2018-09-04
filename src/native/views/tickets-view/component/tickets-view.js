@@ -137,7 +137,6 @@ class TicketsView extends Component {
               dataSource={mappedEntries}
               onChange={(selectedItem) => this.handleCardChange(selectedItem)}
               renderItem={(entry) => {
-                console.log(entry);
                 return (
                   <TicketDetails
                     barcode={this.getBarcodeByEntryValue(barcodes, entry.value)}

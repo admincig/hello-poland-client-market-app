@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import { Container, Content } from 'native-base';
+import isEqual from 'lodash/isEqual';
 import HumongousButton from '../../../component/humongous-button';
 import OrderAvailability from './availability/availability';
 import OrderDetails from './details/details';
@@ -61,16 +62,16 @@ class OrderView extends Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    const { orderHash } = this.props;
+    const { transaction } = this.props;
     const {
       orderError,
-      orderHash: nextOrderHash
+      transaction: nextTransaction
     } = nextProps;
     const { step } = this.state;
 
-    if (!orderHash && nextOrderHash) {
+    if (!Object.keys(transaction).length && Object.keys(nextTransaction).length) {
       this.setStep(step + 1);
-    } else if (!orderHash && orderError) {
+    } else if (!Object.keys(transaction).length && orderError) {
       this.setStep(step + 2);
     }
 
@@ -86,14 +87,14 @@ class OrderView extends Component {
   }
 
   clearStore = () => {
-    const { clearHash, clearOrder, clearSightEntries } = this.props;
+    const { clearTransaction, clearOrder, clearSightEntries } = this.props;
     const { orderStatus } = this.state;
 
     if (orderStatus === PAYMENT_STATUS.SUCCESS) {
       clearOrder();
       clearSightEntries();
     } else {
-      clearHash();
+      clearTransaction();
     }
   };
 
@@ -139,13 +140,14 @@ class OrderView extends Component {
       cart,
       isAuthenticated,
       order,
-      orderHash,
+      transaction,
       p24Config,
       sendOrder,
     } = this.props;
 
     const { orderError } = this.state;
 
+    console.log(orderError);
     switch (step) {
       case 1:
         const { details } = order;
@@ -176,7 +178,7 @@ class OrderView extends Component {
         Component = (
           <OrderPayment
             cart={cart}
-            hash={orderHash}
+            transaction={transaction}
             onStatusChange={this.handlePaymentStatusChange}
             order={order}
             p24Config={p24Config}
@@ -326,7 +328,7 @@ OrderView.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   order: PropTypes.shape({}).isRequired,
   orderError: PropTypes.shape({}),
-  orderHash: PropTypes.string,
+  transaction: PropTypes.shape({}),
   p24Config: PropTypes.shape({}).isRequired,
   sendOrder: PropTypes.func.isRequired,
   sendOrderCancel: PropTypes.func.isRequired,
@@ -339,7 +341,7 @@ OrderView.propTypes = {
 
 OrderView.defaultProps = {
   orderError: {},
-  orderHash: '',
+  transaction: null,
   user: {},
 };
 
