@@ -120,7 +120,7 @@ class TicketModalController extends Component {
 
       let total = 0;
 
-      if (quantity) {
+      if (entry && entry.price && quantity) {
         total = entry.price * quantity;
       }
 
