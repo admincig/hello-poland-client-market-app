@@ -39,7 +39,7 @@ class OrderView extends Component {
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
-          <Text>Tu będą newsy...</Text>
+          <Text>Tu będą inspiracje...</Text>
         </Content>
       </Container>
     );

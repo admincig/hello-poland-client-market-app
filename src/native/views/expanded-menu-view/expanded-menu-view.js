@@ -12,6 +12,12 @@ import { actions as headerActions } from '../../container/header/redux/header';
 
 const menuItems = [
   {
+    component: 'WallView',
+    props: {
+      label: 'Inspiracje'
+    },
+  },
+  {
     component: 'SightsList',
     props: {
       label: 'Atrakcje',
@@ -21,11 +27,6 @@ const menuItems = [
     component: 'SightEventsList',
     props: {
       label: 'Wydarzenia'
-    },
-  },
-  {
-    props: {
-      label: 'Inspiracje'
     },
   },
   {
@@ -55,14 +56,9 @@ const styles = StyleSheet.create({
 
 class ExpandedMenuView extends Component {
   componentDidMount() {
-    const { history, setTitle } = this.props;
-    const { index, length, goBack } = history;
+    const { setTitle } = this.props;
 
-    if (length - index !== 1) {
-      goBack();
-    } else {
-      setTitle('Menu');
-    }
+    setTitle('Menu');
   }
 
   handleItemPress = (component) => {
