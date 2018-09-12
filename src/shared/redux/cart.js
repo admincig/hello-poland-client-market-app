@@ -1,7 +1,7 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
-import { types as orderTypes } from './order';
-import { types as userTypes } from './profile'
+import { types as orderTypes } from '@hello-poland/commons/redux/order';
+import { types as userTypes } from '@hello-poland/commons/redux/profile'
 import ticketsCommons from './commons/tickets.commons';
 
 export const name = 'cart';
