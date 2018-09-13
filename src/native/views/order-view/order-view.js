@@ -7,7 +7,7 @@ import {
 import {
   actions as cartActions,
   selectors as cartSelectors
-} from '../../../shared/redux/cart';
+} from '@hello-poland/commons/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';

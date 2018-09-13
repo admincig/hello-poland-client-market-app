@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux';
 import { reducer as network } from 'react-native-offline';
-import cart, { name as cartName } from '../shared/redux/cart';
+import cart, { name as cartName } from '@hello-poland/commons/redux/cart';
 import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
 import order, { name as orderName } from '@hello-poland/commons/redux/order';
@@ -10,7 +10,7 @@ import tickets, { name as ticketsName } from '../shared/redux/tickets';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 
 const reducer = combineReducers({
-  [cartName]: cart,
+  [cartName]: cart(),
   [configName]: config,
   [headerName]: header,
   [orderName]: order(),

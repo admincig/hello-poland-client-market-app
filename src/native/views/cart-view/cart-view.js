@@ -6,7 +6,7 @@ import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as cartActions,
   selectors as cartSelectors,
-} from '../../../shared/redux/cart';
+} from '@hello-poland/commons/redux/cart';
 import {
   actions as sightEventsActions,
   selectors as sightEventssSelectors
@@ -20,7 +20,6 @@ const mapStateToProps = state => ({
   isConnected: state.network.isConnected,
   recommended: sightEventssSelectors.getSightEvents(state),
   sightEvent: sightEventssSelectors.getSightEvent(state),
-  ticketEntries: cartSelectors.getTicketEntries(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
 });
 

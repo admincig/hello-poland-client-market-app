@@ -12,7 +12,7 @@ export default {
         'tickets',
         'profile',
       ],
-      version: 11,
+      version: 12,
     },
     p24: {
       transactionParams: {
