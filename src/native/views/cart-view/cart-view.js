@@ -25,7 +25,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    deleteSightEntries: cartActions.deleteSightEntries,
+    deleteCartItem: cartActions.cartItemDelete,
     fetchRecommended: sightEventsActions.fetchList,
     fetchSightEvent: sightEventsActions.fetchItem,
     setTitle: headerActions.setTitle,

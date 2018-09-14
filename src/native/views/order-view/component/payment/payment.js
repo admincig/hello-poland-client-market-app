@@ -57,7 +57,6 @@ class OrderPayment extends Component {
 }
 
 OrderPayment.propTypes = {
-  cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   transaction: PropTypes.shape({}).isRequired,
   onStatusChange: PropTypes.func,
   p24Config: PropTypes.shape({}).isRequired,

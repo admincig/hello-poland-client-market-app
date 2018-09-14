@@ -108,7 +108,7 @@ class SightEventsView extends Component {
   handleTicketModalActionButtonPress = (sightEntry) => {
     const { addSightEntries, cartViewConfig, history } = this.props;
 
-    addSightEntries(sightEntry);
+    // addSightEntries(sightEntry);
     history.push(cartViewConfig.path);
   };
 
@@ -168,15 +168,9 @@ class SightEventsView extends Component {
           price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
-          poolDefinitions={sightEvent.ticketPoolDefinitions}
           onSubmit={this.handleTicketModalActionButtonPress}
           onClose={this.closeModal}
-          sightEvent={{
-            agreements: sightEvent.agreements || [],
-            city: sightEvent.location ? sightEvent.location.city : '',
-            id: sightEvent.id,
-            name: sightEvent.name,
-          }}
+          sightEventId={sightEvent.id}
           visible={modalVisible}
         />
       </Container>

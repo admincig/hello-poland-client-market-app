@@ -191,18 +191,18 @@ class CartView extends Component {
 
   handleTicketCardActionPress = (action, ticket) => {
     const { type } = action;
-    const { entries, id } = ticket;
-    const methodName = `${type.toLowerCase()}SightEntries`;
+    const { cartItemId } = ticket;
+    const methodName = `${type.toLowerCase()}CartItem`;
 
     const actions = {
-      'deleteSightEntries': () => {
+      'deleteCartItem': () => {
         const storeHandlerMethod = this.props[methodName];
 
         if (storeHandlerMethod) {
-          storeHandlerMethod(id, entries);
+          storeHandlerMethod(cartItemId);
         }
       },
-      'updateSightEntries': () => {
+      'updateCartItem': () => {
         const { fetchSightEvent } = this.props;
 
         fetchSightEvent({ id });
@@ -318,12 +318,7 @@ class CartView extends Component {
             poolDefinitions={sightEvent.ticketPoolDefinitions}
             onSubmit={this.handleTicketModalActionButtonPress}
             onClose={() => this.closeModal(modalType.TICKET)}
-            sightEvent={{
-              agreements: sightEvent.agreements || [],
-              city: sightEvent.location ? sightEvent.location.city : '',
-              id: sightEvent.id,
-              name: sightEvent.name,
-            }}
+            sightEvent={sightEvent}
             visible={ticketModalVisible}
           />
           :
@@ -335,7 +330,7 @@ class CartView extends Component {
 }
 
 CartView.propTypes = {
-  deleteSightEntries: PropTypes.func.isRequired,
+  deleteCartItem: PropTypes.func.isRequired,
   fetchRecommended: PropTypes.func.isRequired,
   fetchSightEvent: PropTypes.func.isRequired,
   isConnected: PropTypes.bool,
@@ -344,7 +339,6 @@ CartView.propTypes = {
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   sightEvent: PropTypes.shape({}),
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
-  ticketEntries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   updateSightEntries: PropTypes.func.isRequired,
 };
 

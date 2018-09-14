@@ -15,7 +15,6 @@ import ViewComponent from './component/order-view';
 import Layout from '../../container/layout';
 
 const mapStateToProps = state => ({
-  cart: cartSelectors.getSightEntries(state),
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),

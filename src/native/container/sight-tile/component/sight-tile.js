@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
-import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/TicketModal';
 import { priceToString } from "../../../../shared/utils/price";
 import { parseURL } from '../../../../shared/utils/router';
 import i18n from '../i18n/pl';
@@ -102,23 +102,13 @@ class SightTile extends Component {
     return [];
   };
 
-  handleBuyTicketPress = async (id) => {
-    const { fetchSightEvent, requestData } = this.props;
-
-    if (!requestData || requestData.id !== id) {
-      fetchSightEvent(id);
-    }
-
-    this.setState({
-      modalVisible: true,
-    });
-  };
+  handleBuyTicketPress = () => this.setState({ modalVisible: true });
 
   handleTicketModalActionButtonPress = (sightEntry) => {
     const { updateSightEntries } = this.props;
     const { ticket } = this.state;
 
-    updateSightEntries(ticket, sightEntry);
+    // updateSightEntries(ticket, sightEntry);
   };
 
   render() {
@@ -183,22 +173,16 @@ class SightTile extends Component {
           :
           null
         }
-        {requestData && requestData.id === id ?
-          <TicketModal
-            agreements={requestData.agreements}
-            entries={this.getTicketModalEntries(requestData.ticketPoolDefinitions)}
-            onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-            onRequestClose={() => this.closeModal()}
-            sight={{
-              city: requestData.location ? requestData.location.city : '',
-              id: requestData.id,
-              name: requestData.name,
-            }}
-            visible={modalVisible && requestData.id === id}
-          />
-          :
-          null
+        {expanded
+          ? <TicketModal
+              onSubmit={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
+              onClose={this.closeModal}
+              sightEventId={id}
+              visible={modalVisible}
+            />
+          : null
         }
+
       </Card>
     );
   }
@@ -206,8 +190,6 @@ class SightTile extends Component {
 
 SightTile.propTypes = {
   expanded: PropTypes.bool,
-  fetchSightEvent: PropTypes.func.isRequired,
-  requestData: PropTypes.shape({}),
   sight: PropTypes.shape({
     description: PropTypes.string,
     id: PropTypes.number,
