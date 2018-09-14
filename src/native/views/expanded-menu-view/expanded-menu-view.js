@@ -6,6 +6,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators, compose } from 'redux';
 import { Content, Left, List, ListItem, Right, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
+import theme from '../../services/native-base-theme/variables/platform';
 import Layout from '../../container/layout';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
@@ -47,11 +48,14 @@ const menuItems = [
   },
 ];
 
-const styles = StyleSheet.create({
+const classes = StyleSheet.create({
   content: {
     // justifyContent: 'flex-end',
     flexGrow: 1,
   },
+  disabled: {
+    color: theme.btnDisabledBg,
+  }
 });
 
 class ExpandedMenuView extends Component {
@@ -74,7 +78,7 @@ class ExpandedMenuView extends Component {
 
   render() {
     return (
-      <Content contentContainerStyle={styles.content}>
+      <Content contentContainerStyle={classes.content}>
         <List>
           {
             menuItems.map((item) => {
@@ -86,10 +90,11 @@ class ExpandedMenuView extends Component {
                   onPress={() => this.handleItemPress(component)}
                 >
                   <Left>
-                    <Text>{props.label}</Text>
+                    <Text style={component ? null : classes.disabled}>{props.label}</Text>
                   </Left>
                   <Right>
                     <Icon
+                      color={component ? null : classes.disabled}
                       name='chevron-right'
                       size={24}
                     />

@@ -29,7 +29,7 @@ class LayoutFooter extends Component {
       {
         component: 'WallView',
         props: {
-          icon: 'home',
+          icon: 'sun',
           label: i18n.wallView,
         },
       },

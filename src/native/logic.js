@@ -2,6 +2,7 @@ import _cloneDeep from 'lodash/cloneDeep';
 import { parseReduxLogic } from '@hello-poland/commons/utils/redux';
 import { logic as cartLogic } from '@hello-poland/commons/redux/cart';
 import { logic as configLogic } from '../shared/redux/config';
+import { logic as newsLogic } from '../shared/redux/news';
 import { logic as orderLogic } from '@hello-poland/commons/redux/order';
 import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
@@ -14,6 +15,7 @@ delete nativeConfigLogic.fetchViewsOnAuthChangeLogic;
 export default parseReduxLogic({
   cartLogic,
   nativeConfigLogic,
+  newsLogic,
   orderLogic,
   sightEventsLogic,
   sightsLogic,
