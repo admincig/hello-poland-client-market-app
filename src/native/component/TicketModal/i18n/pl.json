@@ -1,4 +1,5 @@
 {
+  "availableTickets": "Dostępne bilety:",
   "buttonLabel": {
     "next": "Dalej",
     "last": "Dodaj do koszyka"
@@ -53,12 +54,13 @@
   },
   "chceckAgreements": "Należy zaakceptować regulamin",
   "errorMessage": "Błąd podczas przetwarzania danych.\nSpróbuj ponownie później.",
+  "eventTime": "Godzina:",
   "selectTicket": "Należy wybrać bilet",
   "title": {
-    "0": "Wybierz termin",
     "1": "Wybierz termin",
-    "2": "Wybierz rodzaj wejścia",
+    "2": "Wybierz rodzaj biletu",
     "3": "Wybierz bilety"
   },
-  "totalPrice": "Suma"
+  "totalPrice": "Suma",
+  "unlimitedTickets": "bez limitu"
 }

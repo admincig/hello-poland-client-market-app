@@ -13,6 +13,7 @@ import DetailsView from './DetailsView';
 import EntryPickerView from './EntryPickerView';
 import ErrorView from './ErrorView';
 import LoaderView from './LoaderView';
+import TicketPoolsView from './TicketPoolsView';
 import i18n from './i18n/pl';
 import FALLBACK_TYPES from './fallbackTypes';
 
@@ -31,6 +32,20 @@ const classes = StyleSheet.create({
   },
 });
 
+function getDisplayedDate(date, poolId) {
+  if (!date) {
+    return null;
+  }
+
+  let dateFormat = 'DD.MM.YYYY';
+
+  if (poolId) {
+    dateFormat = `${dateFormat} HH:mm`;
+  }
+
+  return format(date, dateFormat)
+}
+
 const TicketModal = ({
   cartItemId, onClose, onSubmit, sightEventId, visible, ...props,
 }) => (
@@ -47,7 +62,6 @@ const TicketModal = ({
           return <LoaderView onClose={onClose} />;
         }
 
-        console.log('error triggered');
         return <ErrorView message={i18n.errorMessage} onClose={onClose} />
       }}
       onSubmit={onSubmit}
@@ -55,10 +69,11 @@ const TicketModal = ({
       sightEventId={sightEventId}
     >
       {({
-          activeStep, checkedAgreements, date, isNextButtonActive, isPrevButtonActive, sightEvent,
-          totalPrice, totalTicketsQty, poolId,
-          getEntriesByPropName, getTicketDefinitions, handleAgreementChange, handleDateChange,
-          handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
+          activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
+          isPrevButtonActive, sightEvent, totalPrice, totalTicketsQty, poolId,
+          getEntriesByPropName, getTicketDefinitions, fetchAvailableTickets, handleAgreementChange,
+          handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
+          handlePoolChange,
         }) => {
         const entriesQty = getEntriesByPropName('quantity');
 
@@ -76,8 +91,8 @@ const TicketModal = ({
             />
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
-                date={date ? format(date, 'dd.MM.YYYY HH:mm') : null}
-                location={`${sightEvent.name}, ${sightEvent.city}`}
+                date={getDisplayedDate(date, poolId)}
+                location={`${sightEvent.name}, ${sightEvent.location.city}`}
                 title={i18n.title[activeStep]}
               />
               {activeStep === 0
@@ -86,8 +101,20 @@ const TicketModal = ({
               }
               {activeStep === 1
                 ? <CalendarView
-                    onDayPress={(event) => console.log('day pressed', event)}
-                    onMonthChange={(event) => console.log('month changed', event)}
+                    date={date}
+                    onDayPress={(event) => {
+                      handleDateChange(event.dateString);
+                      fetchAvailableTickets(event.dateString);
+                    }}
+                    poolDefinitions={sightEvent.ticketPoolDefinitions}
+                  />
+                : null
+              }
+              {activeStep === 2
+                ? <TicketPoolsView
+                    availableTickets={availableTickets}
+                    onPoolSelect={handlePoolChange}
+                    selectedPoolId={poolId}
                   />
                 : null
               }

@@ -6,7 +6,7 @@ import { selectors as configSelectors } from '../../../shared/redux/config';
 import SightTile from './component/sight-tile';
 
 const mapStateToProps = state => ({
-  viewConfig: configSelectors.getViewByName(state, 'SightsView'),
+  viewConfig: configSelectors.getViewByName(state, 'SightEventsView'),
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-filename-extension */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
@@ -20,15 +21,6 @@ class TicketModalStateConnector extends React.Component {
     hasRequestError: false,
   };
 
-  componentDidCatch(error, info) {
-    const hasFallback = this.hasFallback();
-
-    console.log('catched!', error, info);
-    if (hasFallback) {
-      this.setState({ hasCatchError: true });
-    }
-  }
-
   componentDidMount() {
     const { open, sightEvent, sightEventId } = this.props;
 
@@ -47,47 +39,48 @@ class TicketModalStateConnector extends React.Component {
   }
 
   hasError = () => {
-    const { sightEvent, sightEventId } = this.props;
     const { hasCatchError, hasRequestError } = this.state;
 
-    console.log('hasError', hasCatchError, hasRequestError, sightEvent.id !== sightEventId);
-    // return hasCatchError || hasRequestError || sightEvent.id !== sightEventId;
     return hasCatchError || hasRequestError;
   };
 
-  hasFallback = () => !!this.props.fallback;
+  hasFallback = () => {
+    const { fallback } = this.props;
+
+    return !!fallback;
+  };
 
   isFallbackRequired = () => {
     const hasError = this.hasError();
     const hasFallback = this.hasFallback();
     const isLoading = this.isLoading();
 
-    console.log('isFallbackRequired', hasFallback, isLoading, hasError);
     return hasFallback && (isLoading || hasError);
   };
 
-  isLoading = () => this.state.isFetching;
+  isLoading = () => {
+    const { isFetching } = this.state;
+
+    return isFetching;
+  };
 
   fetchSightEventById = (id) => {
     const { fetchSightEvent } = this.props;
 
-    setTimeout(() => {
-    // fetchSightEvent({
-    //   id,
-    //   onError: this.handleFetchError,
-    //   onSuccess: this.handleFetchSuccess,
-    // });
-    this.handleFetchSuccess();
-    }, 1000);
+    fetchSightEvent({
+      id,
+      onError: this.handleFetchError,
+      onSuccess: this.handleFetchSuccess,
+    });
 
     this.handleFetchRequest();
   };
 
-  fetchAvailableTicketsByDate = ({ id, date }) => {
-    const { fetchAvailableTickets } = this.props;
+  fetchAvailableTicketsByDate = (date) => {
+    const { fetchAvailableTickets, sightEventId } = this.props;
     const query = { date };
 
-    fetchAvailableTickets({ id, query });
+    fetchAvailableTickets({ id: sightEventId, query });
   };
 
   handleFallback = () => {
@@ -106,11 +99,17 @@ class TicketModalStateConnector extends React.Component {
     return fallback(cb);
   };
 
-  handleFetchError = () => this.setState({ hasRequestError: true, isFetching: false });
+  handleFetchError = () => this.setState({
+    hasCatchError: false, hasRequestError: true, isFetching: false,
+  });
 
-  handleFetchRequest = () => this.setState({ hasRequestError: false, isFetching: true });
+  handleFetchRequest = () => this.setState({
+    hasCatchError: false, hasRequestError: false, isFetching: true,
+  });
 
-  handleFetchSuccess = () => this.setState({ hasRequestError: false, isFetching: false });
+  handleFetchSuccess = () => this.setState({
+    hasCatchError: false, hasRequestError: false, isFetching: false,
+  });
 
   handleSubmit = (cartItem) => {
     const { addItemToCart, onSubmit } = this.props;
@@ -122,6 +121,10 @@ class TicketModalStateConnector extends React.Component {
     }
   };
 
+  componentDidCatch() {
+    this.setState({ hasCatchError: true });
+  }
+
   render() {
     const {
       availableTickets, cartItem, children, open, sightEvent,
@@ -132,7 +135,6 @@ class TicketModalStateConnector extends React.Component {
       return null;
     }
 
-    debugger;
     if (isFallbackRequired) {
       return this.handleFallback();
     }
@@ -140,7 +142,7 @@ class TicketModalStateConnector extends React.Component {
     return (
       <TicketModalController
         cartItem={cartItem}
-        fetchAvailableTickets={this.fetchAvailableTicketsByDate}
+        fetchAvailableTicketsByDate={this.fetchAvailableTicketsByDate}
         onSubmit={this.handleSubmit}
         sightEvent={sightEvent}
         availableTickets={availableTickets}
@@ -155,7 +157,8 @@ TicketModalStateConnector.propTypes = {
   addItemToCart: PropTypes.func.isRequired,
   availableTickets: PropTypes.shape({}),
   cartItem: PropTypes.shape({}),
-  cartItemId: PropTypes.number,
+  // cartItemId: PropTypes.number,
+  children: PropTypes.func.isRequired,
   fallback: PropTypes.func,
   fetchAvailableTickets: PropTypes.func.isRequired,
   fetchSightEvent: PropTypes.func.isRequired,
@@ -166,13 +169,13 @@ TicketModalStateConnector.propTypes = {
 };
 
 TicketModalStateConnector.defaultProps = {
+  availableTickets: {},
   onSubmit: null,
-  cartItemId: null,
+  // cartItemId: null,
   cartItem: {},
   fallback: null,
   open: false,
   sightEvent: {},
-  ticketPools: {},
 };
 
 const mapStateToProps = (state, { cartItemId }) => ({
@@ -190,4 +193,3 @@ const mapDispatchToProps = {
 export default compose(
   connect(mapStateToProps, mapDispatchToProps),
 )(TicketModalStateConnector);
-

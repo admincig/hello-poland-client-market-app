@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {StyleSheet, View} from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from 'native-base';
 import Counter from '@hello-poland/commons/Counter';
 import theme from '../../services/native-base-theme/variables/platform';
