@@ -4,6 +4,9 @@ import format from 'date-fns/format';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
 import getClosestEventDate from '@hello-poland/commons/utils/ticket-pool-parser/getClosestEventDate';
+import getClosestEventDateWithTimezone from './utils/getClosestEventDateWithTimezone';
+import getDateFromCalendar from './utils/getDateFromCalendar';
+import constants from '@hello-poland/commons/utils/ticket-pool-parser/constants';
 
 class TicketModalController extends Component {
   constructor(props) {
@@ -11,27 +14,42 @@ class TicketModalController extends Component {
 
     this.state = {
       activeStep: this.getInitialActiveStep(),
-      poolId: this.getInitialPoolId(),
+      checkedAgreements: {}, // [agreementId]: checked<Boolean>
       date: this.getInitialDate(), // "YYYY-MM-DDTHH:mmZ"
       entries: this.getInitialEntries(props.cartItem), // [entryId]: { [propName]: * }
-      checkedAgreements: {}, // [agreementId]: checked<Boolean>
+      isFetching: false,
+      poolId: null,
     };
   }
 
-  componentDidMount(){
-    this.fetchAvailableTickets();
+  componentDidMount() {
+    const { sightEvent } = this.props;
+
+    if (sightEvent && sightEvent.id) {
+      const date = getClosestEventDate(sightEvent.ticketPoolDefinitions);
+
+      this.fetchAvailableTickets(date);
+    }
   }
 
-  getInitialActiveStep = () => {
-    const { sightEvent } = this.props;
-    const { ticketPoolDefinitions } = sightEvent;
+  componentDidUpdate() {
+    const { availableTickets } = this.props;
 
+    this.setSinglePoolParams(availableTickets);
+  };
+
+  getInitialActiveStep = () => {
+    // TODO: handle this as it's stupid
     if (!this.isPoolValid()) {
       return 0;
     }
 
-    const isPoolSingle = this.isPoolSingle();
-    const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions[0].id);
+    const { sightEvent } = this.props;
+    const { ticketPoolDefinitions } = sightEvent;
+    const { id: poolId } = ticketPoolDefinitions[0];
+
+    const isPoolSingle = this.isPoolSingle(ticketPoolDefinitions);
+    const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions, poolId);
 
     if (isPoolSingle && !isPoolCyclic) {
       return 3;
@@ -44,7 +62,7 @@ class TicketModalController extends Component {
     const { sightEvent } = this.props;
     const { ticketPoolDefinitions } = sightEvent;
 
-    return new Date(getClosestEventDate(ticketPoolDefinitions));
+    return getClosestEventDateWithTimezone(ticketPoolDefinitions);
   };
 
   getInitialEntries = (cartItem) => {
@@ -67,28 +85,23 @@ class TicketModalController extends Component {
     return {};
   };
 
-  getInitialPoolId = () => {
-    const { sightEvent: { ticketPoolDefinitions } } = this.props;
-
-    if (this.isPoolSingle(ticketPoolDefinitions)) {
-      // TODO: maybe fetch should need an argument?
-      // this.fetchAvailableTickets();
-      return ticketPoolDefinitions[0].id;
-    }
-
-    return null;
-  };
 
   getTicketDefinitions = (poolId) => {
-    const { sightEvent: { ticketPoolDefinitions } } = this.props;
+    const { availableTickets: { ticketPools } } = this.props;
 
-    let pools = [...ticketPoolDefinitions];
-
-    if (poolId) {
-      pools = [_find(ticketPoolDefinitions, { id: +poolId })];
+    if (!ticketPools) {
+      return [];
     }
 
-    const ticketDefs = pools.reduce((acc, pool) => {
+    let ticketPoolInstances = [...ticketPools];
+
+    if (poolId) {
+      const ticketPool = this.getTicketPoolById(ticketPools, poolId);
+
+      ticketPoolInstances = ticketPool ? [ticketPool] : [];
+    }
+
+    const ticketDefs = ticketPoolInstances.reduce((acc, pool) => {
       const { ticketDefinitions } = pool;
 
       if (ticketDefinitions && ticketDefinitions.length) {
@@ -103,6 +116,8 @@ class TicketModalController extends Component {
 
     return _uniqBy(ticketDefs, 'id');
   };
+
+  getTicketPoolById = (ticketPools, poolId) => _find(ticketPools, { id: +poolId });
 
   getTotalPrice = () => {
     const { entries } = this.state;
@@ -142,6 +157,30 @@ class TicketModalController extends Component {
     }, {});
   };
 
+  setSinglePoolParams = ({ ticketPools } = {}) => {
+    const { activeStep, date, poolId } = this.state;
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
+    const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+    const hasAvailableTickets = !!(ticketPools && ticketPools.length);
+
+    if (activeStep === 3 && isPoolDefinitionSingle && hasAvailableTickets) {
+      const { id, startDate } = ticketPools[0];
+      const isPoolInstanceCyclic = this.isPoolCyclic(ticketPools, id);
+
+      const nextState = {
+        poolId: id,
+      };
+
+      if (isPoolInstanceCyclic) {
+        nextState.date = getDateFromCalendar(date, startDate);
+      }
+
+      if (poolId !== id) {
+        this.setState(nextState);
+      }
+    }
+  };
+
   setStep = (step) => {
     this.setState({
       activeStep: step,
@@ -176,17 +215,14 @@ class TicketModalController extends Component {
     );
   };
 
-  isPoolCyclic = (poolId) => {
-    const { sightEvent: { ticketPoolDefinitions } } = this.props;
-    const poolDefinition = _find(ticketPoolDefinitions, { id: +poolId });
+  isPoolCyclic = (ticketPools, poolId) => {
+    const ticketPool = this.getTicketPoolById(ticketPools, poolId);
 
-    return !!(poolDefinition && poolDefinition.frequencyData);
+    return !!(ticketPool && ticketPool.frequencyData);
   };
 
-  isPoolSingle = () => {
-    const { sightEvent: { ticketPoolDefinitions } } = this.props;
-
-    return ticketPoolDefinitions.length === 1;
+  isPoolSingle = (pool) => {
+    return pool && pool.length === 1;
   };
 
   isPoolValid = () => {
@@ -213,20 +249,34 @@ class TicketModalController extends Component {
   };
 
   isPrevButtonActive = () => {
+    const {
+      availableTickets: { ticketPools },
+      sightEvent: { ticketPoolDefinitions },
+    } = this.props;
     const { activeStep, poolId } = this.state;
     const isPoolValid = this.isPoolValid();
-    const hasMultipleEvents = !this.isPoolSingle() || this.isPoolCyclic(poolId);
+    const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+    const isPoolInstanceCyclic = this.isPoolCyclic(ticketPools, poolId);
+    const hasMultipleEvents = !isPoolDefinitionSingle || isPoolInstanceCyclic;
 
     return activeStep !== 1 && isPoolValid && hasMultipleEvents;
   };
 
   fetchAvailableTickets = (date) => {
-    const { fetchAvailableTicketsByDate } = this.props;
+    const { fetchAvailableTicketsByDate, sightEvent } = this.props;
+    const data = {
+      id: sightEvent.id,
+      query: {},
+      onError: this.handleFetchError,
+      onSuccess: this.handleFetchSuccess,
+    };
 
     if (date) {
-      const formattedDate = format(date, 'YYYY-MM-DDTHH:mmZ');
+      data.query.date = format(date, constants.DATE_FORMAT);
 
-      fetchAvailableTicketsByDate(formattedDate);
+      fetchAvailableTicketsByDate(data);
+
+      this.setState({ isFetching: true });
     }
   };
 
@@ -251,7 +301,7 @@ class TicketModalController extends Component {
           ...acc.entries,
           {
             id: entry.id,
-            date: format(date, 'YYYY-MM-DDTHH:mmZ'),
+            date: format(date, constants.DATE_FORMAT),
             quantity: entries[entry.id].quantity,
           },
         ],
@@ -276,13 +326,20 @@ class TicketModalController extends Component {
     }));
   };
 
+  handleFetchError = () => this.setState({ isFetching: false });
+
+  handleFetchSuccess = () => this.setState({ isFetching: false });
+
   handleNextButtonClick = () => {
     const { activeStep, date } = this.state;
     const { steps, onSubmit } = this.props;
 
     if (this.isPoolValid()) {
       if (activeStep <= steps - 1) {
-        if (activeStep === 1 && this.isPoolSingle()) {
+        const { sightEvent: { ticketPoolDefinitions } } = this.props;
+        const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+
+        if (activeStep === 1 && isPoolDefinitionSingle) {
           this.setStep(3);
         } else {
           this.nextStep();
@@ -298,7 +355,10 @@ class TicketModalController extends Component {
     const { activeStep } = this.state;
 
     if (activeStep > 1) {
-      if (activeStep === 3 && this.isPoolSingle()) {
+      const { sightEvent: { ticketPoolDefinitions } } = this.props;
+      const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+
+      if (activeStep === 3 && isPoolDefinitionSingle) {
         this.setStep(1);
       } else {
         this.prevStep();
@@ -307,7 +367,6 @@ class TicketModalController extends Component {
   };
 
   handleDateChange = (date) => {
-    // TODO: update this.state.date time accordingly to selected pool's startDate
     this.setState({ date });
   };
 
@@ -333,17 +392,22 @@ class TicketModalController extends Component {
   };
 
   handlePoolChange = (poolId) => {
-    this.setState({
-      poolId,
+    const { availableTickets: { ticketPools } } = this.props;
+
+    const { startDate } = this.getTicketPoolById(ticketPools, poolId);
+    const isPoolCyclic = this.isPoolCyclic(ticketPools, poolId);
+
+    this.setState(state => ({
+      date: isPoolCyclic ? getDateFromCalendar(state.date, startDate) : startDate,
       // clear entries on pool change
       entries: {},
-    });
+      poolId,
+    }));
   };
 
   render() {
     const { children, ...props } = this.props;
 
-    console.log('TicketModalController availableTickets', this.props.availableTickets);
     return children({
       ...props,
       ...this.state,

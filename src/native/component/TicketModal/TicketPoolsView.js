@@ -1,17 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Text } from 'native-base';
 import TicketPool from './TicketPool';
 
 const TicketPoolsView = ({
   availableTickets, onPoolSelect, selectedPoolId,
-}) => availableTickets.map((ticketPool) => (
-  <TicketPool
-    key={ticketPool.id}
-    selected={selectedPoolId === ticketPool.id}
-    ticketPool={ticketPool}
-    onPress={onPoolSelect}
-  />
-));
+}) => Array.isArray(availableTickets) && availableTickets.length
+  ? availableTickets.map((ticketPool) => (
+      <TicketPool
+        key={ticketPool.id}
+        selected={selectedPoolId === ticketPool.id}
+        ticketPool={ticketPool}
+        onPress={onPoolSelect}
+      />
+    ))
+  : <Text>Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.</Text>;
 
 TicketPoolsView.propTypes = {
   availableTickets: PropTypes.arrayOf(PropTypes.shape({

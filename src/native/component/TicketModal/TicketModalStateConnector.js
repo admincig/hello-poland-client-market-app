@@ -14,6 +14,7 @@ import {
 import TicketModalController from './TicketModalController';
 import FALLBACK_TYPES from './fallbackTypes';
 
+
 class TicketModalStateConnector extends React.Component {
   state = {
     isFetching: false,
@@ -76,13 +77,6 @@ class TicketModalStateConnector extends React.Component {
     this.handleFetchRequest();
   };
 
-  fetchAvailableTicketsByDate = (date) => {
-    const { fetchAvailableTickets, sightEventId } = this.props;
-    const query = { date };
-
-    fetchAvailableTickets({ id: sightEventId, query });
-  };
-
   handleFallback = () => {
     const { fallback } = this.props;
     const hasError = this.hasError();
@@ -125,9 +119,22 @@ class TicketModalStateConnector extends React.Component {
     this.setState({ hasCatchError: true });
   }
 
+  getTickets = (availableTickets, sightEvent) => {
+    const { ticketPools } = availableTickets;
+
+    if (ticketPools && !ticketPools.length) {
+      return {
+        ...availableTickets,
+        ticketPools: sightEvent.ticketPoolDefinitions,
+      };
+    }
+
+    return availableTickets;
+  };
+
   render() {
     const {
-      availableTickets, cartItem, children, open, sightEvent,
+      availableTickets, cartItem, children, fetchAvailableTickets, open, sightEvent,
     } = this.props;
     const isFallbackRequired = this.isFallbackRequired();
 
@@ -142,10 +149,10 @@ class TicketModalStateConnector extends React.Component {
     return (
       <TicketModalController
         cartItem={cartItem}
-        fetchAvailableTicketsByDate={this.fetchAvailableTicketsByDate}
+        fetchAvailableTicketsByDate={fetchAvailableTickets}
         onSubmit={this.handleSubmit}
         sightEvent={sightEvent}
-        availableTickets={availableTickets}
+        availableTickets={this.getTickets(availableTickets, sightEvent)}
       >
         {children}
       </TicketModalController>

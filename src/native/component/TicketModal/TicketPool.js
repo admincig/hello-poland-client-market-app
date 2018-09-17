@@ -5,6 +5,7 @@ import { Card, CardItem, Text } from 'native-base';
 import format from 'date-fns/format';
 import theme from '../../services/native-base-theme/variables/platform';
 import i18n from './i18n/pl';
+import isWholeDay from './utils/isWholeDay';
 
 const classes = StyleSheet.create({
   card: {
@@ -42,6 +43,14 @@ function getTicketsNumber(availableTicketsNumber) {
   return availableTicketsNumber;
 }
 
+function getTicketPoolDate(startDate, endDate) {
+  if (isWholeDay(startDate, endDate)) {
+    return i18n.wholeDayEvent;
+  }
+
+  return format(startDate, 'HH:mm');
+}
+
 const TicketPool = ({ onPress, selected, ticketPool }) => (
   <Card
     style={[classes.card, selected ? classes.selected : null]}
@@ -61,7 +70,7 @@ const TicketPool = ({ onPress, selected, ticketPool }) => (
           {ticketPool.name}
         </Text>
         <Text note>
-          {`${i18n.eventTime} ${format(ticketPool.startDate, 'HH:MM')}`}
+          {`${i18n.eventTime} ${getTicketPoolDate(ticketPool.startDate, ticketPool.endDate)}`}
         </Text>
         <Text note>
           {`${i18n.availableTickets} ${getTicketsNumber(ticketPool.availableTicketsNumber)}`}

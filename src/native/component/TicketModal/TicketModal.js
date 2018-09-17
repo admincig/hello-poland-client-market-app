@@ -95,16 +95,14 @@ const TicketModal = ({
                 location={`${sightEvent.name}, ${sightEvent.location.city}`}
                 title={i18n.title[activeStep]}
               />
-              {activeStep === 0
-                ? <ErrorView message={i18n.errorMessage}/>
-                : null
-              }
               {activeStep === 1
                 ? <CalendarView
                     date={date}
                     onDayPress={(event) => {
-                      handleDateChange(event.dateString);
-                      fetchAvailableTickets(event.dateString);
+                      const { dateString } = event;
+
+                      handleDateChange(dateString);
+                      fetchAvailableTickets(dateString);
                     }}
                     poolDefinitions={sightEvent.ticketPoolDefinitions}
                   />
@@ -112,7 +110,7 @@ const TicketModal = ({
               }
               {activeStep === 2
                 ? <TicketPoolsView
-                    availableTickets={availableTickets}
+                    availableTickets={availableTickets.ticketPools || []}
                     onPoolSelect={handlePoolChange}
                     selectedPoolId={poolId}
                   />

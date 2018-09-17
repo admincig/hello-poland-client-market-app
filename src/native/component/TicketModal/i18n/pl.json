@@ -62,5 +62,6 @@
     "3": "Wybierz bilety"
   },
   "totalPrice": "Suma",
-  "unlimitedTickets": "bez limitu"
+  "unlimitedTickets": "bez limitu",
+  "wholeDayEvent": "cały dzień"
 }

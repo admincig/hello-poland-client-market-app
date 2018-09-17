@@ -9,7 +9,7 @@ import {
 } from '@hello-poland/commons/redux/cart';
 import {
   actions as sightEventsActions,
-  selectors as sightEventssSelectors
+  selectors as sightEventsSelectors
 } from '@hello-poland/commons/redux/sightEvents';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
@@ -18,16 +18,15 @@ const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).public.axios.baseURL,
   orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
-  recommended: sightEventssSelectors.getSightEvents(state),
-  sightEvent: sightEventssSelectors.getSightEvent(state),
+  recommended: sightEventsSelectors.getSightEvents(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
+  totalCartPrice: cartSelectors.getTotalPrice(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     deleteCartItem: cartActions.cartItemDelete,
     fetchRecommended: sightEventsActions.fetchList,
-    fetchSightEvent: sightEventsActions.fetchItem,
     setTitle: headerActions.setTitle,
     updateSightEntries: cartActions.updateSightEntries,
   }, dispatch),
