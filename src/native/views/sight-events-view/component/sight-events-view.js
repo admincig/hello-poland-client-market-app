@@ -144,7 +144,6 @@ class SightEventsView extends Component {
     const { modalVisible } = this.state;
     const { mainImage } = sightEvent;
 
-    console.log('SightEventsView', sightEvent.ticketPoolDefinitions);
     return (
       <Container>
         <Content contentContainerStyle={styles.content}>

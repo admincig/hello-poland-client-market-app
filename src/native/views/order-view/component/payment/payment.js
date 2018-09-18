@@ -38,7 +38,6 @@ class OrderPayment extends Component {
 
     P24LibModule.setCertificatePinningEnabled(true);
 
-    console.log(JSON.stringify(params, null, 2));
     P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {
       let status = PAYMENT_STATUS.ERROR;
 

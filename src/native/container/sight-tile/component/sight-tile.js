@@ -104,13 +104,6 @@ class SightTile extends Component {
 
   handleBuyTicketPress = () => this.setState({ modalVisible: true });
 
-  handleTicketModalActionButtonPress = (sightEntry) => {
-    const { updateSightEntries } = this.props;
-    const { ticket } = this.state;
-
-    // updateSightEntries(ticket, sightEntry);
-  };
-
   render() {
     const {
       expanded,
@@ -166,7 +159,7 @@ class SightTile extends Component {
             />
             <HumongousButton
               noShadow
-              onPress={() => this.handleBuyTicketPress(id)}
+              onPress={this.handleBuyTicketPress}
               text={i18n.buyTicket}
             />
           </CardItem>
@@ -175,7 +168,7 @@ class SightTile extends Component {
         }
         {expanded
           ? <TicketModal
-              onSubmit={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
+              onSubmit={this.closeModal}
               onClose={this.closeModal}
               sightEventId={id}
               visible={modalVisible}

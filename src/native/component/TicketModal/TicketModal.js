@@ -62,7 +62,7 @@ const TicketModal = ({
           return <LoaderView onClose={onClose} />;
         }
 
-        return <ErrorView message={i18n.errorMessage} onClose={onClose} />
+        return <ErrorView message={i18n.errorMessage} onClose={onClose} />;
       }}
       onSubmit={onSubmit}
       open={visible}

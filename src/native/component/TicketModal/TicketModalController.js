@@ -11,14 +11,15 @@ import constants from '@hello-poland/commons/utils/ticket-pool-parser/constants'
 class TicketModalController extends Component {
   constructor(props) {
     super(props);
+    const { cartItem } = props;
 
     this.state = {
-      activeStep: this.getInitialActiveStep(),
+      activeStep: this.getInitialActiveStep(cartItem),
       checkedAgreements: {}, // [agreementId]: checked<Boolean>
-      date: this.getInitialDate(), // "YYYY-MM-DDTHH:mmZ"
-      entries: this.getInitialEntries(props.cartItem), // [entryId]: { [propName]: * }
+      date: this.getInitialDate(cartItem), // "YYYY-MM-DDTHH:mmZ"
+      entries: this.getInitialEntries(cartItem), // [entryId]: { [propName]: * }
       isFetching: false,
-      poolId: null,
+      poolId: this.getInitialPoolId(cartItem),
     };
   }
 
@@ -38,7 +39,7 @@ class TicketModalController extends Component {
     this.setSinglePoolParams(availableTickets);
   };
 
-  getInitialActiveStep = () => {
+  getInitialActiveStep = (cartItem) => {
     // TODO: handle this as it's stupid
     if (!this.isPoolValid()) {
       return 0;
@@ -51,16 +52,22 @@ class TicketModalController extends Component {
     const isPoolSingle = this.isPoolSingle(ticketPoolDefinitions);
     const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions, poolId);
 
-    if (isPoolSingle && !isPoolCyclic) {
+    if (cartItem && cartItem.id || isPoolSingle && !isPoolCyclic) {
       return 3;
     }
 
     return 1;
   };
 
-  getInitialDate = () => {
+  getInitialDate = (cartItem) => {
     const { sightEvent } = this.props;
     const { ticketPoolDefinitions } = sightEvent;
+
+    if (cartItem && cartItem.id) {
+      const { date } = cartItem.entries[0];
+
+      return date;
+    }
 
     return getClosestEventDateWithTimezone(ticketPoolDefinitions);
   };
@@ -83,6 +90,18 @@ class TicketModalController extends Component {
     }
 
     return {};
+  };
+
+  getInitialPoolId = cartItem => {
+    if (cartItem && cartItem.id) {
+      const { details, entries } = cartItem;
+      const { id } = entries[0];
+      const { poolId } = details[id];
+
+      return poolId;
+    }
+
+    return null;
   };
 
 
@@ -282,7 +301,7 @@ class TicketModalController extends Component {
 
 
   generateCartItem = () => {
-    const { date, entries } = this.state;
+    const { date, entries, poolId } = this.state;
     const { sightEvent: product } = this.props;
     const ticketDefinitions = this.getTicketDefinitions();
 
@@ -295,6 +314,7 @@ class TicketModalController extends Component {
           [entryId] : {
             name: entry.name,
             price: entry.price,
+            poolId,
           }
         },
         entries: [

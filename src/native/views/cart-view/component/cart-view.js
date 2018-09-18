@@ -196,11 +196,7 @@ class CartView extends Component {
     actions[methodName] && actions[methodName]();
   };
 
-  handleTicketModalActionButtonPress = (sightEntry) => {
-    const { updateSightEntries } = this.props;
-    const { ticket } = this.state;
-
-    updateSightEntries(ticket, sightEntry);
+  handleTicketModalActionButtonPress = () => {
     this.closeModal(modalType.TICKET)
   };
 
@@ -269,8 +265,8 @@ class CartView extends Component {
         />
         {ticketModalVisible && ticket
           ? <TicketModal
-              cartItem={ticket.cartItemId}
-              onSubmit={this.handleTicketModalActionButtonPress}
+              cartItemId={ticket.cartItemId}
+              onSubmit={() => this.closeModal(modalType.TICKET)}
               onClose={() => this.closeModal(modalType.TICKET)}
               sightEventId={ticket.id}
               visible={ticketModalVisible}
