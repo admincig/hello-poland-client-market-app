@@ -1,33 +1,24 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet } from 'react-native';
-import { Container, Content, Text } from 'native-base';
-import i18n from '../i18n/pl';
-
-const variables = {
-  backgroundColor: '#fcfcfc',
-  padding: 24,
-  primaryColor: '#f92c4f',
-  secondaryColor: '#fff',
-  secondaryFont: 'PalanquinDark_semibold',
-};
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#fcfcfc',
-  },
-  content: {
-    flexGrow: 1,
-    paddingTop: 1.5 * variables.padding,
-    paddingHorizontal: variables.padding,
-    paddingBottom: 80,
-  },
-});
+import { RefreshControl } from 'react-native';
+import { Content } from 'native-base';
+import ListHeader from './list-header';
+import ListItems from './list-items';
+import { styles } from './styles.common';
 
 class SightEventsList extends Component {
+  state = {
+    isReady: false
+  };
+
   componentDidMount() {
-    this.setHeaderTitle(i18n.title);
+    this.fetchSightEventsList();
+    this.setHeaderTitle('');
   }
+
+  fetchSightEventsList = (...args) => {
+    this.props.fetchList(...args);
+  };
 
   setHeaderTitle = (title) => {
     const { setTitle } = this.props;
@@ -36,18 +27,45 @@ class SightEventsList extends Component {
   };
 
   render() {
+    const {
+      clearSearchResults,
+      fetchSearchResults,
+      sightEvents,
+    } = this.props;
+
     return (
-      <Container style={styles.container} >
-        <Content contentContainerStyle={styles.content} >
-          <Text>Tu będzie lista wydarzeń...</Text>
-        </Content>
-      </Container>
+      <Content
+        contentContainerStyle={styles.content}
+        refreshControl={(
+          <RefreshControl
+            refreshing={false}
+            onRefresh={this.fetchSightEventsList}
+          />
+        )}
+      >
+        <ListHeader
+          clearHandler={clearSearchResults}
+          fetchHandler={fetchSearchResults}
+        />
+        <ListItems
+          fetchList={this.fetchSightEventsList}
+          items={sightEvents || []}
+        />
+      </Content>
     );
   }
 }
 
 SightEventsList.propTypes = {
+  clearSearchResults: PropTypes.func.isRequired,
+  sightEvents: PropTypes.arrayOf(PropTypes.object),
+  fetchList: PropTypes.func.isRequired,
+  fetchSearchResults: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
+};
+
+SightEventsList.defaultProps = {
+  sightEvents: [],
 };
 
 export default SightEventsList;

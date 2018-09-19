@@ -1,0 +1,161 @@
+import React, { Fragment } from 'react';
+import PropTypes from 'prop-types';
+import { StyleSheet } from 'react-native';
+import format from 'date-fns/format';
+import theme from '../../services/native-base-theme/variables/platform';
+import BackButton from '../../container/back-button/back-button';
+import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
+import HumongousButton from '../humongous-button';
+import TicketModalStateConnector from './TicketModalStateConnector';
+import AgreementsView from './AgreementsView';
+import CalendarView from './CalendarView';
+import DetailsView from './DetailsView';
+import EntryPickerView from './EntryPickerView';
+import ErrorView from './ErrorView';
+import LoaderView from './LoaderView';
+import TicketPoolsView from './TicketPoolsView';
+import i18n from './i18n/pl';
+import FALLBACK_TYPES from './fallbackTypes';
+
+const classes = StyleSheet.create({
+  container: {
+    backgroundColor: '#fcfcfc',
+  },
+  content: {
+    paddingBottom: 74,
+  },
+  contentFlexed: {
+    flex: 1,
+  },
+  header: {
+    backgroundColor: theme.cardDefaultBg,
+  },
+});
+
+function getDisplayedDate(date, poolId) {
+  if (!date) {
+    return null;
+  }
+
+  let dateFormat = 'DD.MM.YYYY';
+
+  if (poolId) {
+    dateFormat = `${dateFormat} HH:mm`;
+  }
+
+  return format(date, dateFormat)
+}
+
+const TicketModal = ({
+  cartItemId, onClose, onSubmit, sightEventId, visible, ...props,
+}) => (
+  <ModalContainer
+    style={classes.container}
+    visible={visible}
+    {...props}
+    onRequestClose={onClose}
+  >
+    <TicketModalStateConnector
+      cartItemId={cartItemId}
+      fallback={({ type }) => {
+        if (type === FALLBACK_TYPES.LOADING) {
+          return <LoaderView onClose={onClose} />;
+        }
+
+        return <ErrorView message={i18n.errorMessage} onClose={onClose} />;
+      }}
+      onSubmit={onSubmit}
+      open={visible}
+      sightEventId={sightEventId}
+    >
+      {({
+          activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
+          isPrevButtonActive, sightEvent, totalPrice, totalTicketsQty, poolId,
+          getEntriesByPropName, getTicketDefinitions, fetchAvailableTickets, handleAgreementChange,
+          handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
+          handlePoolChange,
+        }) => {
+        const entriesQty = getEntriesByPropName('quantity');
+
+        return (
+          <Fragment>
+            <ModalHeader
+              leftComponent={isPrevButtonActive
+                ? <BackButton onPress={handlePrevButtonClick}/>
+                : null
+              }
+              noBorder
+              noShadow
+              onClosePress={onClose}
+              style={classes.header}
+            />
+            <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
+              <DetailsView
+                date={getDisplayedDate(date, poolId)}
+                location={`${sightEvent.name}, ${sightEvent.location.city}`}
+                title={i18n.title[activeStep]}
+              />
+              {activeStep === 1
+                ? <CalendarView
+                    date={date}
+                    onDayPress={(event) => {
+                      const { dateString } = event;
+
+                      handleDateChange(dateString);
+                      fetchAvailableTickets(dateString);
+                    }}
+                    poolDefinitions={sightEvent.ticketPoolDefinitions}
+                  />
+                : null
+              }
+              {activeStep === 2
+                ? <TicketPoolsView
+                    availableTickets={availableTickets.ticketPools || []}
+                    onPoolSelect={handlePoolChange}
+                    selectedPoolId={poolId}
+                  />
+                : null
+              }
+              {activeStep === 3
+                ? <EntryPickerView
+                    entriesQty={entriesQty}
+                    onTicketsQtyChange={
+                      ({ id, value }) => handleEntryChange(id, { quantity: value })
+                    }
+                    entries={getTicketDefinitions(poolId)}
+                    totalPrice={totalPrice}
+                    totalTicketsQty={totalTicketsQty}
+                  />
+                : null
+              }
+              {activeStep === 3
+                ? <AgreementsView />
+                : null
+              }
+            </ModalContent>
+            <HumongousButton
+              disabled={!isNextButtonActive}
+              float
+              onPress={handleNextButtonClick}
+              text={activeStep === 3 ? i18n.buttonLabel.last : i18n.buttonLabel.next}
+            />
+          </Fragment>
+      )}}
+    </TicketModalStateConnector>
+  </ModalContainer>
+);
+
+TicketModal.propTypes = {
+  cartItemId: PropTypes.number,
+  sightEventId: PropTypes.number.isRequired,
+  onClose: PropTypes.func,
+  onSubmit: PropTypes.func,
+};
+
+TicketModal.defaultProps = {
+  cartItemId: null,
+  onClose: null,
+  onSubmit: null,
+};
+
+export default TicketModal;

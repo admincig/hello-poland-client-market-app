@@ -1,3 +1,6 @@
 {
-  "title": "Wydarzenia"
+  "emptyResults": "Brak wyników.",
+  "headline": "Co Cię dzisiaj zainspiruje?",
+  "pricePrefix": "od",
+  "search": "Wyszukaj wydarzenia, miejsce, wycieczkę..."
 }

@@ -6,11 +6,18 @@ import { connect } from 'react-redux';
 import { bindActionCreators, compose } from 'redux';
 import { Content, Left, List, ListItem, Right, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
+import theme from '../../services/native-base-theme/variables/platform';
 import Layout from '../../container/layout';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 
 const menuItems = [
+  {
+    component: 'WallView',
+    props: {
+      label: 'Inspiracje'
+    },
+  },
   {
     component: 'SightsList',
     props: {
@@ -21,11 +28,6 @@ const menuItems = [
     component: 'SightEventsList',
     props: {
       label: 'Wydarzenia'
-    },
-  },
-  {
-    props: {
-      label: 'Inspiracje'
     },
   },
   {
@@ -46,23 +48,21 @@ const menuItems = [
   },
 ];
 
-const styles = StyleSheet.create({
+const classes = StyleSheet.create({
   content: {
     // justifyContent: 'flex-end',
     flexGrow: 1,
   },
+  disabled: {
+    color: theme.btnDisabledBg,
+  }
 });
 
 class ExpandedMenuView extends Component {
   componentDidMount() {
-    const { history, setTitle } = this.props;
-    const { index, length, goBack } = history;
+    const { setTitle } = this.props;
 
-    if (length - index !== 1) {
-      goBack();
-    } else {
-      setTitle('Menu');
-    }
+    setTitle('Menu');
   }
 
   handleItemPress = (component) => {
@@ -78,7 +78,7 @@ class ExpandedMenuView extends Component {
 
   render() {
     return (
-      <Content contentContainerStyle={styles.content}>
+      <Content contentContainerStyle={classes.content}>
         <List>
           {
             menuItems.map((item) => {
@@ -90,10 +90,11 @@ class ExpandedMenuView extends Component {
                   onPress={() => this.handleItemPress(component)}
                 >
                   <Left>
-                    <Text>{props.label}</Text>
+                    <Text style={component ? null : classes.disabled}>{props.label}</Text>
                   </Left>
                   <Right>
                     <Icon
+                      color={component ? null : classes.disabled}
                       name='chevron-right'
                       size={24}
                     />

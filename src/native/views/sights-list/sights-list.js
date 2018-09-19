@@ -1,12 +1,12 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
-import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as sightsActions,
   selectors as sightsSelectors
 } from '@hello-poland/commons/redux/sights';
+import { actions as headerActions } from '../../container/header/redux/header';
 import Layout from '../../container/layout';
-import SightsList from './component/sights-list';
+import ViewComponent from './component/sights-list';
 
 const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
@@ -27,8 +27,8 @@ export default compose(
     mapDispatchToProps,
   ),
   Layout({
-    backButton: false,
+    backButton: true,
     footer: true,
     shadow: false,
   }),
-)(SightsList);
+)(ViewComponent);

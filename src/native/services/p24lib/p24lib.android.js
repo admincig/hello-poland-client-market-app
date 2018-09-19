@@ -6,21 +6,21 @@ const { setCertificatePinningEnabled, startExpress, startTrnDirect, startTrnRequ
 
 export default {
   setCertificatePinningEnabled,
-  startExpressWithParams: async (trnRequestParams, callback) => {
+  startExpressWithParams: async (expressParams, callback) => {
     const {
       errorCode,
       isCanceled,
       isSuccess,
-    } = await startExpress(trnRequestParams);
+    } = await startExpress(expressParams);
 
     callback(isSuccess, isCanceled, errorCode);
   },
-  startTrnDirectWithParams: async (trnRequestParams, callback) => {
+  startTrnDirectWithParams: async (trnDirectParams, callback) => {
     const {
       errorCode,
       isCanceled,
       isSuccess,
-    } = await startTrnDirect(trnRequestParams);
+    } = await startTrnDirect(trnDirectParams);
 
     callback(isSuccess, isCanceled, errorCode);
   },

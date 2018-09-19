@@ -20,10 +20,6 @@ const requestInterceptors = [
     reject: errorInterceptor,
     resolve: JWTInterceptor,
   },
-  {
-    reject: errorLogInterceptor('[Request Error]'),
-    resolve: requestLogInterceptor,
-  },
 ];
 
 const responseInterceptors = [
@@ -35,11 +31,19 @@ const responseInterceptors = [
     reject: JWTHTTPUnauthorizedInterceptor,
     resolve: response => response,
   },
-  {
+];
+
+if (__DEV__) {
+  requestInterceptors.push({
+    reject: errorLogInterceptor('[Request Error]'),
+    resolve: requestLogInterceptor,
+  });
+
+  responseInterceptors.push({
     reject: errorLogInterceptor('[Response Error]'),
     resolve: responseLogInterceptor,
-  },
-];
+  });
+}
 
 /*
  * INITIALIZE

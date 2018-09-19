@@ -1,6 +1,6 @@
 import { createLogic } from 'redux-logic';
 import { createSelector } from 'reselect';
-import { types as userTypes } from './profile';
+import { types as userTypes } from '@hello-poland/commons/redux/profile';
 
 export const name = 'tickets';
 const prefix = `shared/${name}/`;

@@ -137,7 +137,6 @@ class OrderView extends Component {
     let Component;
 
     const {
-      cart,
       isAuthenticated,
       order,
       transaction,
@@ -147,7 +146,6 @@ class OrderView extends Component {
 
     const { orderError } = this.state;
 
-    console.log(orderError);
     switch (step) {
       case 1:
         const { details } = order;
@@ -177,7 +175,6 @@ class OrderView extends Component {
       case 3:
         Component = (
           <OrderPayment
-            cart={cart}
             transaction={transaction}
             onStatusChange={this.handlePaymentStatusChange}
             order={order}
@@ -322,7 +319,6 @@ class OrderView extends Component {
 }
 
 OrderView.propTypes = {
-  cart: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
