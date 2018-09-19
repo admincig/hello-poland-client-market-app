@@ -15,17 +15,14 @@ import Location from '../../../component/ViewSection/Location';
 import Tickets from '../../../component/ViewSection/Tickets';
 import getContactProps from '../../../component/ViewSection/utils/contact';
 import FloatingButton from './floating-button';
-import TicketModal from '../../../component/ticket-modal/ticket-modal';
+// import TicketModal from '../../../component/ticket-modal/ticket-modal';
+import TicketModal from '../../../component/TicketModal';
 import { styles } from './styles';
 
 class SightEventsView extends Component {
   state = {
     modalVisible: false,
   };
-
-  componentWillMount() {
-    this.fetchSightEvent();
-  }
 
   componentWillUpdate(nextProps) {
     const { sightEvent } = nextProps;
@@ -35,17 +32,20 @@ class SightEventsView extends Component {
     }
   }
 
+  componentDidMount() {
+    this.fetchSightEventsItem();
+  }
+
   componentWillUnmount() {
     const { clearItem } = this.props;
 
     clearItem();
   }
 
-  fetchSightEvent = () => {
-    const { fetchItem, match } = this.props;
-    const { params } = match;
+  fetchSightEventsItem = () => {
+    const { params } = this.props.match;
 
-    fetchItem(params.id);
+    this.props.fetchItem({ id: params.id });
   };
 
   getLowestTicketPrice = (ticketPoolDefinitions) => {
@@ -108,7 +108,7 @@ class SightEventsView extends Component {
   handleTicketModalActionButtonPress = (sightEntry) => {
     const { addSightEntries, cartViewConfig, history } = this.props;
 
-    addSightEntries(sightEntry);
+    // addSightEntries(sightEntry);
     history.push(cartViewConfig.path);
   };
 
@@ -167,15 +167,9 @@ class SightEventsView extends Component {
           price={this.getLowestTicketPrice(sightEvent.ticketPoolDefinitions)}
         />
         <TicketModal
-          agreements={sightEvent.agreements}
-          entries={this.getTicketModalEntries(sightEvent.ticketPoolDefinitions)}
-          onActionButtonPress={(sightEntry) => this.handleTicketModalActionButtonPress(sightEntry)}
-          onRequestClose={() => this.closeModal()}
-          sight={{
-            city: sightEvent.location ? sightEvent.location.city : '',
-            id: sightEvent.id,
-            name: sightEvent.name,
-          }}
+          onSubmit={this.handleTicketModalActionButtonPress}
+          onClose={this.closeModal}
+          sightEventId={sightEvent.id}
           visible={modalVisible}
         />
       </Container>

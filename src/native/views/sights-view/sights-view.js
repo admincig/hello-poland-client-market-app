@@ -1,7 +1,7 @@
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
-import { actions as cartActions } from '../../../shared/redux/cart';
+import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {

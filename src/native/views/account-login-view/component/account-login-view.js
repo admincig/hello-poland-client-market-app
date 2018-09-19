@@ -55,11 +55,11 @@ class AccountLoginView extends Component {
     this.setHeaderTitle(i18n.title, this.props);
   }
 
-  handleLoginPress = async (credentials) => {
+  handleLoginPress = async (data) => {
     const { login } = this.props;
 
-    if (credentials.type === 'success') {
-      login(credentials);
+    if (data.type === 'success') {
+      login({ data });
     }
   };
 

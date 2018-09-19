@@ -1,4 +1,7 @@
-import moment from "moment/moment";
+import moment from 'moment/moment';
+import 'moment/locale/pl';
+
+moment.locale('pl');
 
 export const getISODateFromEntries = (entries) => {
   if (entries && entries[0].date) {

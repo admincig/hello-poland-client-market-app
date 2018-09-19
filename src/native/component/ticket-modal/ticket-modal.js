@@ -97,7 +97,6 @@ export default class TicketSelectModal extends Component {
     const { data: { entries } } = this.state;
     let Component;
 
-    // debugger;
     switch (step) {
       case 1:
         Component = (
@@ -237,7 +236,6 @@ export default class TicketSelectModal extends Component {
 
     const agreements = propAgreements && propAgreements.map((item, index) => ({ key: index })) || [];
 
-    // debugger;
     this.setState({
       agreements,
       data: {
@@ -287,8 +285,6 @@ export default class TicketSelectModal extends Component {
     const date = step !== 1 ? this.getDate(entries) : '';
     const location = this.getLocation(sight);
 
-    console.log('TicketModal', this.state);
-    // debugger;
     return (
       <ModalContainer
         style={styles.container}

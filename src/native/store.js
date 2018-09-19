@@ -2,7 +2,7 @@ import { createStore, applyMiddleware, compose } from 'redux';
 import { createLogicMiddleware } from 'redux-logic';
 import { createMigrate, persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
-import createHTTPClient from '../shared/services/http-client';
+import createHTTPClient from './services/httpClient';
 import storeMigrations from '../shared/services/redux-migrations';
 import rootReducer from './reducer';
 import logic from './logic';

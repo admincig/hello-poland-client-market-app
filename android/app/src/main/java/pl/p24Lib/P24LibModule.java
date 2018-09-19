@@ -102,6 +102,7 @@ public class P24LibModule extends ReactContextBaseJavaModule implements Activity
                 .urlStatus(map.getString("urlStatus"));
 
 //                optional
+//                .urlStatus(map.getString("urlStatus"))
 //                .method(map.getInt("method"))
 //                .timeLimit(map.getInt("timeLimit"))
 //                .channel(map.getInt("channel"))

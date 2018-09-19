@@ -12,14 +12,12 @@ export default {
         'tickets',
         'profile',
       ],
-      version: 10,
+      version: 12,
     },
     p24: {
       transactionParams: {
         // crc: 'ee0c1a05174cdbbc',
         crc: '611e97ebd30f7be3',
-        merchantId: 71852,
-        urlStatus: `${host}/v1/market/orders/{hash}/ackPayment`
       },
     },
     facebook: {

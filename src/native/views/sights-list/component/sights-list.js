@@ -4,20 +4,20 @@ import { RefreshControl } from 'react-native';
 import { Content } from 'native-base';
 import ListHeader from './list-header';
 import ListItems from './list-items';
-import {styles} from "./styles.common";
+import { styles } from './styles.common';
 
 class SightsList extends Component {
   state = {
     isReady: false
   };
 
-  componentWillMount() {
-    this.fetchItems();
+  componentDidMount() {
+    this.fetchSightsList();
     this.setHeaderTitle('');
   }
 
-  fetchItems = () => {
-    this.props.fetchList();
+  fetchSightsList = (...args) => {
+    this.props.fetchList(...args);
   };
 
   setHeaderTitle = (title) => {
@@ -29,7 +29,6 @@ class SightsList extends Component {
   render() {
     const {
       clearSearchResults,
-      fetchList,
       fetchSearchResults,
       sights,
     } = this.props;
@@ -40,7 +39,7 @@ class SightsList extends Component {
         refreshControl={(
           <RefreshControl
             refreshing={false}
-            onRefresh={this.fetchItems}
+            onRefresh={this.fetchSightsList}
           />
         )}
       >
@@ -49,7 +48,7 @@ class SightsList extends Component {
           fetchHandler={fetchSearchResults}
         />
         <ListItems
-          fetchList={fetchList}
+          fetchList={this.fetchSightsList}
           items={sights || []}
         />
       </Content>

@@ -6,10 +6,10 @@ import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as cartActions,
   selectors as cartSelectors,
-} from '../../../shared/redux/cart';
+} from '@hello-poland/commons/redux/cart';
 import {
   actions as sightEventsActions,
-  selectors as sightEventssSelectors
+  selectors as sightEventsSelectors
 } from '@hello-poland/commons/redux/sightEvents';
 import Layout from '../../container/layout';
 import ViewComponent from './component/cart-view';
@@ -18,17 +18,15 @@ const mapStateToProps = state => ({
   baseURL: configSelectors.getAppConfig(state).public.axios.baseURL,
   orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
-  recommended: sightEventssSelectors.getSightEvents(state),
-  sightEvent: sightEventssSelectors.getSightEvent(state),
-  ticketEntries: cartSelectors.getTicketEntries(state),
+  recommended: sightEventsSelectors.getSightEvents(state),
   tickets: cartSelectors.getSightEntriesAsTickets(state),
+  totalCartPrice: cartSelectors.getTotalPrice(state),
 });
 
 const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
-    deleteSightEntries: cartActions.deleteSightEntries,
+    deleteCartItem: cartActions.cartItemDelete,
     fetchRecommended: sightEventsActions.fetchList,
-    fetchSightEvent: sightEventsActions.fetchItem,
     setTitle: headerActions.setTitle,
     updateSightEntries: cartActions.updateSightEntries,
   }, dispatch),

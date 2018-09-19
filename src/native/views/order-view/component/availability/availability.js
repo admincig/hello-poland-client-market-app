@@ -6,7 +6,7 @@ class OrderAvailability extends Component {
   componentWillMount() {
     const { order } = this.props;
 
-    this.handleSendOrder(order);
+    this.handleSendOrder({ data: order });
   }
 
   handleSendOrder = (data) => {

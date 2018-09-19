@@ -1,6 +1,17 @@
 // Keys must be integers. Place latest changes at the top of the object for better readability.
 
 export default {
+  12: (state) => ({
+    ...state,
+    cart: {
+      details: [],
+      entries: [],
+      items: [],
+      merchants: [],
+      products: [],
+    }
+  }),
+  11: (state) => state,
   10: (state) => state,
   9: (state) => {
     const { cart, tickets, user } = state;

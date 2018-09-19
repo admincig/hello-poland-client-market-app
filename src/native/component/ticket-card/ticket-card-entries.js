@@ -88,7 +88,13 @@ const TickatCardEntries = ({ entries }) => (
 );
 
 TickatCardEntries.propTypes = {
-  entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  entries: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number,
+    date: PropTypes.string,
+    name: PropTypes.string,
+    price: PropTypes.number,
+    quantity: PropTypes.number,
+  })).isRequired,
 };
 
 export default TickatCardEntries;
