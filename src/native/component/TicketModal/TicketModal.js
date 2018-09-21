@@ -92,7 +92,7 @@ const TicketModal = ({
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
                 date={getDisplayedDate(date, poolId)}
-                location={`${sightEvent.name}, ${sightEvent.location.city}`}
+                location={`${sightEvent.name}, ${sightEvent.location ? sightEvent.location.city : ''}`}
                 title={i18n.title[activeStep]}
               />
               {activeStep === 1
