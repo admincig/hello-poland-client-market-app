@@ -103,7 +103,7 @@ const TicketModal = ({
               {activeStep === 1
                 ? <CalendarView
                     date={date}
-                    onDayPress={(event) => handleDateChange(event.dateString)}
+                    onDayPress={handleDateChange}
                     poolDefinitions={sightEvent.ticketPoolDefinitions}
                   />
                 : null

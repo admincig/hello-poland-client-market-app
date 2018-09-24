@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@fream/axios-commons": "^1.0.0",
-    "@hello-poland/commons": "^0.7.3",
+    "@hello-poland/commons": "^0.7.5-beta.1",
     "axios": "^0.18.0",
     "buffer": "^5.0.8",
     "date-fns": "^1.29.0",
