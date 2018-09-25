@@ -131,7 +131,7 @@ class CalendarView extends Component {
   };
 
   render() {
-    const { date, poolDefinitions, ...props } = this.props;
+    const { date, poolDefinitions, onDayPress, ...props } = this.props;
     const { current, markedDates, minDate } = this.state;
 
     return (
@@ -140,11 +140,11 @@ class CalendarView extends Component {
         firstDay={1}
         markedDates={markedDates}
         minDate={minDate}
-        onDayPress={this.handleDayPress}
         onMonthChange={(event) => this.handleMonthChange(event.dateString)}
         style={classes.calendar}
         theme={calendarTheme}
         {...props}
+        onDayPress={this.handleDayPress}
       />
     );
   }
@@ -155,6 +155,7 @@ CalendarView.propTypes = {
     PropTypes.string,
     PropTypes.shape({}),
   ]).isRequired,
+  onDayPress: PropTypes.func.isRequired,
   poolDefinitions: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
