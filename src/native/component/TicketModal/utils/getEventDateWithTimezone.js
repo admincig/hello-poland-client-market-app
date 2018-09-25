@@ -1,3 +1,0 @@
-function getEventDateWithTimezone(pool, date) {
-
-}

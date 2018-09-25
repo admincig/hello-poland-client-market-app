@@ -6,7 +6,7 @@ import theme from '../../services/native-base-theme/variables/platform';
 import BackButton from '../../container/back-button/back-button';
 import { ModalContainer, ModalContent, ModalHeader } from '../modal-view/index';
 import HumongousButton from '../humongous-button';
-import TicketModalStateConnector from './TicketModalStateConnector';
+import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStoreConnector';
 import AgreementsView from './AgreementsView';
 import CalendarView from './CalendarView';
 import DetailsView from './DetailsView';
@@ -55,7 +55,7 @@ const TicketModal = ({
     {...props}
     onRequestClose={onClose}
   >
-    <TicketModalStateConnector
+    <TicketModalStoreConnector
       cartItemId={cartItemId}
       fallback={({ type }) => {
         if (type === FALLBACK_TYPES.LOADING) {
@@ -70,12 +70,17 @@ const TicketModal = ({
     >
       {({
           activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
-          isPrevButtonActive, sightEvent, totalPrice, totalTicketsQty, poolId,
-          getEntriesByPropName, getTicketDefinitions, fetchAvailableTickets, handleAgreementChange,
+          isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice, totalTicketsQty, poolId,
+          getEntriesByPropName, getTicketDefinitions, handleAgreementChange,
           handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
           handlePoolChange,
         }) => {
         const entriesQty = getEntriesByPropName('quantity');
+        let location = sightEvent.name || '';
+
+        if (sightEvent.name && sightEvent.location && sightEvent.location.city) {
+          location = `${location}, ${sightEvent.location.city}`;
+        }
 
         return (
           <Fragment>
@@ -92,18 +97,13 @@ const TicketModal = ({
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
                 date={getDisplayedDate(date, poolId)}
-                location={`${sightEvent.name}, ${sightEvent.location.city}`}
+                location={location}
                 title={i18n.title[activeStep]}
               />
               {activeStep === 1
                 ? <CalendarView
                     date={date}
-                    onDayPress={(event) => {
-                      const { dateString } = event;
-
-                      handleDateChange(dateString);
-                      fetchAvailableTickets(dateString);
-                    }}
+                    onDayPress={handleDateChange}
                     poolDefinitions={sightEvent.ticketPoolDefinitions}
                   />
                 : null
@@ -122,7 +122,7 @@ const TicketModal = ({
                     onTicketsQtyChange={
                       ({ id, value }) => handleEntryChange(id, { quantity: value })
                     }
-                    entries={getTicketDefinitions(poolId)}
+                    entries={ticketDefinitions}
                     totalPrice={totalPrice}
                     totalTicketsQty={totalTicketsQty}
                   />
@@ -141,7 +141,7 @@ const TicketModal = ({
             />
           </Fragment>
       )}}
-    </TicketModalStateConnector>
+    </TicketModalStoreConnector>
   </ModalContainer>
 );
 
