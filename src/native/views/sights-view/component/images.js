@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { getImage } from '../../../utils/image';
 
 const styles = StyleSheet.create({
   image: {
@@ -9,28 +10,14 @@ const styles = StyleSheet.create({
   },
 });
 
-const getImageURI = (image) => {
-  if (image && (image.vga || image.original)) {
-    return image.vga || image.original;
-  }
-
-  return null
-};
-
 const SightImages = ({ images, mainImage }) => {
-  const imageURI = getImageURI(mainImage);
+  const image = getImage(mainImage);
 
   return (
-    <View>
-      {imageURI ?
-        <Image
-          source={{uri: imageURI}}
-          style={styles.image}
-        />
-        :
-        <View style={styles.image} />
-      }
-    </View>
+    <Image
+      source={image}
+      style={styles.image}
+    />
   );
 };
 

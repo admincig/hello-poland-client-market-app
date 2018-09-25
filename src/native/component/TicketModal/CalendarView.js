@@ -5,6 +5,10 @@ import { Calendar, LocaleConfig } from 'react-native-calendars';
 import startOfMonth from 'date-fns/start_of_month';
 import endOfMonth from 'date-fns/end_of_month';
 import isEqual from 'date-fns/is_equal';
+import getHours from 'date-fns/get_hours';
+import getMinutes from 'date-fns/get_minutes';
+import setHours from 'date-fns/set_hours';
+import setMinutes from 'date-fns/set_minutes';
 import eachDayOfInterval from '@hello-poland/commons/utils/ticket-pool-parser/eachDayOfInterval';
 import format from '@hello-poland/commons/utils/ticket-pool-parser/format';
 import constants from '@hello-poland/commons/utils/ticket-pool-parser/constants';
@@ -107,6 +111,18 @@ class CalendarView extends Component {
       }, {});
   };
 
+  handleDayPress = (event) => {
+    const { date, onDayPress } = this.props;
+    const hours = getHours(date);
+    const minutes = getMinutes(date);
+
+    const formattedDate = setMinutes(setHours(event.dateString, hours), minutes);
+
+    if (onDayPress) {
+      onDayPress(formattedDate);
+    }
+  };
+
   handleMonthChange = (selectedMonth) => {
     const { date, poolDefinitions } = this.props;
     const markedDates = this.getMarkedDates(selectedMonth, date, poolDefinitions);
@@ -115,7 +131,7 @@ class CalendarView extends Component {
   };
 
   render() {
-    const { date, poolDefinitions, ...props } = this.props;
+    const { date, poolDefinitions, onDayPress, ...props } = this.props;
     const { current, markedDates, minDate } = this.state;
 
     return (
@@ -128,6 +144,7 @@ class CalendarView extends Component {
         style={classes.calendar}
         theme={calendarTheme}
         {...props}
+        onDayPress={this.handleDayPress}
       />
     );
   }
@@ -138,6 +155,7 @@ CalendarView.propTypes = {
     PropTypes.string,
     PropTypes.shape({}),
   ]).isRequired,
+  onDayPress: PropTypes.func.isRequired,
   poolDefinitions: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
