@@ -7,6 +7,7 @@ import { priceToString } from "../../../../shared/utils/price";
 import { parseURL } from '../../../../shared/utils/router';
 import i18n from '../i18n/pl';
 import HumongousButton from "../../../component/humongous-button";
+import { getImage } from '../../../utils/image';
 
 const variables = {
   padding: 12,
@@ -59,14 +60,6 @@ class SightTile extends Component {
     sight: {}
   };
 
-  getImageURI = (image) => {
-    if (image && (image.qvq || image.original)) {
-      return image.qvg || image.original;
-    }
-
-    return null
-  };
-
   closeModal = () => {
     this.setState({
       modalVisible: false,
@@ -116,19 +109,15 @@ class SightTile extends Component {
     const { modalVisible } = this.state;
 
     const price = priceToString(minPrice, { decimal: 0 });
-    const imageURI = this.getImageURI(mainImage);
+    const image = getImage(mainImage);
 
     return (
       <Card style={styles.card} >
         <CardItem cardBody>
-          {imageURI ?
-            <Image
-              source={{uri: imageURI}}
-              style={styles.banner}
-            />
-            :
-            <View style={styles.banner} />
-          }
+          <Image
+            source={image}
+            style={styles.banner}
+          />
         </CardItem>
         <CardItem style={styles.header} >
           <Text style={[styles.heading, styles.title]}>{name}</Text>
