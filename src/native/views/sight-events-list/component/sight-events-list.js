@@ -5,6 +5,7 @@ import { Content } from 'native-base';
 import ListHeader from './list-header';
 import ListItems from './list-items';
 import { styles } from './styles.common';
+import i18n from '../i18n/pl';
 
 class SightEventsList extends Component {
   state = {
@@ -13,7 +14,7 @@ class SightEventsList extends Component {
 
   componentDidMount() {
     this.fetchSightEventsList();
-    this.setHeaderTitle('');
+    this.setHeaderTitle(i18n.title);
   }
 
   fetchSightEventsList = (...args) => {
