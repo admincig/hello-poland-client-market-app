@@ -19,7 +19,7 @@ const frequencyTypeDefinition = {
   YEARLY: 'YEARLY',
 };
 
-export const getFormattedDate = (date) => format(date, 'dd.MM.YYYY');
+export const getFormattedDate = (date) => format(date, 'DD.MM.YYYY');
 
 export const getFormattedEventTime = (startDate, endDate) => {
   const formattedStartTime = getFormattedTime(startDate);

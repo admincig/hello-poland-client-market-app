@@ -8,5 +8,5 @@
     "DELETE": "Usuń zakup"
   },
   "title": "Bilety",
-  "unauthorized": "Zaloguj się, aby zobaczyć bilety."
+  "unauthorized": "Zaloguj się, żeby móc dodawać i sprawdzać bilety w aplikacji."
 }
