@@ -128,7 +128,7 @@ class TicketsList extends Component {
                   refreshHandler={this.handleTicketsFetch}
                 />
                 :
-                <Text>{i18n.unauthorized}</Text>
+                <Text style={{ textAlign: 'center' }}>{i18n.unauthorized}</Text>
               }
             </View>
           }
