@@ -11,7 +11,6 @@ export const styles = {
     backgroundColor: '#fff',
     borderRadius: 0,
     borderTopWidth: 0,
-    flexGrow: 0.1,
     marginTop: 0,
     marginRight: 0,
     marginBottom: 0,

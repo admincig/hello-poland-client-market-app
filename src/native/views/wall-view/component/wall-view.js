@@ -39,8 +39,8 @@ class WallView extends Component {
 
     return (
       <Container style={styles.container} >
-        <ViewHeader />
         <Content contentContainerStyle={styles.content} >
+          <ViewHeader />
           {posts && !posts.data
             ? <Loader />
             : null
