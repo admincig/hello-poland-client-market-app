@@ -22,6 +22,7 @@
   "login": "Zaloguj się",
   "phone": "Numer telefonu",
   "pleaseLogin": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+  "register": "Kupując bilety jako niezalogowany użytkownik otrzymasz je e-mailem - nie zapiszą się w aplikacji!",
   "stepTitle": {
     "1": "Dane kontaktowe",
     "2": "Dostępność biletów",

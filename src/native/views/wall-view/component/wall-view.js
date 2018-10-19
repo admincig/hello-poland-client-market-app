@@ -5,6 +5,7 @@ import { Body, Container, Content, Left, List, ListItem, Text, Thumbnail } from 
 import format from 'date-fns/format';
 import i18n from '../i18n/pl';
 import Loader from "../../../component/loader/loader";
+import ViewHeader from './header';
 
 const styles = StyleSheet.create({
   container: {
@@ -39,6 +40,7 @@ class WallView extends Component {
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
+          <ViewHeader />
           {posts && !posts.data
             ? <Loader />
             : null
@@ -63,7 +65,6 @@ class WallView extends Component {
               </List>
             : null
           }
-
         </Content>
       </Container>
     );
