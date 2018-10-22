@@ -6,6 +6,7 @@ import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
 import LoginHelper from './login';
+import RegistrationHelper from './registration';
 import ValidationMessage from '../../../../component/validation-message';
 
 const styles = StyleSheet.create({
@@ -161,13 +162,17 @@ class OrderDetails extends Component {
   render() {
     const {
       details,
-      hasLoginHelper,
+      isAuthenticated,
     } = this.props;
 
     return (
       <Form>
-        {hasLoginHelper
+        {!isAuthenticated
           ? <LoginHelper />
+          : null
+        }
+        {!isAuthenticated
+          ? <RegistrationHelper />
           : null
         }
         {fields.map((key) => {
@@ -182,14 +187,14 @@ class OrderDetails extends Component {
 
 OrderDetails.propTypes = {
   details: PropTypes.shape({}),
-  hasLoginHelper: PropTypes.bool,
+  isAuthenticated: PropTypes.bool,
   onMount: PropTypes.func,
   onValidate: PropTypes.func,
 };
 
 OrderDetails.defaultProps = {
   details: {},
-  hasLoginHelper: false,
+  isAuthenticated: false,
   onMount: () => {},
   onValidate: () => {},
 };

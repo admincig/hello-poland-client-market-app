@@ -153,7 +153,7 @@ class OrderView extends Component {
         Component = (
           <OrderDetails
             details={details}
-            hasLoginHelper={!isAuthenticated}
+            isAuthenticated={isAuthenticated}
             onChangeText={(data) => this.setDetails(data)}
             onMount={this.clearStore}
             onValidate={(isValid) => {

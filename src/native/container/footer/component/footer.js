@@ -34,24 +34,24 @@ class LayoutFooter extends Component {
         },
       },
       {
-        component: 'TicketsList',
+        component: 'SightEventsList',
         props: {
-          src: TicketNavLink,
-          label: i18n.ticketsList,
+          icon: 'calendar',
+          label: i18n.sightEventsList,
         },
       },
       {
         component: 'SightsList',
         props: {
           icon: 'map-pin',
-          label: 'Atrakcje',
+          label: i18n.sightsList,
         },
       },
       {
-        component: 'SightEventsList',
+        component: 'TicketsList',
         props: {
-          icon: 'calendar',
-          label: 'Wydarzenia',
+          src: TicketNavLink,
+          label: i18n.ticketsList,
         },
       },
       {

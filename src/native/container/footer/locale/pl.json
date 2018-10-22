@@ -2,6 +2,8 @@
   "loginView": "Zaloguj",
   "moreItems": "Menu",
   "profileView": "Profil",
-  "ticketsList": "Bilety",
+  "sightEventsList": "Oferty",
+  "sightsList": "Atrakcje",
+  "ticketsList": "Moje Bilety",
   "wallView": "Inspiracje"
 }
