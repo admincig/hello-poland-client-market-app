@@ -29,14 +29,14 @@ class LayoutFooter extends Component {
       {
         component: 'WallView',
         props: {
-          icon: 'sun',
+          icon: 'star',
           label: i18n.wallView,
         },
       },
       {
         component: 'SightEventsList',
         props: {
-          icon: 'calendar',
+          icon: 'tag',
           label: i18n.sightEventsList,
         },
       },

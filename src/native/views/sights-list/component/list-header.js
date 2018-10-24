@@ -3,14 +3,15 @@ import PropTypes from 'prop-types';
 import { Card, Text } from 'native-base';
 import i18n from '../i18n/pl';
 import { styles } from './styles.common';
-import Search from './search'
+import SearchForm from '../../../component/SearchForm';
 
 const ListHeader = ({ clearHandler, fetchHandler }) => (
   <Card style={styles.header}>
     <Text style={styles.headline}>{i18n.headline}</Text>
-    <Search
-      clearHandler={clearHandler}
-      fetchHandler={fetchHandler}
+    <SearchForm
+      onClear={clearHandler}
+      onSubmit={fetchHandler}
+      SearchFieldProps={{ placeholder: i18n.search }}
     />
   </Card>
 );

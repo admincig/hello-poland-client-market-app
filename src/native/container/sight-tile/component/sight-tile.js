@@ -108,7 +108,7 @@ class SightTile extends Component {
 
     const { modalVisible } = this.state;
 
-    const price = priceToString(minPrice, { decimal: 0 });
+    const price = priceToString(minPrice);
     const image = getImage(mainImage);
 
     return (
