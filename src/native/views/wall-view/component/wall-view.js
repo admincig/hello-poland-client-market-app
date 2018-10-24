@@ -1,11 +1,13 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Linking, StyleSheet } from 'react-native';
-import { Body, Container, Content, Left, List, ListItem, Text, Thumbnail } from 'native-base';
+import { StyleSheet, TouchableOpacity } from 'react-native';
+import { Link } from 'react-router-native';
+import { CardItem, Container, Content, List, Text } from 'native-base';
 import format from 'date-fns/format';
 import i18n from '../i18n/pl';
-import Loader from "../../../component/loader/loader";
+import Loader from '../../../component/loader/loader';
 import ViewHeader from './header';
+import TileItem from '../../../component/TileItem';
 
 const styles = StyleSheet.create({
   container: {
@@ -13,6 +15,9 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
+  },
+  list: {
+    padding: 12,
   },
 });
 
@@ -46,21 +51,25 @@ class WallView extends Component {
             : null
           }
           {posts && posts.data && posts.data.length
-            ? <List>
+            ? <List style={styles.list}>
                 {posts.data.map((post) => (
-                  <ListItem
+                  <Link
                     key={post.id}
-                    onPress={() => Linking.openURL(post.permalink_url)}
-                    thumbnail
+                    activeOpacity={1}
+                    component={TouchableOpacity}
+                    to={`/news/${post.id}`}
                   >
-                    <Left>
-                      <Thumbnail square source={{ uri: post.picture }} />
-                    </Left>
-                    <Body>
-                      <Text>{`${post.description.substring(0, 50)}...`}</Text>
-                      <Text note>{`${format(post.updated_time, 'DD.MM.YYYY')}`}</Text>
-                    </Body>
-                  </ListItem>
+                    <TileItem
+                      data={{
+                        name: `${post.description.substring(0, 65)}...`,
+                        picture: post.full_picture,
+                      }}
+                    >
+                      <CardItem>
+                        <Text note>{`${format(post.updated_time, 'DD.MM.YYYY')}`}</Text>
+                      </CardItem>
+                    </TileItem>
+                  </Link>
                 ))}
               </List>
             : null
