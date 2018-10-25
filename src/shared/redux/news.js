@@ -259,7 +259,7 @@ const getPosts = state => getState(state).list;
 const getPostById = (state, id) => {
   const list = getPosts(state);
 
-  return _find(list, { id }) || null;
+  return _find(list.data, { id }) || null;
 };
 
 export const selectors = {

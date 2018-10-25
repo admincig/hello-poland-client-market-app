@@ -65,16 +65,16 @@ class InspirationsList extends Component {
                   key={post.id}
                   activeOpacity={1}
                   component={TouchableOpacity}
-                  to={`/news/${post.id}`}
+                  to={`/inspirations/${post.id}`}
                 >
                   <TileItem
                     data={{
                       name: `${post.description.substring(0, 65)}...`,
-                      picture: post.full_picture,
+                      picture: post['full_picture'],
                     }}
                   >
                     <CardItem>
-                      <Text note>{`${format(post.updated_time, 'DD.MM.YYYY')}`}</Text>
+                      <Text note>{`${format(post['updated_time'], 'DD.MM.YYYY')}`}</Text>
                     </CardItem>
                   </TileItem>
                 </Link>

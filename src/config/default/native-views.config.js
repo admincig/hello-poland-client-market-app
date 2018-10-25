@@ -64,13 +64,20 @@ export default {
   },
   217: {
     id: 217,
+    component: 'InspirationsView',
+    elements: [],
+    path: '/inspirations/:id',
+    subviews: [],
+  },
+  218: {
+    id: 218,
     component: 'SightEventsList',
     elements: [],
     path: '/sight-events',
     subviews: [],
   },
-  218: {
-    id: 218,
+  219: {
+    id: 219,
     component: 'SightEventsView',
     elements: [],
     path: '/sight-events/:id',
