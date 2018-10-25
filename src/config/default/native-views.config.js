@@ -59,7 +59,7 @@ export default {
     id: 216,
     component: 'WallView',
     elements: [],
-    path: '/wall',
+    path: '/news',
     subviews: [],
   },
   217: {

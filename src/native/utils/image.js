@@ -7,3 +7,25 @@ export function getImage(image) {
 
   return ImagePlaceholder;
 }
+
+export function getImageVariant(data, variant) {
+  if (data) {
+    let uri = '';
+
+    if (typeof data === 'string' && data.length) {
+      uri = data;
+    }
+
+    const DMSImageURI = data[variant] || data.original;
+
+    if (DMSImageURI && DMSImageURI.length) {
+      uri = DMSImageURI
+    }
+
+    if (uri && uri.length) {
+      return { uri };
+    }
+  }
+
+  return ImagePlaceholder;
+}
