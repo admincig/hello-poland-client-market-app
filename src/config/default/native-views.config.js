@@ -57,9 +57,9 @@ export default {
   },
   216: {
     id: 216,
-    component: 'WallView',
+    component: 'InspirationsList',
     elements: [],
-    path: '/news',
+    path: '/inspirations',
     subviews: [],
   },
   217: {
