@@ -8,26 +8,30 @@ const EmptyResults = ({ message, refreshHandler }) => (
     contentContainerStyle={styles.container}
   >
     <Text>{message}</Text>
-    <Button
-      block
-      transparent
-      onPress={() => refreshHandler()}
-    >
-      <Icon
-        name="refresh"
-        style={styles.icon}
-      />
-    </Button>
+    {refreshHandler
+      ? <Button
+          block
+          transparent
+          onPress={() => refreshHandler()}
+        >
+          <Icon
+            name="refresh"
+            style={styles.icon}
+          />
+        </Button>
+      : null
+    }
   </Content>
 );
 
 EmptyResults.propTypes = {
   message: PropTypes.string,
-  refreshHandler: PropTypes.func.isRequired,
+  refreshHandler: PropTypes.func,
 };
 
 EmptyResults.defaultProps = {
   message: null,
+  refreshHandler: null,
 };
 
 export default EmptyResults;

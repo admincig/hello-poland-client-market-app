@@ -57,20 +57,27 @@ export default {
   },
   216: {
     id: 216,
-    component: 'WallView',
+    component: 'InspirationsList',
     elements: [],
-    path: '/news',
+    path: '/inspirations',
     subviews: [],
   },
   217: {
     id: 217,
+    component: 'InspirationsView',
+    elements: [],
+    path: '/inspirations/:id',
+    subviews: [],
+  },
+  218: {
+    id: 218,
     component: 'SightEventsList',
     elements: [],
     path: '/sight-events',
     subviews: [],
   },
-  218: {
-    id: 218,
+  219: {
+    id: 219,
     component: 'SightEventsView',
     elements: [],
     path: '/sight-events/:id',
