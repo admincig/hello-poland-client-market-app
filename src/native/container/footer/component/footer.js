@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Footer, FooterTab } from 'native-base';
 import NavButton from './nav-button';
 import NavLink from './nav-link';
 import i18n from '../locale/pl.json'
 import TicketNavLink from '../../../../shared/assets/images/ticket-navlink.png';
+import BulbIcon from '../../../assets/bulb-icon.png';
 
 const styles = StyleSheet.create({
   container: {
@@ -29,7 +30,7 @@ class LayoutFooter extends Component {
       {
         component: 'WallView',
         props: {
-          icon: 'star',
+          src: BulbIcon,
           label: i18n.wallView,
         },
       },
