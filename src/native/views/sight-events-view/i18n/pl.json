@@ -10,14 +10,14 @@
     "6": "Sobota",
     "7": "Niedziela"
   },
-  "description": "Opis wydarzenia",
+  "description": "Opis oferty",
   "email": "e-mail:",
   "events": "Bilety",
   "location": "Lokalizacja",
   "phone": "tel:",
   "showLess": "pokaż mniej",
   "showMore": "pokaż więcej",
-  "title": "Wydarzenia",
+  "title": "Oferty",
   "openingHours": "Godziny otwarcia",
   "pricePrefix": "od",
   "tickets": "Bilety"

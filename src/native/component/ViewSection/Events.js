@@ -55,7 +55,7 @@ const ViewSectionEvents = ({
           </Link>
         ))
         :
-        <Text>Brak dostępnych wydarzeń</Text>
+        <Text>Brak dostępnych ofert</Text>
       }
     </FlatCardItem>
   </FlatCard>
