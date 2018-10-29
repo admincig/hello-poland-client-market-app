@@ -27,7 +27,7 @@ const menuItems = [
   {
     component: 'SightEventsList',
     props: {
-      label: 'Wydarzenia'
+      label: 'Oferty'
     },
   },
   {

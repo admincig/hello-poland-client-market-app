@@ -47,24 +47,6 @@ export const styles = {
   price: {
     color: variables.primaryColor,
   },
-  search: {
-    borderColor: 'rgba(0, 0, 0, 0.1)',
-    borderRadius: 6,
-    marginTop: variables.padding,
-    marginBottom: variables.padding,
-  },
-  searchIcon: {
-    color: 'rgba(0, 0, 0, 0.5)',
-    paddingLeft: variables.padding,
-  },
-  closeIcon: {
-    color: 'rgba(0, 0, 0, 0.5)',
-    paddingRight: variables.padding,
-  },
-  searchText: {
-    color: 'rgba(0, 0, 0, 0.5)',
-    fontSize: 14,
-  },
   text: {
     fontFamily: variables.palanquinDark,
     fontSize: 18,

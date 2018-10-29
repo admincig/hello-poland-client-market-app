@@ -1,6 +1,5 @@
 export const variables = {
   cardMargin: 20,
-
   itemMargin: 24,
 };
 

@@ -14,10 +14,9 @@ export const FlatCard = ({ border, children, style, ...rest }) => (
     ]}
   >
     {children}
-    {border ?
-      <View style={parsedStyles.border} />
-      :
-      null
+    {border
+      ? <View style={parsedStyles.border} />
+      : null
     }
   </View>
 );
