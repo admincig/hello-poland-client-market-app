@@ -29,7 +29,7 @@
       "publishBundlePath": "android/app/src/main/assets/shell-app.bundle",
       "publishManifestPath": "android/app/src/main/assets/shell-app-manifest.json",
       "permissions": [],
-      "versionCode": 96
+      "versionCode": 97
     },
     "ios": {
       "buildNumber": "0.1.92",
