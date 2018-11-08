@@ -22,8 +22,8 @@ android {
   defaultConfig {
     applicationId 'pl.hellopoland.marketapp'
     targetSdkVersion 26
-    versionCode 98
-    versionName '0.1.92'
+    versionCode 99
+    versionName '0.1.93'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
     }
