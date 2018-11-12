@@ -1,3 +1,4 @@
+import AboutView from './AboutView';
 import AccountView from './account-view/account-view';
 import AccountLoginView from './account-login-view/account-login-view';
 import CartView from './cart-view/cart-view';
@@ -13,6 +14,7 @@ import TicketsList from './tickets-list/tickets-list';
 import TicketsView from './tickets-view/tickets-view';
 
 export default {
+  AboutView,
   AccountLoginView,
   AccountView,
   CartView,

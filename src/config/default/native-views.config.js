@@ -13,6 +13,13 @@ export default {
     subviews: [],
     elements: [],
   },
+  203: {
+    id: 203,
+    component: 'AboutView',
+    path: '/about',
+    subviews: [],
+    elements: [],
+  },
   210: {
     id: 210,
     component: 'SightsList',
