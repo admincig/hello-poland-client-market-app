@@ -46,6 +46,12 @@ const menuItems = [
       label: 'Ustawienia'
     },
   },
+  {
+    component: 'AboutView',
+    props: {
+      label: 'O programie'
+    },
+  },
 ];
 
 const classes = StyleSheet.create({
