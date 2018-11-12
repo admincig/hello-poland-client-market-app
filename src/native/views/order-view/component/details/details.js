@@ -1,13 +1,15 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Button, Form, Input, Item, Label, Text } from 'native-base';
+import { Form, Input, Item, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
 import validate from '../../../../../shared/services/validator';
 import LoginHelper from './login';
 import RegistrationHelper from './registration';
 import ValidationMessage from '../../../../component/validation-message';
+import Hyperlink from '../../../../component/hyperlink';
+import Agreement from '../../../../component/agreement';
 
 const styles = StyleSheet.create({
   item: {
@@ -22,7 +24,6 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     paddingHorizontal: 15,
-    paddingVertical: 10,
   },
 });
 
@@ -69,6 +70,10 @@ const constraints = {
 
 class OrderDetails extends Component {
   state = {
+    agreement: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
     email: {
       messages: [requiredConstr.required.message],
       valid: false,
@@ -106,15 +111,9 @@ class OrderDetails extends Component {
     const validationMessage = validation && validation.messages[0] || '';
 
     return (
-      <View
-        key={key}
-        style={styles.wrapper}
-      >
+      <View key={key} style={styles.wrapper}>
         <Text style={styles.label}>{i18n[key]}</Text>
-        <Item
-          style={styles.item}
-          regular
-        >
+        <Item style={styles.item} regular>
           <Input
             onChangeText={(nextValue) => this.handleChangeText(key, nextValue, onChangeText)}
             value={value}
@@ -180,6 +179,18 @@ class OrderDetails extends Component {
 
           return this.getFormItem({key, value});
         })}
+        <Agreement
+          checked={isAuthenticated}
+          onPress={(event, isAuthenticated) => this.handleCheckboxPress({ isAuthenticated })}
+        >
+          <Text>
+            Akceptuję
+            <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
+            oraz
+            <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink>
+            platformy Hello Poland.
+          </Text>
+        </Agreement>
       </Form>
     );
   }
