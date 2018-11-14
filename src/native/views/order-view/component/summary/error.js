@@ -15,10 +15,6 @@ const styles = StyleSheet.create({
     height: 305,
     width: 314,
   },
-  headline: {
-    fontWeight: '500',
-    paddingBottom: 10,
-  },
   text: {
     textAlign: 'center',
   },
@@ -32,12 +28,11 @@ const OrderError = ({ error }) => {
   }
 
   const message = data.message && data.message.length ? data.message : i18n.error[status];
-  const headlineStyle = status === 409 ? styles.headline : null;
 
   return (
     <Content contentContainerStyle={styles.content} >
       <Image source={OutOfTickets} style={styles.image} />
-      <Text style={[styles.text, headlineStyle]}>{message}</Text>
+      <Text style={styles.text}>{message}</Text>
     </Content>
   );
 };
