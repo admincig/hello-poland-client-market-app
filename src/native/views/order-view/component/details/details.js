@@ -55,6 +55,9 @@ const requiredConstr = {
 };
 
 const constraints = {
+  agreed: {
+    ...requiredConstr,
+  },
   firstName: {
     ...textConstr,
     ...requiredConstr,
@@ -70,7 +73,7 @@ const constraints = {
 
 class OrderDetails extends Component {
   state = {
-    agreement: {
+    agreed: {
       messages: [requiredConstr.required.message],
       valid: false,
     },
@@ -159,10 +162,8 @@ class OrderDetails extends Component {
   };
 
   render() {
-    const {
-      details,
-      isAuthenticated,
-    } = this.props;
+    const { agreed: agreedValidation } = this.state;
+    const { details, isAuthenticated, onChangeText } = this.props;
 
     return (
       <Form>
@@ -177,11 +178,11 @@ class OrderDetails extends Component {
         {fields.map((key) => {
           const value = details[key];
 
-          return this.getFormItem({key, value});
+          return this.getFormItem( {key, value });
         })}
         <Agreement
-          checked={isAuthenticated}
-          onPress={(event, isAuthenticated) => this.handleCheckboxPress({ isAuthenticated })}
+          checked={agreedValidation.valid}
+          onPress={(event, isChecked) => this.handleChangeText('agreed', isChecked, onChangeText)}
         >
           <Text>
             Akceptuję
@@ -191,6 +192,10 @@ class OrderDetails extends Component {
             platformy Hello Poland.
           </Text>
         </Agreement>
+        {!agreedValidation.valid
+          ? <ValidationMessage error text={agreedValidation.messages[0]} />
+          : null
+        }
       </Form>
     );
   }

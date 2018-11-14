@@ -25,33 +25,19 @@ const styles = StyleSheet.create({
 });
 
 const OrderError = ({ error }) => {
-  let { status } = error;
+  let { data, status } = error;
 
   if (!i18n.error[status]) {
     status = 500;
   }
 
+  const message = data.message && data.message.length ? data.message : i18n.error[status];
+  const headlineStyle = status === 409 ? styles.headline : null;
+
   return (
     <Content contentContainerStyle={styles.content} >
-      <Image
-        source={OutOfTickets}
-        style={styles.image}
-      />
-      {i18n.error[status].map((message, index) => {
-        const headlineStyle = index === 0 ? styles.headline : null;
-
-        return (
-          <Text
-            key={index}
-            style={[
-              styles.text,
-              headlineStyle,
-            ]}
-          >
-            {message}
-          </Text>);
-        })
-      }
+      <Image source={OutOfTickets} style={styles.image} />
+      <Text style={[styles.text, headlineStyle]}>{message}</Text>
     </Content>
   );
 };
