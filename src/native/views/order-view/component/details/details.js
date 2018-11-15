@@ -189,7 +189,7 @@ class OrderDetails extends Component {
             <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
             oraz
             <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink>
-            platformy Hello Poland.
+            platformy Hello! Poland.
           </Text>
         </Agreement>
         {!agreedValidation.valid

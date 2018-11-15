@@ -47,7 +47,7 @@
         </view>
     </objects>
     <resources>
-        <image name="launch_background_image.png" width="1536" height="1536"/>
+        <image name="launch_background_image.png" width="1024" height="1024"/>
         <image name="launch_icon.png" width="64" height="64"/>
     </resources>
 </document>

@@ -17,7 +17,7 @@
 		6BFD2C14253D4DA88FD707A8 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */; };
 		74A15FF05CE54C209C7C92E4 /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB3B884E09A5470E91CEB0F9 /* MaterialCommunityIcons.ttf */; };
 		8D95B07357D346FCBE640B48 /* Roboto_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */; };
-		8E4E9525219C7017001B83D9 /* HelloPoland-1024-background-margin.png in Resources */ = {isa = PBXBuildFile; fileRef = 8E4E9524219C7016001B83D9 /* HelloPoland-1024-background-margin.png */; };
+		8E4E9525219C7017001B83D9 /* launch_background_image.png in Resources */ = {isa = PBXBuildFile; fileRef = 8E4E9524219C7016001B83D9 /* launch_background_image.png */; };
 		8EAA4F0420D13C030017B589 /* lP24.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EAA4F0320D13C020017B589 /* lP24.a */; };
 		94E1E962FE794058AC40D974 /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F46913D918A648F6806CC2C7 /* Entypo.ttf */; };
 		957DFA18A7D14FB3AEA37130 /* Roboto.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C3B87E7DB6364AB5811A55A8 /* Roboto.ttf */; };
@@ -53,7 +53,7 @@
 		2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Roboto_medium.ttf; path = "../node_modules/native-base/Fonts/Roboto_medium.ttf"; sourceTree = "<group>"; };
 		8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/native-base/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
 		8E44414321883AC300F02A65 /* hello-poland.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "hello-poland.entitlements"; sourceTree = "<group>"; };
-		8E4E9524219C7016001B83D9 /* HelloPoland-1024-background-margin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "HelloPoland-1024-background-margin.png"; sourceTree = "<group>"; };
+		8E4E9524219C7016001B83D9 /* launch_background_image.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = launch_background_image.png; sourceTree = "<group>"; };
 		8EAA4F0320D13C020017B589 /* lP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = lP24.a; sourceTree = "<group>"; };
 		96CFB92FC4BE4F018F820159 /* libRNVectorIcons.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libRNVectorIcons.a; sourceTree = "<group>"; };
 		A47FE4D7F70906B7DC8CE39B /* Pods-hello-poland.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hello-poland.release.xcconfig"; path = "Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland.release.xcconfig"; sourceTree = "<group>"; };
@@ -200,7 +200,7 @@
 		B563865B1DB96A5E00A0598C /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
-				8E4E9524219C7016001B83D9 /* HelloPoland-1024-background-margin.png */,
+				8E4E9524219C7016001B83D9 /* launch_background_image.png */,
 				B5693E901FABD46800307FA4 /* launch_icon.png */,
 				B5693E8D1FABD16A00307FA4 /* LaunchScreen.xib */,
 				B5DB047E1F3A684600E91581 /* shell-app-manifest.json */,
@@ -293,7 +293,7 @@
 				B5DB04801F3A684600E91581 /* shell-app-manifest.json in Resources */,
 				B5DB04811F3A684600E91581 /* shell-app.bundle in Resources */,
 				B56386511DB9693800A0598C /* Assets.xcassets in Resources */,
-				8E4E9525219C7017001B83D9 /* HelloPoland-1024-background-margin.png in Resources */,
+				8E4E9525219C7017001B83D9 /* launch_background_image.png in Resources */,
 				94E1E962FE794058AC40D974 /* Entypo.ttf in Resources */,
 				B6D110EBDA69457695644F5C /* EvilIcons.ttf in Resources */,
 				22CB425FB2424BE0A876E4F7 /* FontAwesome.ttf in Resources */,
