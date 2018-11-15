@@ -10,6 +10,9 @@ import LoginFacebook from './button-facebook/button-facebook';
 import i18n from '../i18n/pl';
 
 const styles = StyleSheet.create({
+  agreement: {
+    lineHeight: 18,
+  },
   consent: {
     padding: 15,
   },
@@ -121,7 +124,7 @@ class AccountLoginView extends Component {
               checked={isTOSAccepted}
               onPress={(event, isTOSAccepted) => this.handleCheckboxPress({ isTOSAccepted })}
             >
-              <Text>
+              <Text style={styles.agreement}>
                 Akceptuję
                 <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
                 oraz
