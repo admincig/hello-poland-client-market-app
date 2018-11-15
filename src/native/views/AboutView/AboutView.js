@@ -39,7 +39,7 @@ class AboutView extends Component {
   render() {
     const { manifest } = Constants;
     const { android: { versionCode }, version } = manifest;
-    console.log(manifest);
+
     return (
       <Content contentContainerStyle={styles.content}>
         <View>

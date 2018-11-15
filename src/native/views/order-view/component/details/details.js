@@ -178,13 +178,13 @@ class OrderDetails extends Component {
         {fields.map((key) => {
           const value = details[key];
 
-          return this.getFormItem( {key, value });
+          return this.getFormItem({ key, value });
         })}
         <Agreement
-          checked={agreedValidation.valid}
+          checked={details.agreed}
           onPress={(event, isChecked) => this.handleChangeText('agreed', isChecked, onChangeText)}
         >
-          <Text>
+          <Text style={{ lineHeight: 18 }}>
             Akceptuję
             <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
             oraz
