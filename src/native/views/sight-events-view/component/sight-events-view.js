@@ -156,7 +156,6 @@ class SightEventsView extends Component {
             subtitle={sightEvent.lead}
             title={sightEvent.name}
           />
-          <SightOpeningHours openingHours={sightEvent.openingHours} />
           <SightDescription description={sightEvent.description} />
           <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
           <Location location={sightEvent.location} />

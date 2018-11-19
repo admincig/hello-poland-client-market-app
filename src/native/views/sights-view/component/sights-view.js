@@ -70,7 +70,7 @@ class SightView extends Component {
             subtitle={sight.lead}
             title={sight.name}
           />
-          <SightOpeningHours openingHours={sight.openingHours} />
+          <SightOpeningHours data={sight.openingHours} />
           <SightDescription description={sight.description} />
           <Events events={sight.sightEvents} />
           <Location location={sight.location} />
