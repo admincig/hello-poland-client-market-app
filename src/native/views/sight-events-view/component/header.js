@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const SightHeader = ({ subtitle, title, ...rest }) => (
+const SightHeader = ({ subtitle, title, score }) => (
   <View>
     <View style={[
         flatStyles.itemContainer,
@@ -40,7 +40,8 @@ const SightHeader = ({ subtitle, title, ...rest }) => (
       ]}
     >
       <Text style={styles.title}>{title}</Text>
-      <Score {...rest} />
+      <Score score={score} />
+
     </View>
     {subtitle && subtitle.length ?
       <Text
@@ -59,10 +60,12 @@ const SightHeader = ({ subtitle, title, ...rest }) => (
 
 SightHeader.propTypes = {
   subtitle: PropTypes.string,
+  score: PropTypes.number,
   title: PropTypes.string.isRequired,
 };
 
 SightHeader.defaultProps = {
+  score: null,
   subtitle: '',
 };
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import _isNumber from 'lodash/isNumber';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import ScoreStar from '../../shared/assets/images/score-star.png';
 
@@ -45,23 +46,23 @@ const styles = StyleSheet.create({
   },
 });
 
-const Score = ({ score }) => (
-  <View style={styles.container}>
-    <Image
-      source={ScoreStar}
-      style={styles.icon}
-    />
-    <Text style={styles.text}>{score.toFixed(1)}</Text>
-    <View style={styles.indent} />
-  </View>
-);
+const Score = ({ score }) => _isNumber(score)
+  ? <View style={styles.container}>
+      <Image
+        source={ScoreStar}
+        style={styles.icon}
+      />
+      <Text style={styles.text}>{score.toFixed(1)}</Text>
+      <View style={styles.indent} />
+    </View>
+  : null;
 
 Score.propTypes = {
   score: PropTypes.number,
 };
 
 Score.defaultProps = {
-  score: 0.0,
+  score: null,
 };
 
 export default Score;
