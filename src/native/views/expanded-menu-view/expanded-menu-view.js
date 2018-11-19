@@ -13,7 +13,7 @@ import { actions as headerActions } from '../../container/header/redux/header';
 
 const menuItems = [
   {
-    component: 'WallView',
+    component: 'InspirationsList',
     props: {
       label: 'Inspiracje'
     },
@@ -44,6 +44,12 @@ const menuItems = [
   {
     props: {
       label: 'Ustawienia'
+    },
+  },
+  {
+    component: 'AboutView',
+    props: {
+      label: 'O programie'
     },
   },
 ];

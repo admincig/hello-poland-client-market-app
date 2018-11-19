@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import { Container, Content } from 'native-base';
-import isEqual from 'lodash/isEqual';
 import HumongousButton from '../../../component/humongous-button';
 import OrderAvailability from './availability/availability';
 import OrderDetails from './details/details';

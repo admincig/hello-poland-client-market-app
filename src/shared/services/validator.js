@@ -1,5 +1,17 @@
 const hasValue = (value) => {
-  return !!(value != null && value.toString().length);
+  if (value == null) {
+    return false;
+  }
+
+  if (typeof value === 'string' && value.length === 0) {
+    return false;
+  }
+
+  if (typeof value == 'boolean' && !value) {
+    return false;
+  }
+
+  return true;
 };
 
 export default function validate(value, constraints = {}) {

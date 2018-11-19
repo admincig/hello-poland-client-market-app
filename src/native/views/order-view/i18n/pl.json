@@ -8,14 +8,8 @@
   "country": "Kraj",
   "email": "Adres e-mail",
   "error": {
-    "409": [
-      "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
-      "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
-    ],
-    "500": [
-      "Wystąpił błąd podczas przetwarzania zamówienia.",
-      "Spróbuj ponownie za jakis czas."
-    ]
+    "409": "Niestety, w wybranym terminie nie ma już dostępnych biletów.\n\nSpróbuj wybrać inny termin lub jedną z wielu dostępnych ofert.",
+    "500": "Wystąpił błąd podczas przetwarzania zamówienia.\n\nSpróbuj ponownie za jakis czas."
   },
   "firstName": "Imię",
   "lastName": "Nazwisko",

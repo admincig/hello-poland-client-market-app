@@ -4,14 +4,6 @@ export const bindSelectors = (slicer, selectors) => Object.keys(selectors)
     [key]: (state, ...args) => selectors[key](slicer(state), ...args),
   }), {});
 
-export const getInitialState = (config, isAuthenticated) => ({
-  config,
-  user: {
-    isAuthenticated,
-    user: null,
-  },
-});
-
 export const parseLogic = logic => Object.keys(logic).map(key => logic[key]);
 
 
