@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { Content, Text } from 'native-base';
 import Layout from '../../container/layout';
 import { actions as headerActions } from '../../container/header/redux/header';
-import AppIcon from '../../assets/app-icon.png';
+import AppLogo from '../../assets/logo.png';
 
 const styles = StyleSheet.create({
   contact: {
@@ -21,8 +21,8 @@ const styles = StyleSheet.create({
   },
   image: {
     alignSelf: 'center',
-    height: 254,
-    width: 254,
+    height: 200,
+    width: 200,
   },
   spacer: {
     marginTop: 8,
@@ -39,11 +39,11 @@ class AboutView extends Component {
   render() {
     const { manifest } = Constants;
     const { android: { versionCode }, version } = manifest;
-    console.log(manifest);
+
     return (
       <Content contentContainerStyle={styles.content}>
         <View>
-          <Image source={AppIcon} style={styles.image} />
+          <Image source={AppLogo} style={styles.image} />
           <Text>Wydawca aplikacji:</Text>
           <Text style={styles.spacer}>Hello Poland Sp. z o.o.</Text>
           <Text style={styles.contact}>Kontakt:</Text>
@@ -53,7 +53,7 @@ class AboutView extends Component {
           <Text style={styles.spacer}>biuro@hello-poland.pl</Text>
         </View>
         <View>
-          <Text>&copy; {(new Date()).getFullYear()} Wszelkie prawa zastrzeżone.</Text>
+          <Text style={styles.spacer}>&copy; {(new Date()).getFullYear()} Wszelkie prawa zastrzeżone.</Text>
           <Text>Wersja: {version} ({versionCode})</Text>
         </View>
       </Content>

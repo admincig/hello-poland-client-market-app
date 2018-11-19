@@ -22,7 +22,7 @@ android {
   defaultConfig {
     applicationId 'pl.hellopoland.marketapp'
     targetSdkVersion 26
-    versionCode 100
+    versionCode 105
     versionName '1.0.0'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'

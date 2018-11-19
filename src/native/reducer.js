@@ -20,12 +20,6 @@ const reducer = combineReducers({
   [sightsName]: sights(),
   [ticketsName]: tickets,
   [profileName]: profile(),
-  user: (state = { // deprecated. remove before publishing in production.
-    credentials: null,
-    error: null,
-    isAuthenticated: false,
-    profile: null,
-  }) => state,
   network,
 });
 
