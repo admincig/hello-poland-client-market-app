@@ -1,15 +1,15 @@
 {
   "closed": "nieczynne",
   "contact": "Kontakt",
-  "days": {
-    "1": "Poniedziałek",
-    "2": "Wtorek",
-    "3": "Środa",
-    "4": "Czwartek",
-    "5": "Piątek",
-    "6": "Sobota",
-    "7": "Niedziela"
-  },
+  "days": [
+    "Poniedziałek",
+    "Wtorek",
+    "Środa",
+    "Czwartek",
+    "Piątek",
+    "Sobota",
+    "Niedziela"
+  ],
   "description": "Opis atrakcji",
   "email": "e-mail:",
   "events": "Oferty",
