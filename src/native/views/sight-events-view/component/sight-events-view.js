@@ -15,7 +15,6 @@ import Location from '../../../component/ViewSection/Location';
 import Tickets from '../../../component/ViewSection/Tickets';
 import getContactProps from '../../../component/ViewSection/utils/contact';
 import FloatingButton from './floating-button';
-// import TicketModal from '../../../component/ticket-modal/ticket-modal';
 import TicketModal from '../../../component/TicketModal';
 import { styles } from './styles';
 
@@ -156,7 +155,6 @@ class SightEventsView extends Component {
             subtitle={sightEvent.lead}
             title={sightEvent.name}
           />
-          <SightOpeningHours openingHours={sightEvent.openingHours} />
           <SightDescription description={sightEvent.description} />
           <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
           <Location location={sightEvent.location} />
