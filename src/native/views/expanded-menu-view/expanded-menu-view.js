@@ -19,15 +19,15 @@ const menuItems = [
     },
   },
   {
-    component: 'SightsList',
-    props: {
-      label: 'Atrakcje',
-    },
-  },
-  {
     component: 'SightEventsList',
     props: {
       label: 'Oferty'
+    },
+  },
+  {
+    component: 'SightsList',
+    props: {
+      label: 'Atrakcje',
     },
   },
   {
