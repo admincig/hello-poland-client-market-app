@@ -15,7 +15,7 @@ public class AppConstants {
   public static String INITIAL_URL = "exp://exp.host/@hellopoland/market-app";
   public static final boolean IS_DETACHED = true;
   public static final String SHELL_APP_SCHEME = "expffad7589058343c1bf72a79fa95cf8b0";
-  public static final String RELEASE_CHANNEL = "feature-hpl-508";
+  public static final String RELEASE_CHANNEL = "default";
   public static boolean SHOW_LOADING_VIEW_IN_SHELL_APP = false;
   public static final List<Constants.EmbeddedResponse> EMBEDDED_RESPONSES;
 

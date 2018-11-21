@@ -9,6 +9,6 @@
 	<key>manifestUrl</key>
 	<string>exp://exp.host/@hellopoland/market-app</string>
 	<key>releaseChannel</key>
-	<string>feature-hpl-508</string>
+	<string>default</string>
 </dict>
 </plist>
