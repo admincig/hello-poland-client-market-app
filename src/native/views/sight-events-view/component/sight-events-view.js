@@ -156,7 +156,6 @@ class SightEventsView extends Component {
             title={sightEvent.name}
           />
           <SightDescription description={sightEvent.description} />
-          <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
           <Location location={sightEvent.location} />
           <ContactInformation fields={getContactProps(sightEvent)} />
         </Content>
