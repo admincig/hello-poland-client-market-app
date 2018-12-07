@@ -8,11 +8,9 @@ import Loader from '../../../component/loader/loader';
 import Offline from '../../../component/offline';
 import SightImages from './images';
 import SightHeader from './header';
-import SightOpeningHours from './opening-hours';
 import SightDescription from './description';
 import ContactInformation from '../../../component/ViewSection/ContactInformation';
 import Location from '../../../component/ViewSection/Location';
-import Tickets from '../../../component/ViewSection/Tickets';
 import getContactProps from '../../../component/ViewSection/utils/contact';
 import FloatingButton from './floating-button';
 import TicketModal from '../../../component/TicketModal';
@@ -104,10 +102,9 @@ class SightEventsView extends Component {
     return [];
   };
 
-  handleTicketModalActionButtonPress = (sightEntry) => {
-    const { addSightEntries, cartViewConfig, history } = this.props;
+  handleTicketModalActionButtonPress = () => {
+    const { cartViewConfig, history } = this.props;
 
-    // addSightEntries(sightEntry);
     history.push(cartViewConfig.path);
   };
 
@@ -175,7 +172,6 @@ class SightEventsView extends Component {
 }
 
 SightEventsView.propTypes = {
-  addSightEntries: PropTypes.func.isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,

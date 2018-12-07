@@ -16,7 +16,7 @@ import Layout from '../../container/layout';
 
 const mapStateToProps = state => ({
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
-  entries: cartSelectors.getTicketEntries(state),
+  entries: cartSelectors.getEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
@@ -30,7 +30,7 @@ const mapDispatchToProps = dispatch => ({
   ...bindActionCreators({
     clearOrder: orderActions.clearOrder,
     clearTransaction: orderActions.clearTransaction,
-    clearSightEntries: cartActions.clearSightEntries,
+    clearSightEntries: cartActions.clear,
     sendOrder: orderActions.sendOrder,
     sendOrderCancel: orderActions.sendOrderCancel,
     setTitle: headerActions.setTitle,

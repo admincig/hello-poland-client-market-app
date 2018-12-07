@@ -1,4 +1,4 @@
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { selectors as configSelectors } from '../../../shared/redux/config';
@@ -19,26 +19,19 @@ const mapStateToProps = state => ({
   orderViewConfig: configSelectors.getViewByName(state, 'OrderView'),
   isConnected: state.network.isConnected,
   recommended: sightEventsSelectors.getSightEvents(state),
-  tickets: cartSelectors.getSightEntriesAsTickets(state),
+  tickets: cartSelectors.getItems(state),
   totalCartPrice: cartSelectors.getTotalPrice(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    deleteCartItem: cartActions.cartItemDelete,
-    fetchRecommended: sightEventsActions.fetchList,
-    setTitle: headerActions.setTitle,
-    updateSightEntries: cartActions.updateSightEntries,
-  }, dispatch),
-});
+const mapDispatchToProps = {
+  deleteCartItem: cartActions.removeItem,
+  fetchRecommended: sightEventsActions.fetchList,
+  setTitle: headerActions.setTitle,
+  updateCartItem: cartActions.updateItem,
+};
 
 export default compose(
   withRouter,
-  connect(
-    mapStateToProps,
-    mapDispatchToProps,
-  ),
-  Layout({
-    footer: true,
-  }),
+  connect(mapStateToProps, mapDispatchToProps),
+  Layout({ footer: true }),
 )(ViewComponent);
