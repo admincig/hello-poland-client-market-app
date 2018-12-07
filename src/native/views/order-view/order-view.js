@@ -1,4 +1,4 @@
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import {
   actions as orderActions,
@@ -23,21 +23,19 @@ const mapStateToProps = state => ({
   transaction: orderSelectors.getTransaction(state),
   p24Config: configSelectors.getAppConfig(state).public.p24,
   ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
-  user: profileSelectors.getProfile(state),
+  profile: profileSelectors.getProfile(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    clearOrder: orderActions.clearOrder,
-    clearTransaction: orderActions.clearTransaction,
-    clearSightEntries: cartActions.clear,
-    sendOrder: orderActions.sendOrder,
-    sendOrderCancel: orderActions.sendOrderCancel,
-    setTitle: headerActions.setTitle,
-    updateDetails: orderActions.updateDetails,
-    updateEntries: orderActions.updateEntries,
-  }, dispatch),
-});
+const mapDispatchToProps = {
+  clearOrder: orderActions.clearOrder,
+  clearTransaction: orderActions.clearTransaction,
+  clearSightEntries: cartActions.clear,
+  sendOrder: orderActions.sendOrder,
+  sendOrderCancel: orderActions.sendOrderCancel,
+  setTitle: headerActions.setTitle,
+  updateDetails: orderActions.updateDetails,
+  updateEntries: orderActions.updateEntries,
+};
 
 export default compose(
   connect(

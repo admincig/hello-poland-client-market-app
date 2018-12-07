@@ -45,14 +45,10 @@ class OrderView extends Component {
       isAuthenticated,
       entries,
       order: { details },
-      user
+      profile
     } = this.props;
 
-    const orderDetails = this.prepareDetails({
-      isAuthenticated,
-      details,
-      user,
-    });
+    const orderDetails = this.prepareDetails({ isAuthenticated, details, profile });
 
     this.setDetails(orderDetails);
     this.setEntries(entries);
@@ -108,14 +104,14 @@ class OrderView extends Component {
     return i18n.buttonLabel[key];
   };
 
-  getDetailsFromUser = (user) => {
+  getDetailsFromUser = (profile) => {
     const {
       email,
       firstName,
       lastName,
       location,
       phone,
-    } = user;
+    } = profile;
 
     const {
       city,
@@ -263,9 +259,9 @@ class OrderView extends Component {
     return isDisabled;
   };
 
-  prepareDetails = ({ isAuthenticated, details, user}) => {
-    if (user && isAuthenticated && !Object.keys(details).length) {
-      return this.getDetailsFromUser(user);
+  prepareDetails = ({ isAuthenticated, details, profile}) => {
+    if (profile && isAuthenticated && !Object.keys(details).length) {
+      return this.getDetailsFromUser(profile);
     }
 
     return details;
@@ -331,13 +327,13 @@ OrderView.propTypes = {
   ticketsListConfig: PropTypes.shape({}).isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,
-  user: PropTypes.shape({}),
+  profile: PropTypes.shape({}),
 };
 
 OrderView.defaultProps = {
   orderError: {},
   transaction: null,
-  user: {},
+  profile: {},
 };
 
 export default OrderView;

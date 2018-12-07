@@ -12,16 +12,14 @@ import ViewComponent from './component/account-login-view';
 
 const mapStateToProps = state => ({
   isAuthenticated: profileSelectors.isAuthenticated(state),
-  user: profileSelectors.getProfile(state),
+  profile: profileSelectors.getProfile(state),
   viewConfig: configSelectors.getViewByName(state, 'AccountView'),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    login: profileActions.login,
-    setTitle: headerActions.setTitle,
-  }, dispatch),
-});
+const mapDispatchToProps = {
+  login: profileActions.login,
+  setTitle: headerActions.setTitle,
+};
 
 export default compose(
   withRouter,

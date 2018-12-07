@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
-import { Body, Button, CheckBox, Content, Text } from 'native-base';
+import { Content, Text } from 'native-base';
 import Agreement from '../../../component/agreement';
 import Hyperlink from '../../../component/hyperlink';
 import UserInfo from '../../../component/user-info'
@@ -37,14 +37,13 @@ class AccountLoginView extends Component {
     isTOSAccepted: true,
   };
 
-  componentWillReceiveProps({ isAuthenticated, location, user, viewConfig }) {
+  componentWillReceiveProps({ isAuthenticated, location, profile, viewConfig }) {
     const { search } = location;
     const params = search.length && search.substring(1).split('&');
 
-
     if (isAuthenticated) {
       if (params && params[0].indexOf('redirect') !== -1) {
-        if (user) {
+        if (Object.getOwnPropertyNames(profile).length) {
           const path = params[0].substring(params[0].indexOf('=') + 1);
           this.redirectToView(path, params.slice(1));
         }
@@ -143,7 +142,7 @@ AccountLoginView.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
   setTitle: PropTypes.func.isRequired,
-  user: PropTypes.shape({}),
+  profile: PropTypes.shape({}),
 };
 
 export default AccountLoginView;
