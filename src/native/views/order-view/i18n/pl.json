@@ -2,6 +2,7 @@
   "buttonLabel": {
     "last": "Zobacz bilety",
     "next": "Dalej",
+    "pay": "Zapłać",
     "error": "Wróć do koszyka"
   },
   "city": "Miasto",
@@ -18,7 +19,7 @@
   "pleaseLogin": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
   "register": "Kupując bilety jako niezalogowany użytkownik otrzymasz je e-mailem - nie zapiszą się w aplikacji!",
   "stepTitle": {
-    "1": "Dane kontaktowe",
+    "1": "Wprowadź dane",
     "2": "Dostępność biletów",
     "3": "Płatność",
     "4": "Podsumowanie"

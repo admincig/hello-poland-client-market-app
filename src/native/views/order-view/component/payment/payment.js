@@ -26,6 +26,7 @@ class OrderPayment extends Component {
     const { onStatusChange } = this.props;
     const params = this.getParams();
 
+    console.log(JSON.stringify(params))
     P24LibModule.setCertificatePinningEnabled(true);
 
     P24LibModule.startTrnDirectWithParams(params, (success, cancel, error) => {

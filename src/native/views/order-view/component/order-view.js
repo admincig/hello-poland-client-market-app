@@ -34,11 +34,15 @@ const styles = StyleSheet.create({
 });
 
 class OrderView extends Component {
-  state = {
-    isDetailsValid: false,
-    step: 1,
-    totalSteps: 4,
-  };
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      isDetailsValid: false,
+      step: 1,
+      totalSteps: 4,
+    };
+  }
 
   componentDidMount() {
     const {
@@ -53,15 +57,16 @@ class OrderView extends Component {
     this.setDetails(orderDetails);
     this.setEntries(entries);
 
-    this.setHeaderTitle(i18n.title);
+    this.setHeaderTitle(i18n.stepTitle[1]);
   }
 
-  componentWillReceiveProps(nextProps) {
+  componentWillReceiveProps(nextProps, nextState) {
     const { transaction } = this.props;
     const {
       orderError,
       transaction: nextTransaction
     } = nextProps;
+    const { step: nextStep } = nextState;
     const { step } = this.state;
 
     if (!Object.keys(transaction).length && Object.keys(nextTransaction).length) {
@@ -73,6 +78,10 @@ class OrderView extends Component {
     if (orderError) {
       this.setState({ orderError });
     }
+
+    // if (nextStep && step !== nextStep) {
+    //   this.setHeaderTitle(i18n.stepTitle[nextStep]);
+    // }
   }
 
   componentWillUnmount() {
@@ -96,6 +105,10 @@ class OrderView extends Component {
   getButtonLabel = (step) => {
     const { totalSteps, orderError } = this.state;
     let key = step >= totalSteps ? 'last' : 'next';
+
+    if (step === 1) {
+      key = 'pay';
+    }
 
     if (step >= totalSteps && !!orderError) {
       key = 'error';
