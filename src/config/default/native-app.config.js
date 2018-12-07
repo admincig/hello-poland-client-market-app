@@ -16,8 +16,7 @@ export default {
     },
     p24: {
       transactionParams: {
-        // crc: 'ee0c1a05174cdbbc',
-        crc: '611e97ebd30f7be3',
+        crc: 'ee0c1a05174cdbbc',
       },
     },
     facebook: {

@@ -6,6 +6,7 @@ import startOfMonth from 'date-fns/start_of_month';
 import endOfMonth from 'date-fns/end_of_month';
 import isEqual from 'date-fns/is_equal';
 import isPast from 'date-fns/is_past';
+import endOfDay from 'date-fns/end_of_day';
 import getHours from 'date-fns/get_hours';
 import getMinutes from 'date-fns/get_minutes';
 import setHours from 'date-fns/set_hours';
@@ -72,7 +73,6 @@ class CalendarView extends Component {
       markedDates: this.getMarkedDates(date, date, poolDefinitions),
       minDate: getClosestEventDate(poolDefinitions),
     };
-
   }
 
   componentDidUpdate(prevProps) {
@@ -91,7 +91,6 @@ class CalendarView extends Component {
     };
     const selected = format(selectedDate, constants.DAY_FORMAT);
     const daysOfMonth = eachDayOfInterval(interval);
-    // TODO: check getPoolDefinitionsAsDates sometimes returns dates from the past
     const poolDefinitionsDates = getPoolDefinitionsAsDates(poolDefinitions, interval);
 
     return daysOfMonth
@@ -99,7 +98,7 @@ class CalendarView extends Component {
       .reduce((acc, dayOfMonth) => {
         const isDisabled =
           !poolDefinitionsDates.some(poolDate => poolDate === dayOfMonth)
-          || isPast(dayOfMonth);
+          || isPast(endOfDay(dayOfMonth));
 
         return {
           ...acc,
