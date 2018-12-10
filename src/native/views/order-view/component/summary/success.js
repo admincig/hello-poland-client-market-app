@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { Image, StyleSheet } from 'react-native';
 import { Content, Text } from 'native-base';
 import Success from '../../assets/success.png'
@@ -23,30 +24,33 @@ const styles = StyleSheet.create({
   },
 });
 
-const OrderSuccess = () => {
+const OrderSuccess = ({ authenticated }) => {
+  const messageKey = authenticated ? 'savedTickets' : 'emailTickets';
+  const messageStrings = i18n.success[messageKey];
+  const messagesCount = messageStrings.length - 1;
+
   return (
     <Content contentContainerStyle={styles.content} >
-      <Image
-        source={Success}
-        style={styles.image}
-      />
-      {i18n.success.map((message, index) => {
-        const headlineStyle = index === 0 ? styles.headline : null;
+      <Image source={Success} style={styles.image} />
+      {messageStrings.map((message, index) => {
+        const headlineStyle = index < messagesCount ? styles.headline : null;
 
         return (
-          <Text
-            key={index}
-            style={[
-              styles.text,
-              headlineStyle,
-            ]}
-          >
+          <Text key={index} style={[styles.text, headlineStyle]}>
             {message}
           </Text>);
         })
       }
     </Content>
   );
+};
+
+OrderSuccess.propTypes = {
+  authenticated: PropTypes.bool,
+};
+
+OrderSuccess.defaultProps = {
+  authenticated: false,
 };
 
 export default OrderSuccess;

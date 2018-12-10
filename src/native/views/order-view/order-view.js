@@ -15,6 +15,7 @@ import ViewComponent from './component/order-view';
 import Layout from '../../container/layout';
 
 const mapStateToProps = state => ({
+  accountViewConfig: configSelectors.getViewByName(state, 'AccountView'),
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
   entries: cartSelectors.getEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
@@ -38,11 +39,6 @@ const mapDispatchToProps = {
 };
 
 export default compose(
-  connect(
-    mapStateToProps,
-    mapDispatchToProps,
-  ),
-  Layout({
-    footer: true,
-  }),
+  connect(mapStateToProps, mapDispatchToProps),
+  Layout({ footer: true }),
 )(ViewComponent);

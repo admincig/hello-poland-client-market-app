@@ -60,13 +60,12 @@ class OrderView extends Component {
     this.setHeaderTitle(i18n.stepTitle[1]);
   }
 
-  componentWillReceiveProps(nextProps, nextState) {
+  componentWillReceiveProps(nextProps) {
     const { transaction } = this.props;
     const {
       orderError,
       transaction: nextTransaction
     } = nextProps;
-    const { step: nextStep } = nextState;
     const { step } = this.state;
 
     if (!Object.keys(transaction).length && Object.keys(nextTransaction).length) {
@@ -78,10 +77,6 @@ class OrderView extends Component {
     if (orderError) {
       this.setState({ orderError });
     }
-
-    // if (nextStep && step !== nextStep) {
-    //   this.setHeaderTitle(i18n.stepTitle[nextStep]);
-    // }
   }
 
   componentWillUnmount() {
@@ -104,14 +99,19 @@ class OrderView extends Component {
 
   getButtonLabel = (step) => {
     const { totalSteps, orderError } = this.state;
-    let key = step >= totalSteps ? 'last' : 'next';
+    const { isAuthenticated } = this.props;
+    let key = step >= totalSteps ? 'tickets' : 'next';
 
     if (step === 1) {
       key = 'pay';
     }
 
-    if (step >= totalSteps && !!orderError) {
-      key = 'error';
+    if (step >= totalSteps) {
+      if (!!orderError) {
+        key = 'error';
+      } else if (!isAuthenticated) {
+        key = 'login';
+      }
     }
 
     return i18n.buttonLabel[key];
@@ -194,6 +194,7 @@ class OrderView extends Component {
       case 4:
         Component = (
           <OrderSummary
+            isAuthenticated={isAuthenticated}
             error={orderError}
             onMount={this.clearStore}
           />
@@ -236,9 +237,10 @@ class OrderView extends Component {
   };
 
   handleOrderSuccess = () => {
-    const { history, ticketsListConfig } = this.props;
+    const { accountViewConfig, history, isAuthenticated, ticketsListConfig } = this.props;
+    const path = isAuthenticated ? ticketsListConfig.path : accountViewConfig.path;
 
-    history.push(ticketsListConfig.path);
+    history.push(path);
   };
 
   handlePaymentStatusChange = (status, error) => {
@@ -327,6 +329,7 @@ class OrderView extends Component {
 }
 
 OrderView.propTypes = {
+  accountViewConfig: PropTypes.shape({}).isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
