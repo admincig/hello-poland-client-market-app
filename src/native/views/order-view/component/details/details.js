@@ -67,6 +67,14 @@ const constraints = {
   agreed: {
     ...requiredConstr,
   },
+  city: {
+    ...textConstr,
+    ...requiredConstr,
+  },
+  country: {
+    ...textConstr,
+    ...requiredConstr,
+  },
   firstName: {
     ...textConstr,
     ...requiredConstr,
@@ -83,6 +91,14 @@ const constraints = {
 class OrderDetails extends Component {
   state = {
     agreed: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    city: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    country: {
       messages: [requiredConstr.required.message],
       valid: false,
     },
