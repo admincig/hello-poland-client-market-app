@@ -19,15 +19,15 @@ const menuItems = [
     },
   },
   {
-    component: 'SightsList',
-    props: {
-      label: 'Atrakcje',
-    },
-  },
-  {
     component: 'SightEventsList',
     props: {
       label: 'Oferty'
+    },
+  },
+  {
+    component: 'SightsList',
+    props: {
+      label: 'Atrakcje',
     },
   },
   {
@@ -39,6 +39,13 @@ const menuItems = [
     component: 'AccountView',
     props: {
       label: 'Mój Profil'
+    },
+  },
+
+  {
+    component: 'TicketsList',
+    props: {
+      label: 'Moje Bilety'
     },
   },
   {

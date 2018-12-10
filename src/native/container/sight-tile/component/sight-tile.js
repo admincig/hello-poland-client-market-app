@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Card, CardItem, List, Text, Thumbnail } from 'native-base';
+import { Image, StyleSheet } from 'react-native';
+import { Card, CardItem, Text } from 'native-base';
 import TicketModal from '../../../component/TicketModal';
 import { priceToString } from "../../../../shared/utils/price";
 import { parseURL } from '../../../../shared/utils/router';
@@ -180,7 +180,6 @@ SightTile.propTypes = {
     mainImage: PropTypes.shape({}),
   }).isRequired,
   viewConfig: PropTypes.shape({}).isRequired,
-  updateSightEntries: PropTypes.func.isRequired,
 };
 
 SightTile.defaultProps = {

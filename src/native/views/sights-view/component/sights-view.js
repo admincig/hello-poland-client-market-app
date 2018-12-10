@@ -82,7 +82,6 @@ class SightView extends Component {
 }
 
 SightView.propTypes = {
-  addSightEntries: PropTypes.func.isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   fetchItem: PropTypes.func.isRequired,

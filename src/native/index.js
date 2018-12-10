@@ -27,9 +27,7 @@ class Main extends Component {
       'PalanquinDark_semibold': require('../shared/assets/fonts/PalanquinDark-SemiBold.ttf'),
     });
 
-    this.setState({
-      isReady: true,
-    });
+    this.setState({ isReady: true });
   };
 
   render() {

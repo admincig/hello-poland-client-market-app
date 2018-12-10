@@ -11,13 +11,13 @@ class OrderSummary extends Component {
   }
 
   render() {
-    const { error } = this.props;
+    const { error, isAuthenticated } = this.props;
 
     if (error.status) {
       return <OrderError error={error}/>;
     }
 
-    return <OrderSuccess />;
+    return <OrderSuccess authenticated={isAuthenticated} />;
   };
 }
 
@@ -25,6 +25,7 @@ OrderSummary.propTypes = {
   error: PropTypes.shape({
     status: PropTypes.number,
   }),
+  isAuthenticated: PropTypes.bool.isRequired,
   onMount: PropTypes.func.isRequired,
 };
 

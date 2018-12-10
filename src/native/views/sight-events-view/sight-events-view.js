@@ -1,7 +1,6 @@
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
-import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import { selectors as configSelectors } from '../../../shared/redux/config';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {
@@ -18,23 +17,14 @@ const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    addSightEntries: cartActions.addSightEntries,
-    clearItem: sightEventsActions.clearItem,
-    fetchItem: sightEventsActions.fetchItem,
-    setTitle: headerActions.setTitle,
-  }, dispatch),
-});
+const mapDispatchToProps = {
+  clearItem: sightEventsActions.clearItem,
+  fetchItem: sightEventsActions.fetchItem,
+  setTitle: headerActions.setTitle,
+};
 
 export default compose(
   withRouter,
-  connect(
-    mapStateToProps,
-    mapDispatchToProps,
-  ),
-  Layout({
-    footer: true,
-    title: i18n.title,
-  }),
+  connect(mapStateToProps, mapDispatchToProps),
+  Layout({ footer: true, title: i18n.title }),
 )(SightsView);

@@ -1,4 +1,4 @@
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import {
   actions as orderActions,
@@ -15,36 +15,30 @@ import ViewComponent from './component/order-view';
 import Layout from '../../container/layout';
 
 const mapStateToProps = state => ({
+  accountViewConfig: configSelectors.getViewByName(state, 'AccountView'),
   cartViewConfig: configSelectors.getViewByName(state, 'CartView'),
-  entries: cartSelectors.getTicketEntries(state),
+  entries: cartSelectors.getEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
   order: orderSelectors.getOrder(state),
   orderError: orderSelectors.getError(state),
   transaction: orderSelectors.getTransaction(state),
   p24Config: configSelectors.getAppConfig(state).public.p24,
   ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
-  user: profileSelectors.getProfile(state),
+  profile: profileSelectors.getProfile(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    clearOrder: orderActions.clearOrder,
-    clearTransaction: orderActions.clearTransaction,
-    clearSightEntries: cartActions.clearSightEntries,
-    sendOrder: orderActions.sendOrder,
-    sendOrderCancel: orderActions.sendOrderCancel,
-    setTitle: headerActions.setTitle,
-    updateDetails: orderActions.updateDetails,
-    updateEntries: orderActions.updateEntries,
-  }, dispatch),
-});
+const mapDispatchToProps = {
+  clearOrder: orderActions.clearOrder,
+  clearTransaction: orderActions.clearTransaction,
+  clearSightEntries: cartActions.clear,
+  sendOrder: orderActions.sendOrder,
+  sendOrderCancel: orderActions.sendOrderCancel,
+  setTitle: headerActions.setTitle,
+  updateDetails: orderActions.updateDetails,
+  updateEntries: orderActions.updateEntries,
+};
 
 export default compose(
-  connect(
-    mapStateToProps,
-    mapDispatchToProps,
-  ),
-  Layout({
-    footer: true,
-  }),
+  connect(mapStateToProps, mapDispatchToProps),
+  Layout({ footer: true }),
 )(ViewComponent);
