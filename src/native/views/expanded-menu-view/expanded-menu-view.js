@@ -41,6 +41,13 @@ const menuItems = [
       label: 'Mój Profil'
     },
   },
+
+  {
+    component: 'TicketsList',
+    props: {
+      label: 'Moje Bilety'
+    },
+  },
   {
     props: {
       label: 'Ustawienia'

@@ -5,6 +5,8 @@ import { Calendar, LocaleConfig } from 'react-native-calendars';
 import startOfMonth from 'date-fns/start_of_month';
 import endOfMonth from 'date-fns/end_of_month';
 import isEqual from 'date-fns/is_equal';
+import isPast from 'date-fns/is_past';
+import endOfDay from 'date-fns/end_of_day';
 import getHours from 'date-fns/get_hours';
 import getMinutes from 'date-fns/get_minutes';
 import setHours from 'date-fns/set_hours';
@@ -71,7 +73,6 @@ class CalendarView extends Component {
       markedDates: this.getMarkedDates(date, date, poolDefinitions),
       minDate: getClosestEventDate(poolDefinitions),
     };
-
   }
 
   componentDidUpdate(prevProps) {
@@ -95,18 +96,17 @@ class CalendarView extends Component {
     return daysOfMonth
       .map(dayOfMonth => format(dayOfMonth, constants.DAY_FORMAT))
       .reduce((acc, dayOfMonth) => {
-        const isDisabled = !poolDefinitionsDates.some(poolDate => poolDate === dayOfMonth);
-        const date = {
+        const isDisabled =
+          !poolDefinitionsDates.some(poolDate => poolDate === dayOfMonth)
+          || isPast(endOfDay(dayOfMonth));
+
+        return {
+          ...acc,
           [dayOfMonth]: {
             disabled: isDisabled,
             disableTouchEvent: isDisabled,
             selected: isEqual(dayOfMonth, selected),
-          }
-        };
-
-        return {
-          ...acc,
-          ...date,
+          },
         };
       }, {});
   };

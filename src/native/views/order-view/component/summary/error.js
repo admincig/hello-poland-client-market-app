@@ -22,17 +22,22 @@ const styles = StyleSheet.create({
 
 const OrderError = ({ error }) => {
   let { data, status } = error;
+  const { message } = data || {};
 
   if (!i18n.error[status]) {
     status = 500;
   }
 
-  const message = data.message && data.message.length ? data.message : i18n.error[status];
+  let errorMessage = i18n.error[status];
+
+  if (message && message.length) {
+    errorMessage = message;
+  }
 
   return (
     <Content contentContainerStyle={styles.content} >
       <Image source={OutOfTickets} style={styles.image} />
-      <Text style={styles.text}>{message}</Text>
+      <Text style={styles.text}>{errorMessage}</Text>
     </Content>
   );
 };

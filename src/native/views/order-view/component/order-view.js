@@ -34,30 +34,30 @@ const styles = StyleSheet.create({
 });
 
 class OrderView extends Component {
-  state = {
-    isDetailsValid: false,
-    step: 1,
-    totalSteps: 4,
-  };
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      isDetailsValid: false,
+      step: 1,
+      totalSteps: 4,
+    };
+  }
 
   componentDidMount() {
     const {
       isAuthenticated,
       entries,
       order: { details },
-      user
+      profile
     } = this.props;
 
-    const orderDetails = this.prepareDetails({
-      isAuthenticated,
-      details,
-      user,
-    });
+    const orderDetails = this.prepareDetails({ isAuthenticated, details, profile });
 
     this.setDetails(orderDetails);
     this.setEntries(entries);
 
-    this.setHeaderTitle(i18n.title);
+    this.setHeaderTitle(i18n.stepTitle[1]);
   }
 
   componentWillReceiveProps(nextProps) {
@@ -99,23 +99,32 @@ class OrderView extends Component {
 
   getButtonLabel = (step) => {
     const { totalSteps, orderError } = this.state;
-    let key = step >= totalSteps ? 'last' : 'next';
+    const { isAuthenticated } = this.props;
+    let key = step >= totalSteps ? 'tickets' : 'next';
 
-    if (step >= totalSteps && !!orderError) {
-      key = 'error';
+    if (step === 1) {
+      key = 'pay';
+    }
+
+    if (step >= totalSteps) {
+      if (!!orderError) {
+        key = 'error';
+      } else if (!isAuthenticated) {
+        key = 'login';
+      }
     }
 
     return i18n.buttonLabel[key];
   };
 
-  getDetailsFromUser = (user) => {
+  getDetailsFromUser = (profile) => {
     const {
       email,
       firstName,
       lastName,
       location,
       phone,
-    } = user;
+    } = profile;
 
     const {
       city,
@@ -185,6 +194,7 @@ class OrderView extends Component {
       case 4:
         Component = (
           <OrderSummary
+            isAuthenticated={isAuthenticated}
             error={orderError}
             onMount={this.clearStore}
           />
@@ -227,9 +237,10 @@ class OrderView extends Component {
   };
 
   handleOrderSuccess = () => {
-    const { history, ticketsListConfig } = this.props;
+    const { accountViewConfig, history, isAuthenticated, ticketsListConfig } = this.props;
+    const path = isAuthenticated ? ticketsListConfig.path : accountViewConfig.path;
 
-    history.push(ticketsListConfig.path);
+    history.push(path);
   };
 
   handlePaymentStatusChange = (status, error) => {
@@ -263,9 +274,9 @@ class OrderView extends Component {
     return isDisabled;
   };
 
-  prepareDetails = ({ isAuthenticated, details, user}) => {
-    if (user && isAuthenticated && !Object.keys(details).length) {
-      return this.getDetailsFromUser(user);
+  prepareDetails = ({ isAuthenticated, details, profile}) => {
+    if (profile && isAuthenticated && !Object.keys(details).length) {
+      return this.getDetailsFromUser(profile);
     }
 
     return details;
@@ -318,6 +329,7 @@ class OrderView extends Component {
 }
 
 OrderView.propTypes = {
+  accountViewConfig: PropTypes.shape({}).isRequired,
   cartViewConfig: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
@@ -331,13 +343,13 @@ OrderView.propTypes = {
   ticketsListConfig: PropTypes.shape({}).isRequired,
   updateDetails: PropTypes.func.isRequired,
   updateEntries: PropTypes.func.isRequired,
-  user: PropTypes.shape({}),
+  profile: PropTypes.shape({}),
 };
 
 OrderView.defaultProps = {
   orderError: {},
   transaction: null,
-  user: {},
+  profile: {},
 };
 
 export default OrderView;

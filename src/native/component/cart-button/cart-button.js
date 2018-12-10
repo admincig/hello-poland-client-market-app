@@ -5,7 +5,7 @@ import { selectors as configSelectors } from '../../../shared/redux/config';
 import CartButton from './component/cart-button'
 
 const mapStateToProps = state => ({
-  quantity: cartSelectors.getTicketsQuantity(state),
+  quantity: cartSelectors.getTotalItems(state),
   viewConfig: configSelectors.getViewByName(state, 'CartView'),
 });
 

@@ -78,7 +78,7 @@ const ACTIONS = [
 class CartView extends Component {
   state = {
     orderModalVisible: false,
-    ticket: null,
+    cartItem: null,
     ticketModalVisible: false,
   };
 
@@ -114,7 +114,7 @@ class CartView extends Component {
 
     if (type === modalType.TICKET) {
       stateAction = {
-        ticket: null,
+        cartItem: null,
       };
     }
 
@@ -173,9 +173,9 @@ class CartView extends Component {
     history.push(orderViewConfig.path);
   };
 
-  handleTicketCardActionPress = (action, ticket) => {
+  handleTicketCardActionPress = (action, cartItem) => {
     const { type } = action;
-    const { cartItemId } = ticket;
+    const { itemId } = cartItem;
     const methodName = `${type.toLowerCase()}CartItem`;
 
     const actions = {
@@ -183,11 +183,11 @@ class CartView extends Component {
         const storeHandlerMethod = this.props[methodName];
 
         if (storeHandlerMethod) {
-          storeHandlerMethod(cartItemId);
+          storeHandlerMethod(itemId);
         }
       },
       'updateCartItem': () => {
-        this.setState({ ticket });
+        this.setState({ cartItem });
 
         this.openModal(modalType.TICKET);
       },
@@ -214,7 +214,7 @@ class CartView extends Component {
 
   render() {
     const { recommended, tickets, totalCartPrice } = this.props;
-    const { ticket, ticketModalVisible } = this.state;
+    const { cartItem, ticketModalVisible } = this.state;
 
     return (
       <Container style={styles.container} >
@@ -263,12 +263,12 @@ class CartView extends Component {
           onPress={() => this.handlePaymentButtonPress()}
           text={i18n.button}
         />
-        {ticketModalVisible && ticket
+        {ticketModalVisible && cartItem
           ? <TicketModal
-              cartItemId={ticket.cartItemId}
+              cartItemId={cartItem.itemId}
               onSubmit={() => this.closeModal(modalType.TICKET)}
               onClose={() => this.closeModal(modalType.TICKET)}
-              sightEventId={ticket.id}
+              sightEventId={cartItem.id}
               visible={ticketModalVisible}
             />
           : null
@@ -287,7 +287,7 @@ CartView.propTypes = {
   recommended: PropTypes.arrayOf(PropTypes.shape({})),
   tickets: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
   totalCartPrice: PropTypes.number.isRequired,
-  updateSightEntries: PropTypes.func.isRequired,
+  updateCartItem: PropTypes.func.isRequired,
 };
 
 CartView.defaultProps = {

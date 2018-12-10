@@ -10,6 +10,7 @@ import RegistrationHelper from './registration';
 import ValidationMessage from '../../../../component/validation-message';
 import Hyperlink from '../../../../component/hyperlink';
 import Agreement from '../../../../component/agreement';
+import theme from '../../../../services/native-base-theme/variables/platform';
 
 const styles = StyleSheet.create({
   item: {
@@ -21,6 +22,14 @@ const styles = StyleSheet.create({
     fontFamily: 'OpenSans',
     fontSize: 12,
     paddingBottom: 5,
+  },
+  paymentDisclaimer: {
+    color: theme.secondaryColor,
+    fontSize: 12,
+    marginTop: 20,
+    marginHorizontal: 15,
+    marginBottom: 10,
+    textAlign: 'justify',
   },
   wrapper: {
     paddingHorizontal: 15,
@@ -58,6 +67,14 @@ const constraints = {
   agreed: {
     ...requiredConstr,
   },
+  city: {
+    ...textConstr,
+    ...requiredConstr,
+  },
+  country: {
+    ...textConstr,
+    ...requiredConstr,
+  },
   firstName: {
     ...textConstr,
     ...requiredConstr,
@@ -74,6 +91,14 @@ const constraints = {
 class OrderDetails extends Component {
   state = {
     agreed: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    city: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    country: {
       messages: [requiredConstr.required.message],
       valid: false,
     },
@@ -112,6 +137,12 @@ class OrderDetails extends Component {
     const { [key]: validation } = this.state;
     const { onChangeText } = this.props;
     const validationMessage = validation && validation.messages[0] || '';
+    const extraProps = {};
+
+    if (key === 'email') {
+      extraProps.autoCapitalize = 'none';
+      extraProps.keyboardType = 'email-address';
+    }
 
     return (
       <View key={key} style={styles.wrapper}>
@@ -120,6 +151,7 @@ class OrderDetails extends Component {
           <Input
             onChangeText={(nextValue) => this.handleChangeText(key, nextValue, onChangeText)}
             value={value}
+            {...extraProps}
           />
         </Item>
         <ValidationMessage error text={validationMessage} />
@@ -196,6 +228,9 @@ class OrderDetails extends Component {
           ? <ValidationMessage error text={agreedValidation.messages[0]} />
           : null
         }
+        <Text style={styles.paymentDisclaimer}>
+          Płatność jest obsługiwana przez serwis Przelewy24 i&nbsp;w celu jej realizacji zostaniesz przeniesiony na bezpieczne strony operatora.
+        </Text>
       </Form>
     );
   }

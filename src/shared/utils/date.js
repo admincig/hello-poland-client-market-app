@@ -18,6 +18,6 @@ export const getDateFromEntries = (entries, options) => {
 };
 
 
-export const getFormattedDate = (date, { format = 'DD MMMM YYYY' } = {}) => {
+export const getFormattedDate = (date, { format = 'DD MMMM YYYY, HH:mm' } = {}) => {
   return date && moment(date).format(format) || null;
 };

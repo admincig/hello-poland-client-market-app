@@ -32,18 +32,19 @@ const classes = StyleSheet.create({
   },
 });
 
-function getDisplayedDate(date, poolId) {
+function getDisplayedDate(date, poolId, step = 1) {
+  console.log(date, poolId, step);
   if (!date) {
     return null;
   }
 
   let dateFormat = 'DD.MM.YYYY';
 
-  if (poolId) {
+  if (step > 1 && poolId) {
     dateFormat = `${dateFormat} HH:mm`;
   }
 
-  return format(date, dateFormat)
+  return format(date, dateFormat);
 }
 
 const TicketModal = ({
@@ -96,7 +97,7 @@ const TicketModal = ({
             />
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
-                date={getDisplayedDate(date, poolId)}
+                date={getDisplayedDate(date, poolId, activeStep)}
                 location={location}
                 title={i18n.title[activeStep]}
               />
