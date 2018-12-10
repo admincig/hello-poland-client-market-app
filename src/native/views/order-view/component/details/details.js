@@ -137,6 +137,12 @@ class OrderDetails extends Component {
     const { [key]: validation } = this.state;
     const { onChangeText } = this.props;
     const validationMessage = validation && validation.messages[0] || '';
+    const extraProps = {};
+
+    if (key === 'email') {
+      extraProps.autoCapitalize = 'none';
+      extraProps.keyboardType = 'email-address';
+    }
 
     return (
       <View key={key} style={styles.wrapper}>
@@ -145,6 +151,7 @@ class OrderDetails extends Component {
           <Input
             onChangeText={(nextValue) => this.handleChangeText(key, nextValue, onChangeText)}
             value={value}
+            {...extraProps}
           />
         </Item>
         <ValidationMessage error text={validationMessage} />

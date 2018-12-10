@@ -17,6 +17,8 @@ const styles = StyleSheet.create({
   },
   headline: {
     fontWeight: '500',
+  },
+  textItem: {
     paddingBottom: 10,
   },
   text: {
@@ -33,14 +35,13 @@ const OrderSuccess = ({ authenticated }) => {
     <Content contentContainerStyle={styles.content} >
       <Image source={Success} style={styles.image} />
       {messageStrings.map((message, index) => {
-        const headlineStyle = index < messagesCount ? styles.headline : null;
+        const headlineStyle = index === 0 ? styles.headline : null;
+        const textItemStyle = index < messagesCount ? styles.textItem : null;
 
         return (
-          <Text key={index} style={[styles.text, headlineStyle]}>
-            {message}
-          </Text>);
-        })
-      }
+          <Text key={index} style={[headlineStyle, styles.text, textItemStyle]}>{message}</Text>
+        );
+      })}
     </Content>
   );
 };
