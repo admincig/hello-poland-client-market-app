@@ -1,19 +1,26 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from 'native-base';
 import _isPlainObject from 'lodash/isPlainObject';
 import { FlatCard, FlatCardItem, styles as flatStyles } from '../flat-card/flat-card';
-import Map from '../../views/sights-view/assets/images/map.png';
+import Map from '../../assets/map.png';
+import Hyperlink from '../hyperlink';
 
 const styles = StyleSheet.create({
   container: {
     justifyContent: 'space-between',
     flexDirection: 'row',
   },
-  map: {
-    height: 60,
-    width: 50,
+  mapImage: {
+    height: (160 / 3),
+    width: (256 / 3),
+  },
+  mapShow: {
+    alignSelf: 'center',
+    fontSize: 12,
+    position: 'absolute',
+    bottom: 0,
   },
 });
 
@@ -39,7 +46,9 @@ class ViewSectionLocation extends React.Component {
       return null;
     }
 
-    const { location: { city, street, zipCode } } = this.props;
+    const { location } = this.props;
+    const { city, street, zipCode } = location || {};
+    const place = `${street}, ${zipCode} ${city}`.replace(/ /g, '+');
 
     return (
       <FlatCard>
@@ -53,10 +62,10 @@ class ViewSectionLocation extends React.Component {
               {`${zipCode ? zipCode + ' ' : ''}${city}`}
             </Text>
           </View>
-          <Image
-            source={Map}
-            style={styles.map}
-          />
+          <Hyperlink component={TouchableOpacity} url={`https://www.google.pl/maps/place/${place}`}>
+            <Image source={Map} style={styles.mapImage} />
+            <Text style={styles.mapShow}>POKAŻ</Text>
+          </Hyperlink>
         </FlatCardItem>
       </FlatCard>
     );

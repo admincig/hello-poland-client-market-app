@@ -13,21 +13,31 @@ class Hyperlink extends Component {
   handlePress = (url) => Linking.openURL(url);
 
   render() {
-    const { children, url } = this.props;
+    const { children, component, url, ...props } = this.props;
+    const ElementComponent = component || Text;
 
     return (
-      <Text
+      <ElementComponent
         onPress={() => this.handlePress(url)}
-        style={styles.text}
+        style={!component ? styles.text : null}
+        {...props}
       >
         {children}
-      </Text>
+      </ElementComponent>
     );
   }
 }
 
 Hyperlink.propTypes = {
   url: PropTypes.string.isRequired,
+  component: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.node,
+  ]),
+};
+
+Hyperlink.defaultProps = {
+  component: null,
 };
 
 export default Hyperlink;
