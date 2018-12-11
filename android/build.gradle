@@ -40,6 +40,18 @@ allprojects {
   }
 }
 
+subprojects {
+  if (project.name.contains('react-native-image-picker')
+      || project.name.contains('react-native-vector-icons')) {
+    buildscript {
+      repositories {
+        jcenter()
+        maven { url "https://dl.bintray.com/android/android-tools/"  }
+      }
+    }
+  }
+}
+
 task clean(type: Delete) {
   delete rootProject.buildDir
 }
