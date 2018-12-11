@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
 
 const FloatingButton = ({ onPress, price }) => {
   const isDisabled = price < 0;
-  const text = `${i18n.pricePrefix} ${priceToString(price, { decimal: 0 })} zł`;
+  const text = `${i18n.pricePrefix} ${priceToString(price)} zł`;
 
   return (
     <OrderButton

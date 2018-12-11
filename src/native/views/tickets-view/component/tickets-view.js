@@ -45,12 +45,17 @@ class TicketsView extends Component {
     selectedEntry: 0,
     totalEntries: 0,
   };
+  
   componentWillMount() {
-    const { fetchTicketItem, isConnected, match } = this.props;
+    const { fetchTicketItem, isAuthenticated, isConnected, match } = this.props;
     const { params: { id }} = match;
 
-    if (isConnected) {
-      fetchTicketItem(id);
+    if (isAuthenticated) {
+      if (isConnected) {
+        fetchTicketItem(id);
+      }
+    } else {
+      this.handleAuthRedirect();
     }
   }
 
@@ -79,6 +84,12 @@ class TicketsView extends Component {
 
   getBarcodeByEntryValue = (barcodes, value) => {
     return barcodes.find(({ value: barcodeValue }) => barcodeValue === value) || {};
+  };
+
+  handleAuthRedirect = () => {
+    const { history, loginViewConfig, ticketsListConfig } = this.props;
+
+    history.push(`${loginViewConfig.path}?redirect=${ticketsListConfig.path}`);
   };
 
   handleCardChange = (selectedEntry) => this.setState({ selectedEntry });
@@ -160,7 +171,9 @@ TicketsView.propTypes = {
     value: PropTypes.string,
   })).isRequired,
   fetchTicketItem: PropTypes.func.isRequired,
+  isAuthenticated: PropTypes.bool.isRequired,
   isConnected: PropTypes.bool,
+  loginViewConfig: PropTypes.shape({}).isRequired,
   setBarcode: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     id: PropTypes.number,
@@ -177,6 +190,7 @@ TicketsView.propTypes = {
       name: PropTypes.string,
     }),
   }).isRequired,
+  ticketsListConfig: PropTypes.shape({}).isRequired,
 };
 
 export default TicketsView;
