@@ -14,7 +14,9 @@ import ViewComponent from './component/tickets-list';
 const mapStateToProps = state => ({
   isAuthenticated: profileSelectors.isAuthenticated(state),
   isConnected: state.network.isConnected,
+  loginViewConfig: configSelectors.getViewByName(state, 'AccountLoginView'),
   tickets: ticketSelectors.getTickets(state),
+  ticketsListConfig: configSelectors.getViewByName(state, 'TicketsList'),
   ticketsViewConfig: configSelectors.getViewByName(state, 'TicketsView'),
 });
 

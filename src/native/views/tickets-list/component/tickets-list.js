@@ -48,11 +48,15 @@ class TicketsList extends Component {
   };
 
   componentDidMount() {
-    const { setTitle } = this.props;
+    const { isAuthenticated, setTitle } = this.props;
 
-    setTitle(i18n.title);
+    if (isAuthenticated) {
+      setTitle(i18n.title);
 
-    this.handleTicketsFetch();
+      this.handleTicketsFetch();
+    } else {
+      this.handleAuthRedirect();
+    }
   }
 
   handleActionPress = (actionType, ticketId) => {
@@ -66,6 +70,12 @@ class TicketsList extends Component {
         ]
       );
     }
+  };
+
+  handleAuthRedirect = () => {
+    const { history, loginViewConfig, ticketsListConfig } = this.props;
+
+    history.push(`${loginViewConfig.path}?redirect=${ticketsListConfig.path}`);
   };
 
   handleTicketDelete = (ticketId) => {
@@ -143,6 +153,7 @@ TicketsList.propTypes = {
   fetchTicketsList: PropTypes.func.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   isConnected: PropTypes.bool,
+  loginViewConfig: PropTypes.shape({}).isRequired,
   setTitle: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number.isRequired,
@@ -160,6 +171,7 @@ TicketsList.propTypes = {
     }).isRequired,
   })).isRequired,
   ticketsViewConfig: PropTypes.shape({}).isRequired,
+  ticketsListConfig: PropTypes.shape({}).isRequired,
 };
 
 export default TicketsList;
