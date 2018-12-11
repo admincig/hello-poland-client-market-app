@@ -70,6 +70,7 @@ class SightEventsView extends Component {
       return -1;
     }
 
+    console.log(ticket);
     return ticket.price;
   };
 
