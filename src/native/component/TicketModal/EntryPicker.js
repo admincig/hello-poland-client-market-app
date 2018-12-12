@@ -34,6 +34,11 @@ const classes = StyleSheet.create({
     marginRight: 8,
     marginLeft: 8,
   },
+  availability: {
+    color: theme.secondaryColor,
+    fontSize: 12,
+    fontWeight: '500',
+  },
   name: {
     color: theme.secondaryColor,
     fontWeight: '500',
@@ -52,41 +57,55 @@ const classes = StyleSheet.create({
   },
 });
 
+const getTicketAvailability = (availableTicketsNumber) => {
+  let availability = 'Bez limitu';
+
+  if (availableTicketsNumber === 0) {
+    availability = 'Brak';
+  } else if (availableTicketsNumber > 0) {
+    availability = `do ${availableTicketsNumber} szt.`;
+  }
+
+  return availability;
+};
+
 const EntryPicker = ({
   entry, onAddButtonClick, onRemoveButtonClick, value
-}) => (
-  <Card
-    key={entry.id}
-    style={classes.card}
-  >
-    <CardItem cardBody>
-      <View style={classes.details}>
-        <Text style={classes.name}>{entry.name}</Text>
-        <Text style={classes.price}>
-          {`${formatPrice({ currency: 'PLN', value: entry.price })}`}
-        </Text>
-      </View>
-      <View style={classes.border} />
-      <View style={classes.buttons}>
-        <IconButton
-          color={theme.brandPrimary}
-          name='minus-circle'
-          onPress={onRemoveButtonClick}
-          size={28}
-          style={classes.icon}
-        />
-        <Text style={classes.quantity} >{value}</Text>
-        <IconButton
-          color={theme.brandPrimary}
-          name='plus-circle'
-          onPress={onAddButtonClick}
-          size={28}
-          style={classes.icon}
-        />
-      </View>
-    </CardItem>
-  </Card>
-);
+}) => {
+  const { availableTicketsNumber, name, price } = entry;
+  const formattedPrice = formatPrice({ currency: 'PLN', value: price });
+  const availability = getTicketAvailability(availableTicketsNumber);
+
+  return (
+    <Card key={entry.id} style={classes.card}>
+      <CardItem cardBody>
+        <View style={classes.details}>
+          <Text style={classes.name}>{name}</Text>
+          <Text style={classes.price}>{formattedPrice}</Text>
+          <Text style={classes.availability}>{`Dostępność: ${availability}`}</Text>
+        </View>
+        <View style={classes.border} />
+        <View style={classes.buttons}>
+          <IconButton
+            color={theme.brandPrimary}
+            name='minus-circle'
+            onPress={onRemoveButtonClick}
+            size={28}
+            style={classes.icon}
+          />
+          <Text style={classes.quantity} >{value}</Text>
+          <IconButton
+            color={theme.brandPrimary}
+            name='plus-circle'
+            onPress={onAddButtonClick}
+            size={28}
+            style={classes.icon}
+          />
+        </View>
+      </CardItem>
+    </Card>
+  );
+};
 
 EntryPicker.propTypes = {
   entry: PropTypes.shape({
