@@ -171,6 +171,7 @@
 				8D34C7FE3D99F20E5EA1B18A /* [CP] Embed Pods Frameworks */,
 				AA38385B7D8D0854176B72FC /* [CP] Copy Pods Resources */,
 				19D233B7204FDD7D0087ED51 /* Bundle Expo Assets */,
+				8E6EF33921F9CDE500B04D3C /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -286,6 +287,24 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		8E6EF33921F9CDE500B04D3C /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" 36074a7b8133b53bc724c56d4f758cb20985eb29 0810d79664cade2c049e5e3d908f0d2193501ca1199750d79c8bfbffb6ceeb3f\n";
 		};
 		AA38385B7D8D0854176B72FC /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
