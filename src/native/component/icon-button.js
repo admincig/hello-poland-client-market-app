@@ -12,18 +12,10 @@ const IconButton = ({
   const { style } = rest;
 
   return (
-    <TouchableComponent
-      onPress={onPress}
-    >
+    <TouchableComponent onPress={onPress}>
       <IconComponent
         {...rest}
-        style={[
-          {
-            paddingHorizontal: 4,
-            paddingVertical: 4,
-          },
-          style
-        ]}
+        style={[{ paddingHorizontal: 4, paddingVertical: 4 }, style]}
       />
     </TouchableComponent>
   );
@@ -31,13 +23,15 @@ const IconButton = ({
 
 IconButton.propTypes = {
   iconComponent: PropTypes.oneOfType([
-    PropTypes.number,
     PropTypes.func,
+    PropTypes.number,
+    PropTypes.shape({}),
   ]),
   onPress: PropTypes.func,
   touchableComponent: PropTypes.oneOfType([
-    PropTypes.number,
     PropTypes.func,
+    PropTypes.number,
+    PropTypes.shape({}),
   ]),
 };
 

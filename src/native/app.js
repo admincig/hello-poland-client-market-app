@@ -10,16 +10,23 @@ import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import createRoutes from './services/router-native';
 
 class App extends Component {
-  componentWillMount() {
-    const { fetchProfile, redirects, views } = this.props;
+  constructor(props) {
+    super(props);
+
+    const { redirects, views } = props;
+
     this.generateRoutes(views, redirects);
+  }
+
+  componentDidMount() {
+    const { fetchProfile } = this.props;
     fetchProfile();
   }
 
-  componentWillReceiveProps({ redirects, views }) {
+  componentDidUpdate({ redirects: r, views: v }) {
     const {
-      redirects: r,
-      views: v,
+      redirects,
+      views,
     } = this.props;
 
     if (r !== redirects || v !== views) {

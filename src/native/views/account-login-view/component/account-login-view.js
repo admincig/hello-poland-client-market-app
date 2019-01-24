@@ -37,7 +37,8 @@ class AccountLoginView extends Component {
     isTOSAccepted: true,
   };
 
-  componentWillReceiveProps({ isAuthenticated, location, profile, viewConfig }) {
+  componentDidUpdate() {
+    const { isAuthenticated, location, profile, viewConfig } = this.props;
     const { search } = location;
     const params = search.length && search.substring(1).split('&');
 
@@ -53,7 +54,7 @@ class AccountLoginView extends Component {
     }
   }
 
-  componentWillMount() {
+  componentDidMount() {
     this.setHeaderTitle(i18n.title, this.props);
   }
 
@@ -123,13 +124,35 @@ class AccountLoginView extends Component {
               checked={isTOSAccepted}
               onPress={(event, isTOSAccepted) => this.handleCheckboxPress({ isTOSAccepted })}
             >
-              <Text style={styles.agreement}>
-                Akceptuję
-                <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
-                oraz
-                <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink>
-                platformy Hello! Poland.
-              </Text>
+              <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
+                <Text style={styles.agreement}>
+                  Akceptuję
+                </Text>
+                <Text style={styles.agreement}>
+                  <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
+                </Text>
+                <Text style={styles.agreement}>
+                  oraz
+                </Text>
+                <Text style={styles.agreement}>
+                  <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę </Hyperlink>
+                </Text>
+                <Text style={styles.agreement}>
+                  <Hyperlink url="https://hello-poland.pl/about/privacy-policy">Prywatności </Hyperlink>
+                </Text>
+                <Text style={styles.agreement}>
+                  platformy&nbsp;
+                </Text>
+                <Text style={styles.agreement}>
+                  Hello!&nbsp;
+                </Text>
+                <Text style={styles.agreement}>
+                  Poland
+                </Text>
+              </View>
+              {/*<Text style={styles.agreement}>*/}
+                {/*Akceptuję <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink> oraz <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink> platformy Hello! Poland.*/}
+              {/*</Text>*/}
             </Agreement>
           </View>
         </View>

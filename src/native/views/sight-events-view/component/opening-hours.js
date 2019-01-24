@@ -22,12 +22,12 @@ class SightOpeningHours extends Component {
     openingHours: [],
   };
 
-  componentWillMount() {
+  componentDidMount() {
     this.setOpeningHours(this.props);
   }
 
-  componentWillReceiveProps(nextProps) {
-    this.setOpeningHours(nextProps);
+  componentDidUpdate() {
+    this.setOpeningHours(this.props);
   }
 
   fillMissingDays = (items) => {

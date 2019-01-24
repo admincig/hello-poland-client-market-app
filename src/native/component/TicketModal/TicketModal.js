@@ -33,7 +33,6 @@ const classes = StyleSheet.create({
 });
 
 function getDisplayedDate(date, poolId, step = 1) {
-  console.log(date, poolId, step);
   if (!date) {
     return null;
   }

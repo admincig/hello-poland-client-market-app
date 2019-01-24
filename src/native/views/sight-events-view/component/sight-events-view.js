@@ -21,8 +21,8 @@ class SightEventsView extends Component {
     modalVisible: false,
   };
 
-  componentWillUpdate(nextProps) {
-    const { sightEvent } = nextProps;
+  componentDidUpdate() {
+    const { sightEvent } = this.props;
 
     if (sightEvent && sightEvent.name) {
       this.setHeaderTitle(sightEvent.name);

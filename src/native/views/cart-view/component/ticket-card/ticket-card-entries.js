@@ -37,41 +37,19 @@ const styles = StyleSheet.create({
 
 const TickatCardEntries = ({ entries }) => (
   <CardItem style={styles.card}>
-    <Image
-      source={CartTicket}
-      style={styles.image}
-    />
+    <Image source={CartTicket} style={styles.image} />
     <View style={styles.list} >
       {
         entries.map((entry) => (
-          <View
-            key={entry.id}
-            style={styles.row}
-          >
-            <Text
-              style={[
-                styles.text,
-                styles.padded,
-              ]}
-            >
+          <View key={entry.id} style={styles.row}>
+            <Text style={[styles.text, styles.padded]}>
               {entry.name}
             </Text>
             <View style={styles.row} >
-              <Text
-                style={[
-                  styles.text,
-                  styles.padded,
-                ]}
-              >
+              <Text style={[styles.text, styles.padded]}>
                 {`${priceToString(entry.price)} zł x `}
               </Text>
-              <Text
-                style={[
-                  styles.text,
-                  styles.padded,
-                  styles.quantity,
-                ]}
-              >
+              <Text style={[styles.text, styles.padded, styles.quantity]}>
                 {entry.quantity}
               </Text>
             </View>

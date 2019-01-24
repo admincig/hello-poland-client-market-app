@@ -46,7 +46,7 @@ class TicketsView extends Component {
     totalEntries: 0,
   };
   
-  componentWillMount() {
+  componentDidMount() {
     const { fetchTicketItem, isAuthenticated, isConnected, match } = this.props;
     const { params: { id }} = match;
 
@@ -59,8 +59,8 @@ class TicketsView extends Component {
     }
   }
 
-  componentWillReceiveProps(nextProps) {
-    const { barcodes, ticket, isConnected } = nextProps;
+  componentDidUpdate() {
+    const { barcodes, ticket, isConnected } = this.props;
 
     if (Object.keys(ticket).length) {
       const { entries } = ticket;

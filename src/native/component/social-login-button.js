@@ -36,8 +36,7 @@ const styles = StyleSheet.create({
   text: {
     flex: 1,
     fontFamily: 'PalanquinDark_semibold',
-    fontSize: Platform.OS === 'ios' ? 15 : 18,
-    lineHeight: 60,
+    fontSize: 18,
   },
 });
 
@@ -60,27 +59,15 @@ const SocialLoginButton = ({ color, disabled, icon, style, text, theme, ...rest 
   ];
 
   return (
-    <Button
-      disabled={!!disabled}
-      style={buttonStyles}
-      {...rest}
-    >
+    <Button disabled={!!disabled} style={buttonStyles} {...rest}>
       {icon != null && icon !== '' ?
         <View style={styles.separator} >
-          <Image
-            source={icon}
-            style={iconStyles}
-          />
+          <Image source={icon} style={iconStyles} />
         </View>
         :
         null
       }
-      <Text
-        style={textStyles}
-        uppercase={false}
-      >
-        {text}
-      </Text>
+      <Text style={textStyles} uppercase={false}>{text}</Text>
     </Button>
   );
 };

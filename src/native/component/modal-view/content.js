@@ -7,7 +7,7 @@ class ModalContent extends Component {
     const {
       children,
       style,
-      ...rest,
+      ...rest
     } = this.props;
 
     return (

@@ -28,11 +28,7 @@ class SightEventsList extends Component {
   };
 
   render() {
-    const {
-      clearSearchResults,
-      fetchSearchResults,
-      sightEvents,
-    } = this.props;
+    const { clearSearchResults, fetchSearchResults, sightEvents } = this.props;
 
     return (
       <Content

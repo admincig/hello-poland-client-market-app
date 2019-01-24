@@ -6,7 +6,9 @@ import configureStore from '../../native/store';
 import config from '../../config/native.config';
 
 class StoreProvider extends Component {
-  componentWillMount() {
+  constructor(props) {
+    super(props);
+
     const configuredStore = configureStore({ config });
 
     this.persistor = configuredStore.persistor;

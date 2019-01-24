@@ -107,7 +107,7 @@ class ExpandedMenuView extends Component {
                   </Left>
                   <Right>
                     <Icon
-                      color={component ? null : classes.disabled}
+                      color={component ? null : theme.btnDisabledBg}
                       name='chevron-right'
                       size={24}
                     />
