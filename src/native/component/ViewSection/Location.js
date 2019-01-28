@@ -11,6 +11,10 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: 'space-between',
     flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  directionsContainer: {
+    marginTop: 10,
   },
   mapImage: {
     height: (160 / 3),
@@ -47,7 +51,9 @@ class ViewSectionLocation extends React.Component {
     }
 
     const { location } = this.props;
-    const { city, street, zipCode } = location || {};
+    const {
+      city, directions, street, zipCode,
+    } = location || {};
     const place = `${street}, ${zipCode} ${city}`.replace(/ /g, '+');
 
     return (
@@ -62,10 +68,15 @@ class ViewSectionLocation extends React.Component {
               {`${zipCode ? zipCode + ' ' : ''}${city}`}
             </Text>
           </View>
-          <Hyperlink component={TouchableOpacity} url={`https://www.google.pl/maps/place/${place}`}>
-            <Image source={Map} style={styles.mapImage} />
-            <Text style={styles.mapShow}>POKAŻ</Text>
-          </Hyperlink>
+          <View>
+            <Hyperlink component={TouchableOpacity} url={`https://www.google.pl/maps/place/${place}`}>
+              <Image source={Map} style={styles.mapImage} />
+              <Text style={styles.mapShow}>POKAŻ</Text>
+            </Hyperlink>
+          </View>
+        </FlatCardItem>
+        <FlatCardItem style={[styles.container, styles.directionsContainer]}>
+          <Text style={flatStyles.cardBody}>{directions}</Text>
         </FlatCardItem>
       </FlatCard>
     );
