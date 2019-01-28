@@ -23,7 +23,7 @@ android {
     applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 26
-    versionCode 129
+    versionCode 130
     versionName '1.1.0'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
