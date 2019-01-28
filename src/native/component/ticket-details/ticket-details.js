@@ -9,6 +9,7 @@ import TicketDetailsBarcode from './ticket-details-barcode';
 
 const styles = StyleSheet.create({
   card: {
+    flexShrink: 1,
     justifyContent: 'space-between',
   },
 });
