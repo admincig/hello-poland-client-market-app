@@ -186,12 +186,7 @@ class CartView extends Component {
           {tickets.length
             ? <View style={styles.summary} >
                 <Text style={styles.text} >{i18n.totalCost}</Text>
-                <Text
-                  style={[
-                    styles.text,
-                    styles.price,
-                  ]}
-                >
+                <Text style={[styles.text, styles.price]}>
                   {`${priceToString(totalCartPrice)} zł`}
                 </Text>
               </View>

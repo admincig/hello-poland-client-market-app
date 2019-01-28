@@ -43,8 +43,8 @@ function getTicketsNumber(availableTicketsNumber) {
   return availableTicketsNumber;
 }
 
-function getTicketPoolDate(startDate, endDate) {
-  if (isWholeDay(startDate, endDate)) {
+function getTicketPoolDate(startDate, wholeDay) {
+  if (wholeDay) {
     return i18n.wholeDayEvent;
   }
 
@@ -70,7 +70,7 @@ const TicketPool = ({ onPress, selected, ticketPool }) => (
           {ticketPool.name}
         </Text>
         <Text note>
-          {`${i18n.eventTime} ${getTicketPoolDate(ticketPool.startDate, ticketPool.endDate)}`}
+          {`${i18n.eventTime} ${getTicketPoolDate(ticketPool.startDate, ticketPool.wholeDay)}`}
         </Text>
         <Text note>
           {`${i18n.availableTickets} ${getTicketsNumber(ticketPool.availableTicketsNumber)}`}

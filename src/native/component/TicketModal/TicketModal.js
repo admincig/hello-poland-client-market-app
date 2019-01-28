@@ -32,14 +32,14 @@ const classes = StyleSheet.create({
   },
 });
 
-function getDisplayedDate(date, poolId, step = 1) {
+function getDisplayedDate(date, poolId, wholeDay) {
   if (!date) {
     return null;
   }
 
   let dateFormat = 'DD.MM.YYYY';
 
-  if (step > 1 && poolId) {
+  if (Number.isInteger(poolId) && !wholeDay) {
     dateFormat = `${dateFormat} HH:mm`;
   }
 
@@ -71,15 +71,26 @@ const TicketModal = ({
       {({
           activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
           isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice, totalTicketsQty, poolId,
-          getEntriesByPropName, getTicketDefinitions, handleAgreementChange,
+          getEntriesByPropName, getTicketPoolById, getTicketDefinitions, handleAgreementChange,
           handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
           handlePoolChange,
         }) => {
         const entriesQty = getEntriesByPropName('quantity');
+        const { ticketPoolDefinitions } = sightEvent;
+        const { city } = sightEvent.location || {};
+        const { ticketPools: availableTicketPools } = availableTickets || {};
         let location = sightEvent.name || '';
+        let wholeDay = false;
 
-        if (sightEvent.name && sightEvent.location && sightEvent.location.city) {
-          location = `${location}, ${sightEvent.location.city}`;
+        if (city) {
+          location = `${location}, ${city}`;
+        }
+
+        if (Array.isArray(availableTicketPools) && Number.isInteger(poolId)) {
+          const selectedPool = getTicketPoolById(availableTicketPools, poolId);
+          const { wholeDay: isWholeDay } = selectedPool; // linter
+
+          wholeDay = isWholeDay;
         }
 
         return (
@@ -96,7 +107,7 @@ const TicketModal = ({
             />
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
-                date={getDisplayedDate(date, poolId, activeStep)}
+                date={getDisplayedDate(date, poolId, wholeDay)}
                 location={location}
                 title={i18n.title[activeStep]}
               />
@@ -104,7 +115,7 @@ const TicketModal = ({
                 ? <CalendarView
                     date={date}
                     onDayPress={handleDateChange}
-                    poolDefinitions={sightEvent.ticketPoolDefinitions}
+                    poolDefinitions={ticketPoolDefinitions}
                   />
                 : null
               }

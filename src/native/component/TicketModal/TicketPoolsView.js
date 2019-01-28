@@ -22,6 +22,7 @@ TicketPoolsView.propTypes = {
     availableTicketsNumber: PropTypes.number,
     name: PropTypes.string,
     startDate: PropTypes.string,
+    wholeDay: PropTypes.bool,
   })).isRequired,
   onPoolSelect: PropTypes.func,
   selectedPoolId: PropTypes.number,

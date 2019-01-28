@@ -109,10 +109,7 @@ class TicketsList extends Component {
         <Content
           contentContainerStyle={styles.content}
           refreshControl={(
-            <RefreshControl
-              refreshing={isRefreshing}
-              onRefresh={this.handleTicketsFetch}
-            />
+            <RefreshControl refreshing={isRefreshing} onRefresh={this.handleTicketsFetch} />
           )}
         >
           {tickets.length ?
@@ -132,13 +129,9 @@ class TicketsList extends Component {
             ))
             :
             <View style={styles.emptyList}>
-              {isAuthenticated ?
-                <EmptyResults
-                  message={i18n.emptyList}
-                  refreshHandler={this.handleTicketsFetch}
-                />
-                :
-                <Text style={{ textAlign: 'center' }}>{i18n.unauthorized}</Text>
+              {isAuthenticated
+                ? <EmptyResults message={i18n.emptyList} refreshHandler={this.handleTicketsFetch} />
+                : <Text style={{ textAlign: 'center' }}>{i18n.unauthorized}</Text>
               }
             </View>
           }
