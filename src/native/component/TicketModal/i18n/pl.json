@@ -56,6 +56,11 @@
   "errorMessage": "Błąd podczas przetwarzania danych.\nSpróbuj ponownie później.",
   "eventTime": "Godzina:",
   "selectTicket": "Należy wybrać bilet",
+  "ticketAvailability": {
+    "available": "Dostępne bilety: {{availableTicketsNumber}} szt.",
+    "unavailable": "Dostępne bilety: Brak",
+    "unlimited": ""
+  },
   "title": {
     "1": "Wybierz termin",
     "2": "Wybierz rodzaj biletu",

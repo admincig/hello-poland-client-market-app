@@ -7,7 +7,7 @@ import theme from '../../services/native-base-theme/variables/platform';
 import { format as formatPrice } from '../../utils/price';
 import EntryPicker from './EntryPicker';
 import i18n from './i18n/pl';
-import ValidationMessage from "../validation-message";
+import ValidationMessage from '../validation-message';
 
 const classes = StyleSheet.create({
   card: {
@@ -26,8 +26,24 @@ const classes = StyleSheet.create({
   },
 });
 
+const getTicketAvailabilityText = (totalTicketsNumber, selectedTicketsNumber, options = {}) => {
+  const t = options.i18n || {};
+  const { unlimited, unavailable, available } = t;
+  const availableTicketsNumber = totalTicketsNumber - selectedTicketsNumber;
+  let availability = unlimited;
+
+  if (totalTicketsNumber === 0) {
+    availability = unavailable;
+  } else if (totalTicketsNumber > 0) {
+    availability = available.replace('{{availableTicketsNumber}}', availableTicketsNumber);
+  }
+
+  return availability;
+};
+
+
 const EntryPickerView = ({
-  onTicketsQtyChange, entries, entriesQty, totalPrice, totalTicketsQty,
+  onTicketsQtyChange, entries, entriesQty, maxValue, totalPrice, totalTicketsQty,
 }) => (
   <View>
     {entries.map(entry => (
@@ -42,6 +58,10 @@ const EntryPickerView = ({
             entry={entry}
             onAddButtonClick={increase}
             onRemoveButtonClick={decrease}
+            maxValue={maxValue}
+            ticketAvailability={
+              getTicketAvailabilityText(entry.availableTicketsNumber, value, { i18n: i18n.ticketAvailability })
+            }
             value={value}
           />
         )}
@@ -76,11 +96,13 @@ EntryPickerView.propTypes = {
     price: PropTypes.number.isRequired,
   })).isRequired,
   entriesQty: PropTypes.shape({}).isRequired,
+  maxValue: PropTypes.number,
   totalPrice: PropTypes.number,
   totalTicketsQty: PropTypes.number,
 };
 
 EntryPickerView.defaultProps = {
+  maxValue: -1,
   totalPrice: 0,
 };
 
