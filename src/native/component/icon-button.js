@@ -4,6 +4,7 @@ import { TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 
 const IconButton = ({
+  disabled,
   iconComponent: IconComponent,
   onPress,
   touchableComponent: TouchableComponent,
@@ -12,16 +13,21 @@ const IconButton = ({
   const { style } = rest;
 
   return (
-    <TouchableComponent onPress={onPress}>
+    <TouchableComponent onPress={disabled ? null : onPress}>
       <IconComponent
         {...rest}
-        style={[{ paddingHorizontal: 4, paddingVertical: 4 }, style]}
+        style={[
+          { paddingHorizontal: 4, paddingVertical: 4 },
+          style,
+          disabled && { color: '#b5b5b5' }
+        ]}
       />
     </TouchableComponent>
   );
 };
 
 IconButton.propTypes = {
+  disabled: PropTypes.bool,
   iconComponent: PropTypes.oneOfType([
     PropTypes.func,
     PropTypes.number,
@@ -36,6 +42,7 @@ IconButton.propTypes = {
 };
 
 IconButton.defaultProps = {
+  disabled: false,
   iconComponent: Icon,
   onPress: () => {},
   touchableComponent: TouchableOpacity,

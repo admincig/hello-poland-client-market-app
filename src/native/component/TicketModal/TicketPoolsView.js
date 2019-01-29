@@ -8,7 +8,7 @@ const TicketPoolsView = ({
 }) => Array.isArray(availableTickets) && availableTickets.length
   ? availableTickets.map((ticketPool) => (
       <TicketPool
-        key={ticketPool.id}
+        key={`${ticketPool.id}-${ticketPool.name}`}
         selected={selectedPoolId === ticketPool.id}
         ticketPool={ticketPool}
         onPress={onPoolSelect}

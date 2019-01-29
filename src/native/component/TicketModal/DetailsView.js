@@ -43,11 +43,12 @@ const classes = StyleSheet.create({
 });
 
 const DetailsView = ({
-  date, location, title,
+  date, location, ticketAvailability, title,
 }) => {
   const details = [
     { iconName: 'map-pin', label: location },
     { iconName: 'calendar', label: date },
+    { iconName: 'tag', label: ticketAvailability },
   ];
 
   return (
@@ -56,17 +57,12 @@ const DetailsView = ({
       {details.length
         ? details.map(({ iconName, label }) => {
             if (!label || label.length === 0) {
-              return <View key={label} style={classes.spacer}/>;
+              return null;
             }
 
             return (
               <View key={label} style={classes.row}>
-                <Icon
-                  color='#3e3e3e'
-                  name={iconName}
-                  size={32}
-                  style={classes.icon}
-                />
+                <Icon color='#3e3e3e' name={iconName} size={32} style={classes.icon} />
                 <View style={classes.textWrapper}>
                   <Text style={classes.text}>{label}</Text>
                 </View>
@@ -82,7 +78,12 @@ const DetailsView = ({
 DetailsView.propTypes = {
   date: PropTypes.string,
   location: PropTypes.string.isRequired,
+  ticketAvailability: PropTypes.string,
   title: PropTypes.string.isRequired,
+};
+
+DetailsView.defaultProps = {
+  ticketAvailability: '',
 };
 
 export default DetailsView;

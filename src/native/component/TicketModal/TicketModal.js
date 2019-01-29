@@ -46,6 +46,21 @@ function getDisplayedDate(date, poolId, step = 1) {
   return format(date, dateFormat);
 }
 
+const getTicketAvailabilityText = (totalTicketsNumber, selectedTicketsNumber, options = {}) => {
+  const t = options.i18n || {};
+  const { unlimited, unavailable, available } = t;
+  const availableTicketsNumber = totalTicketsNumber - selectedTicketsNumber;
+  let availability = unlimited;
+
+  if (totalTicketsNumber === 0) {
+    availability = unavailable;
+  } else if (totalTicketsNumber > 0) {
+    availability = available.replace('{{availableTicketsNumber}}', availableTicketsNumber);
+  }
+
+  return availability;
+};
+
 const TicketModal = ({
   cartItemId, onClose, onSubmit, sightEventId, visible, ...props,
 }) => (
@@ -69,17 +84,22 @@ const TicketModal = ({
       sightEventId={sightEventId}
     >
       {({
-          activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
-          isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice, totalTicketsQty, poolId,
-          getEntriesByPropName, getTicketDefinitions, handleAgreementChange,
-          handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
-          handlePoolChange,
+          activeStep, availableTickets, availablePoolTicketsQty, checkedAgreements, date,
+          isNextButtonActive, isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice,
+          totalTicketsQty, poolId, getEntriesByPropName, getTicketDefinitions,
+          handleAgreementChange, handleDateChange, handleEntryChange, handleNextButtonClick,
+          handlePrevButtonClick, handlePoolChange,
         }) => {
         const entriesQty = getEntriesByPropName('quantity');
         let location = sightEvent.name || '';
+        let selectedEntriesQty = 0;
 
         if (sightEvent.name && sightEvent.location && sightEvent.location.city) {
           location = `${location}, ${sightEvent.location.city}`;
+        }
+
+        if (activeStep === 3) {
+          selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
         }
 
         return (
@@ -99,6 +119,10 @@ const TicketModal = ({
                 date={getDisplayedDate(date, poolId, activeStep)}
                 location={location}
                 title={i18n.title[activeStep]}
+                ticketAvailability={activeStep === 3 && availablePoolTicketsQty >= 0
+                  ? getTicketAvailabilityText(availablePoolTicketsQty, selectedEntriesQty, { i18n: i18n.ticketAvailability })
+                  : ''
+                }
               />
               {activeStep === 1
                 ? <CalendarView
@@ -123,6 +147,7 @@ const TicketModal = ({
                       ({ id, value }) => handleEntryChange(id, { quantity: value })
                     }
                     entries={ticketDefinitions}
+                    maxValue={availablePoolTicketsQty - selectedEntriesQty}
                     totalPrice={totalPrice}
                     totalTicketsQty={totalTicketsQty}
                   />

@@ -35,14 +35,6 @@ const classes = StyleSheet.create({
   }
 });
 
-function getTicketsNumber(availableTicketsNumber) {
-  if (availableTicketsNumber < 0) {
-    return i18n.unlimitedTickets;
-  }
-
-  return availableTicketsNumber;
-}
-
 function getTicketPoolDate(startDate, endDate) {
   if (isWholeDay(startDate, endDate)) {
     return i18n.wholeDayEvent;
@@ -51,34 +43,50 @@ function getTicketPoolDate(startDate, endDate) {
   return format(startDate, 'HH:mm');
 }
 
-const TicketPool = ({ onPress, selected, ticketPool }) => (
-  <Card
-    style={[classes.card, selected ? classes.selected : null]}
-  >
-    <CardItem
-      button
-      cardBody
-      onPress={() => {
-        if (onPress && ticketPool.availableTicketsNumber !== 0) {
-          onPress(ticketPool.id)
-        }
-      }}
-      style={ticketPool.availableTicketsNumber === 0 ? classes.unavailable : null}
-    >
-      <View style={classes.details}>
-        <Text style={[classes.name, selected ? classes.nameSelected : null]}>
-          {ticketPool.name}
-        </Text>
-        <Text note>
-          {`${i18n.eventTime} ${getTicketPoolDate(ticketPool.startDate, ticketPool.endDate)}`}
-        </Text>
-        <Text note>
-          {`${i18n.availableTickets} ${getTicketsNumber(ticketPool.availableTicketsNumber)}`}
-        </Text>
-      </View>
-    </CardItem>
-  </Card>
-);
+const TicketPool = ({ onPress, selected, ticketPool }) => {
+  const {
+    availableTicketsNumber, endDate, id, name, startDate, ticketDefinitions,
+  } = ticketPool;
+  let availableTickets = i18n.unlimitedTickets;
+
+  const ticketLimitNumber = ticketDefinitions
+    .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
+
+  if (availableTicketsNumber > -1) {
+    availableTickets = availableTicketsNumber;
+  } else if (ticketLimitNumber > -1) {
+    availableTickets = ticketLimitNumber;
+  }
+
+  const hasExceededLimit = availableTicketsNumber === 0 || ticketLimitNumber === 0;
+
+  return (
+    <Card style={[classes.card, selected ? classes.selected : null]}>
+      <CardItem
+        button
+        cardBody
+        onPress={() => {
+          if (onPress && !hasExceededLimit) {
+            onPress(id)
+          }
+        }}
+        style={hasExceededLimit ? classes.unavailable : null}
+      >
+        <View style={classes.details}>
+          <Text style={[classes.name, selected ? classes.nameSelected : null]}>
+            {name}
+          </Text>
+          <Text note>
+            {`${i18n.eventTime} ${getTicketPoolDate(startDate, endDate)}`}
+          </Text>
+          <Text note>
+            {`${i18n.availableTickets} ${availableTickets}`}
+          </Text>
+        </View>
+      </CardItem>
+    </Card>
+  );
+};
 
 TicketPool.propTypes = {
   onPress: PropTypes.func,

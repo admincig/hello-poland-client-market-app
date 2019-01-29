@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Card, CardItem, Text } from 'native-base';
+import Icon from 'react-native-vector-icons/Feather';
 import theme from '../../services/native-base-theme/variables/platform';
 import IconButton from '../icon-button';
 import { format as formatPrice } from '../../utils/price';
@@ -31,13 +32,16 @@ const classes = StyleSheet.create({
     paddingLeft: 8,
   },
   icon: {
-    marginRight: 8,
-    marginLeft: 8,
+    marginRight: 4,
   },
   availability: {
     color: theme.secondaryColor,
     fontSize: 12,
     fontWeight: '500',
+  },
+  availabilityContainer: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
   },
   name: {
     color: theme.secondaryColor,
@@ -57,24 +61,16 @@ const classes = StyleSheet.create({
   },
 });
 
-const getTicketAvailability = (availableTicketsNumber) => {
-  let availability = 'Bez limitu';
-
-  if (availableTicketsNumber === 0) {
-    availability = 'Brak';
-  } else if (availableTicketsNumber > 0) {
-    availability = `do ${availableTicketsNumber} szt.`;
-  }
-
-  return availability;
-};
-
 const EntryPicker = ({
-  entry, onAddButtonClick, onRemoveButtonClick, value
+  entry, onAddButtonClick, onRemoveButtonClick, maxValue, ticketAvailability, value
 }) => {
   const { availableTicketsNumber, name, price } = entry;
   const formattedPrice = formatPrice({ currency: 'PLN', value: price });
-  const availability = getTicketAvailability(availableTicketsNumber);
+  let addButtonDisabled = value === availableTicketsNumber;
+
+  if (maxValue >= 0) {
+    addButtonDisabled = maxValue === 0;
+  }
 
   return (
     <Card key={entry.id} style={classes.card}>
@@ -82,11 +78,20 @@ const EntryPicker = ({
         <View style={classes.details}>
           <Text style={classes.name}>{name}</Text>
           <Text style={classes.price}>{formattedPrice}</Text>
-          <Text style={classes.availability}>{`Dostępność: ${availability}`}</Text>
+          {ticketAvailability && ticketAvailability.length
+            ? (
+              <View style={classes.availabilityContainer}>
+                <Icon color='#3e3e3e' name="tag" size={12} style={classes.icon} />
+                <Text style={classes.availability}>{ticketAvailability}</Text>
+              </View>
+            )
+            : null
+          }
         </View>
         <View style={classes.border} />
         <View style={classes.buttons}>
           <IconButton
+            disabled={value === 0}
             color={theme.brandPrimary}
             name='minus-circle'
             onPress={onRemoveButtonClick}
@@ -96,6 +101,7 @@ const EntryPicker = ({
           <Text style={classes.quantity} >{value}</Text>
           <IconButton
             color={theme.brandPrimary}
+            disabled={addButtonDisabled}
             name='plus-circle'
             onPress={onAddButtonClick}
             size={28}
@@ -114,10 +120,12 @@ EntryPicker.propTypes = {
   }).isRequired,
   onAddButtonClick: PropTypes.func.isRequired,
   onRemoveButtonClick: PropTypes.func.isRequired,
+  ticketAvailability: PropTypes.string,
   value: PropTypes.number.isRequired,
 };
 
 EntryPicker.defaultProps = {
+  ticketAvailability: '',
   value: 0,
 };
 
