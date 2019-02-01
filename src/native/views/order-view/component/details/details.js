@@ -31,6 +31,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     textAlign: 'justify',
   },
+  tosError: {
+    marginTop: 8,
+  },
   wrapper: {
     paddingHorizontal: 15,
   },
@@ -212,19 +215,25 @@ class OrderDetails extends Component {
 
           return this.getFormItem({ key, value });
         })}
-        <TOSAgreement
-          checked={details.agreed}
-          name="agreed"
-          onPress={(vo) => {
-            const key = Object.keys(vo)[0];
+        <View style={styles.wrapper}>
+          <TOSAgreement
+            checked={details.agreed}
+            name="agreed"
+            onPress={(vo) => {
+              const key = Object.keys(vo)[0];
 
-            this.handleChangeText(key, vo[key], onChangeText)
-          }}
-        />
-        {!agreedValidation.valid
-          ? <ValidationMessage error text={agreedValidation.messages[0]} />
-          : null
-        }
+              this.handleChangeText(key, vo[key], onChangeText)
+            }}
+          />
+          {!agreedValidation.valid
+            ? (
+              <View style={styles.tosError}>
+                <ValidationMessage error text={agreedValidation.messages[0]} />
+              </View>
+            )
+            : null
+          }
+        </View>
         <Text style={styles.paymentDisclaimer}>
           Płatność jest obsługiwana przez serwis Przelewy24 i&nbsp;w celu jej realizacji zostaniesz przeniesiony na bezpieczne strony operatora.
         </Text>
