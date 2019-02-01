@@ -169,6 +169,7 @@ class CartView extends Component {
     const { recommended, tickets, totalCartPrice } = this.props;
     const { cartItem, ticketModalVisible } = this.state;
 
+    console.log(tickets);
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >

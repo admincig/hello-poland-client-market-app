@@ -45,14 +45,11 @@ class TicketCard extends Component {
       actions,
       onActionPress,
       ticket: {
-        city, entries, name, ticketPoolDefinitions,
+        city, entries, name,
       },
     } = this.props;
 
-    const { date, ticketPoolDefinitionId } = entries[0];
-    const ticketPoolDefinition = ticketPoolDefinitions
-      .find(tPD => tPD.id === ticketPoolDefinitionId) || {};
-    const { wholeDay } = ticketPoolDefinition;
+    const { date, wholeDay } = entries[0];
     let dateFormat = 'DD MMMM YYYY, HH:mm';
 
     if (wholeDay) {
