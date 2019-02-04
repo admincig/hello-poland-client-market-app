@@ -41,7 +41,7 @@
       "publishBundlePath": "android/app/src/main/assets/shell-app.bundle",
       "publishManifestPath": "android/app/src/main/assets/shell-app-manifest.json",
       "permissions": [],
-      "versionCode": 134
+      "versionCode": 136
     },
     "ios": {
       "buildNumber": "1.1.0",

@@ -33,6 +33,14 @@ class AccountView extends Component {
     }
   }
 
+  componentDidUpdate({ isAuthenticated: prevIsAuthenticated }) {
+    const { isAuthenticated, loginViewConfig } = this.props;
+
+    if (!isAuthenticated && isAuthenticated !== prevIsAuthenticated) {
+      this.redirectToLoginView(loginViewConfig);
+    }
+  }
+
   handleLogoutPress = () => {
     const { logout } = this.props;
 
