@@ -5,7 +5,6 @@ import { Card, CardItem, Text } from 'native-base';
 import format from 'date-fns/format';
 import theme from '../../services/native-base-theme/variables/platform';
 import i18n from './i18n/pl';
-import isWholeDay from './utils/isWholeDay';
 
 const classes = StyleSheet.create({
   card: {
@@ -35,8 +34,8 @@ const classes = StyleSheet.create({
   }
 });
 
-function getTicketPoolDate(startDate, endDate) {
-  if (isWholeDay(startDate, endDate)) {
+function getTicketPoolDate(startDate, wholeDay) {
+  if (wholeDay) {
     return i18n.wholeDayEvent;
   }
 
@@ -45,20 +44,23 @@ function getTicketPoolDate(startDate, endDate) {
 
 const TicketPool = ({ onPress, selected, ticketPool }) => {
   const {
-    availableTicketsNumber, endDate, id, name, startDate, ticketDefinitions,
+    availableTicketsNumber, id, name, startDate, ticketDefinitions, wholeDay,
   } = ticketPool;
   let availableTickets = i18n.unlimitedTickets;
+  const hasUnlimitedTickets = ticketDefinitions.some(tD => tD.availableTicketsNumber < 0);
 
-  const ticketLimitNumber = ticketDefinitions
-    .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
+  if (!hasUnlimitedTickets) {
+    const ticketLimitNumber = ticketDefinitions
+      .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
 
-  if (availableTicketsNumber > -1) {
-    availableTickets = availableTicketsNumber;
-  } else if (ticketLimitNumber > -1) {
-    availableTickets = ticketLimitNumber;
+    if (!hasUnlimitedTickets) {
+      availableTickets = ticketLimitNumber;
+    } else {
+      availableTickets = availableTicketsNumber;
+    }
   }
 
-  const hasExceededLimit = availableTicketsNumber === 0 || ticketLimitNumber === 0;
+  const hasExceededLimit = availableTicketsNumber === 0;
 
   return (
     <Card style={[classes.card, selected ? classes.selected : null]}>
@@ -77,7 +79,7 @@ const TicketPool = ({ onPress, selected, ticketPool }) => {
             {name}
           </Text>
           <Text note>
-            {`${i18n.eventTime} ${getTicketPoolDate(startDate, endDate)}`}
+            {`${i18n.eventTime} ${getTicketPoolDate(startDate, wholeDay)}`}
           </Text>
           <Text note>
             {`${i18n.availableTickets} ${availableTickets}`}

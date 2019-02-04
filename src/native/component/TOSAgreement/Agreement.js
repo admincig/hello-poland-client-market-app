@@ -35,16 +35,16 @@ const TOSAgreement = ({ checked, name, onPress }) => (
   >
     <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
       <Text style={styles.agreement}>
-        Akceptuję
+        Akceptuję&nbsp;
       </Text>
       <Text style={styles.agreement}>
-        <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
+        <Hyperlink url='https://hello-poland.pl/about/terms-of-use'>Regulamin </Hyperlink>
       </Text>
       <Text style={styles.agreement}>
-        oraz
+        oraz&nbsp;
       </Text>
       <Text style={styles.agreement}>
-        <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę </Hyperlink>
+        <Hyperlink url="https://hello-poland.pl/about/privacy-policy">Politykę </Hyperlink>
       </Text>
       <Text style={styles.agreement}>
         <Hyperlink url="https://hello-poland.pl/about/privacy-policy">Prywatności </Hyperlink>

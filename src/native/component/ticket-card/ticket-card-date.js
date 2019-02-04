@@ -15,12 +15,7 @@ const styles = StyleSheet.create({
 
 const TickatCardDate = ({ date }) => (
   <CardItem>
-    <Icon
-      color='#3e3e3e'
-      name='calendar'
-      size={32}
-      style={styles.icon}
-    />
+    <Icon color='#3e3e3e' name='calendar' size={32} style={styles.icon} />
     <Text style={styles.text}>{date}</Text>
   </CardItem>
 );
