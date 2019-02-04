@@ -8,7 +8,7 @@ const TicketPoolsView = ({
 }) => Array.isArray(availableTickets) && availableTickets.length
   ? availableTickets.map((ticketPool) => (
       <TicketPool
-        key={ticketPool.id}
+        key={`${ticketPool.id}-${ticketPool.name}`}
         selected={selectedPoolId === ticketPool.id}
         ticketPool={ticketPool}
         onPress={onPoolSelect}
@@ -22,6 +22,7 @@ TicketPoolsView.propTypes = {
     availableTicketsNumber: PropTypes.number,
     name: PropTypes.string,
     startDate: PropTypes.string,
+    wholeDay: PropTypes.bool,
   })).isRequired,
   onPoolSelect: PropTypes.func,
   selectedPoolId: PropTypes.number,

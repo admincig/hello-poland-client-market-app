@@ -15,12 +15,12 @@ import getContactProps from '../../../component/ViewSection/utils/contact';
 import { styles } from './styles';
 
 class SightView extends Component {
-  componentWillMount() {
+  componentDidMount() {
     this.fetchSightsItem();
   }
 
-  componentWillUpdate(nextProps) {
-    const { sight } = nextProps;
+  componentDidUpdate() {
+    const { sight } = this.props;
 
     if (sight && sight.name) {
       this.setHeaderTitle(sight.name);

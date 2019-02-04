@@ -10,10 +10,16 @@ import TicketCardEntries from '../ticket-card-new/ticket-card-entries';
 class TicketGroup extends Component {
   render() {
     const { actions, onActionPress, ticket } = this.props;
-    const { date, entries, sight: { location, name } } = ticket;
+    const { date, entries, sight: { location, name }, wholeDay } = ticket;
     const { city } = location || {};
 
     const title = `${name}${city ? ', ' + city : ''}`;
+
+    let dateFormat = 'DD MMMM YYYY, HH:mm';
+
+    if (wholeDay) {
+      dateFormat = 'DD MMMM YYYY';
+    }
 
     return (
       <TicketCard>
@@ -23,7 +29,7 @@ class TicketGroup extends Component {
             : null
           }
         </TicketCardHeader>
-        <TicketCardItem iconName='calendar' text={getFormattedDate(date)} />
+        <TicketCardItem iconName='calendar' text={getFormattedDate(date, { format: dateFormat })} />
         <TicketCardEntries entries={entries} />
       </TicketCard>
     );

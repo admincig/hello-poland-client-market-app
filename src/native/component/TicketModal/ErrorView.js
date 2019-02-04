@@ -21,12 +21,7 @@ const classes = StyleSheet.create({
 
 const ErrorView = ({ message, onClose }) => (
   <Fragment>
-    <ModalHeader
-      noBorder
-      noShadow
-      onClosePress={onClose}
-      style={classes.header}
-    />
+    <ModalHeader noBorder noShadow onClosePress={onClose} style={classes.header} />
     <ModalContent style={classes.content}>
       <Text style={classes.message}>{message}</Text>
     </ModalContent>

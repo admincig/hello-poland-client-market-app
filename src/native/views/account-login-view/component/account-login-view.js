@@ -2,17 +2,13 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, View } from 'react-native';
 import { Content, Text } from 'native-base';
-import Agreement from '../../../component/agreement';
-import Hyperlink from '../../../component/hyperlink';
 import UserInfo from '../../../component/user-info'
 import LoginGoogle from './button-google/button-google';
 import LoginFacebook from './button-facebook/button-facebook';
 import i18n from '../i18n/pl';
+import TOSAgreement from '../../../component/TOSAgreement';
 
 const styles = StyleSheet.create({
-  agreement: {
-    lineHeight: 18,
-  },
   consent: {
     padding: 15,
   },
@@ -37,7 +33,8 @@ class AccountLoginView extends Component {
     isTOSAccepted: true,
   };
 
-  componentWillReceiveProps({ isAuthenticated, location, profile, viewConfig }) {
+  componentDidUpdate() {
+    const { isAuthenticated, location, profile, viewConfig } = this.props;
     const { search } = location;
     const params = search.length && search.substring(1).split('&');
 
@@ -53,7 +50,7 @@ class AccountLoginView extends Component {
     }
   }
 
-  componentWillMount() {
+  componentDidMount() {
     this.setHeaderTitle(i18n.title, this.props);
   }
 
@@ -119,18 +116,11 @@ class AccountLoginView extends Component {
             onPress={(credentials) => this.handleLoginPress(credentials)}
           />
           <View style={styles.consent} >
-            <Agreement
+            <TOSAgreement
               checked={isTOSAccepted}
-              onPress={(event, isTOSAccepted) => this.handleCheckboxPress({ isTOSAccepted })}
-            >
-              <Text style={styles.agreement}>
-                Akceptuję
-                <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
-                oraz
-                <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink>
-                platformy Hello! Poland.
-              </Text>
-            </Agreement>
+              name="isTOSAccepted"
+              onPress={this.handleCheckboxPress}
+            />
           </View>
         </View>
       </Content>

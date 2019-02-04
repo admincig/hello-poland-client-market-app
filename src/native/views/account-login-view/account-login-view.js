@@ -1,4 +1,4 @@
-import { bindActionCreators, compose } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { selectors as configSelectors } from '../../../shared/redux/config';

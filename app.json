@@ -2,22 +2,34 @@
   "expo": {
     "name": "Hello Poland",
     "slug": "market-app",
-    "version": "1.0.0",
     "privacy": "unlisted",
+    "sdkVersion": "32.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "version": "1.1.0",
     "icon": "./src/native/assets/app-icon.png",
-    "sdkVersion": "25.0.0",
     "facebookScheme": "fb142205959799885",
+    "facebookAppId": "142205959799885",
+    "facebookDisplayName": "Hello! Poland",
     "primaryColor": "#f92c4f",
+    "splash": {
+      "image": "./src/native/assets/app-icon.png",
+      "resizeMode": "contain"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "isDetached": true,
     "detach": {
-      "scheme": "expffad7589058343c1bf72a79HOfa95cf8b0",
-      "iosExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/ios-v2.3.3-sdk25.0.0-e7a4361a-631d-4caf-9692-1880d71c394a.tar.gz",
-      "androidExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/android-v2.3.0-sdk25.0.0-0c32461b-a7c6-4ddc-b85b-32a80c4f18d9.tar.gz"
+      "iosExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/ios-v2.10.2-sdk32.0.0-c59c23cd-1d49-49d2-a633-d03f9d554cf6.tar.gz",
+      "androidExpoViewUrl": "https://s3.amazonaws.com/exp-exponent-view-code/android-v2.10.3-sdk32.0.0-ed1efe35-b32f-4341-9777-d772d1dfd9ea.tar.gz"
     },
-    "splash": {
-      "resizeMode": "contain",
-      "image": "./src/native/assets/app-icon.png"
-    },
+    "scheme": "exp812d8de74a5848e2b7a93f23feb00a18",
     "android": {
       "config": {
         "googleSignIn": {
@@ -29,10 +41,10 @@
       "publishBundlePath": "android/app/src/main/assets/shell-app.bundle",
       "publishManifestPath": "android/app/src/main/assets/shell-app-manifest.json",
       "permissions": [],
-      "versionCode": 124
+      "versionCode": 139
     },
     "ios": {
-      "buildNumber": "1.0.0",
+      "buildNumber": "1.1.0",
       "bundleIdentifier": "pl.hellopoland.marketapp",
       "config": {
         "googleSignIn": {

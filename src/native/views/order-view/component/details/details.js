@@ -8,8 +8,8 @@ import validate from '../../../../../shared/services/validator';
 import LoginHelper from './login';
 import RegistrationHelper from './registration';
 import ValidationMessage from '../../../../component/validation-message';
-import Hyperlink from '../../../../component/hyperlink';
-import Agreement from '../../../../component/agreement';
+import TOSAgreement from '../../../../component/TOSAgreement';
+
 import theme from '../../../../services/native-base-theme/variables/platform';
 
 const styles = StyleSheet.create({
@@ -30,6 +30,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginBottom: 10,
     textAlign: 'justify',
+  },
+  tosError: {
+    marginTop: 8,
   },
   wrapper: {
     paddingHorizontal: 15,
@@ -212,22 +215,25 @@ class OrderDetails extends Component {
 
           return this.getFormItem({ key, value });
         })}
-        <Agreement
-          checked={details.agreed}
-          onPress={(event, isChecked) => this.handleChangeText('agreed', isChecked, onChangeText)}
-        >
-          <Text style={{ lineHeight: 18 }}>
-            Akceptuję
-            <Hyperlink url='https://hello-poland.pl/about/terms-of-use'> Regulamin </Hyperlink>
-            oraz
-            <Hyperlink url="https://hello-poland.pl/about/privacy-policy"> Politykę Prywatności </Hyperlink>
-            platformy Hello! Poland.
-          </Text>
-        </Agreement>
-        {!agreedValidation.valid
-          ? <ValidationMessage error text={agreedValidation.messages[0]} />
-          : null
-        }
+        <View style={styles.wrapper}>
+          <TOSAgreement
+            checked={details.agreed}
+            name="agreed"
+            onPress={(vo) => {
+              const key = Object.keys(vo)[0];
+
+              this.handleChangeText(key, vo[key], onChangeText)
+            }}
+          />
+          {!agreedValidation.valid
+            ? (
+              <View style={styles.tosError}>
+                <ValidationMessage error text={agreedValidation.messages[0]} />
+              </View>
+            )
+            : null
+          }
+        </View>
         <Text style={styles.paymentDisclaimer}>
           Płatność jest obsługiwana przez serwis Przelewy24 i&nbsp;w celu jej realizacji zostaniesz przeniesiony na bezpieczne strony operatora.
         </Text>

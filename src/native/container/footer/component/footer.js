@@ -24,60 +24,57 @@ const styles = StyleSheet.create({
   },
 });
 
+const initialMenuItems = [
+  {
+    component: 'WallView',
+    props: {
+      src: BulbIcon,
+      label: i18n.wallView,
+    },
+  },
+  {
+    component: 'SightEventsList',
+    props: {
+      icon: 'tag',
+      label: i18n.sightEventsList,
+    },
+  },
+  {
+    component: 'SightsList',
+    props: {
+      icon: 'map-pin',
+      label: i18n.sightsList,
+    },
+  },
+  {
+    component: 'TicketsList',
+    props: {
+      src: TicketNavLink,
+      label: i18n.ticketsList,
+    },
+  },
+  {
+    component: 'ExpandedMenuView',
+    props: {
+      icon: 'more-horizontal',
+      label: i18n.moreItems,
+    },
+  },
+];
+
 class LayoutFooter extends Component {
-  state = {
-    menuItems: [
-      {
-        component: 'WallView',
-        props: {
-          src: BulbIcon,
-          label: i18n.wallView,
-        },
-      },
-      {
-        component: 'SightEventsList',
-        props: {
-          icon: 'tag',
-          label: i18n.sightEventsList,
-        },
-      },
-      {
-        component: 'SightsList',
-        props: {
-          icon: 'map-pin',
-          label: i18n.sightsList,
-        },
-      },
-      {
-        component: 'TicketsList',
-        props: {
-          src: TicketNavLink,
-          label: i18n.ticketsList,
-        },
-      },
-      {
-        component: 'ExpandedMenuView',
-        props: {
-          icon: 'more-horizontal',
-          label: i18n.moreItems,
-        },
-      },
-    ],
-  };
+  constructor(props) {
+    super(props);
 
-  componentWillMount() {
-    const menuItems = this.prepareMenuItems();
-
-    this.setState({
-      menuItems,
-    });
+    this.state = {
+      menuItems: this.prepareMenuItems(),
+    };
   }
 
   prepareMenuItems = () => {
     const { isAuthenticated, views } = this.props;
-    const { menuItems } = this.state;
 
-    return menuItems.map((item) => {
+    return initialMenuItems.map((item) => {
       const view = views.find((view) => view.component === item.component);
 
       if (item.component === 'AccountView') {
@@ -104,12 +101,7 @@ class LayoutFooter extends Component {
               const key = item.component || props.label;
 
               return (
-                <NavLink
-                  key={key}
-                  to={path || '/'}
-                  component={NavButton}
-                  {...props}
-                />
+                <NavLink key={key} to={path || '/'} component={NavButton} {...props} />
               );
             })
           }

@@ -65,7 +65,7 @@ export default function createHTTPClient(store) {
   if (responseInterceptors.length) {
     responseInterceptors.forEach(({ redux, reject, resolve }) => {
       instance.interceptors.response.use(
-        args => resolve({ ...args, store, redux }),
+        args => resolve(JSON.parse(JSON.stringify({ ...args, store, redux }))),
         args => reject({
           ...args, store, redux, axiosConfig,
         }),

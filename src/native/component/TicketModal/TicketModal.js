@@ -32,20 +32,34 @@ const classes = StyleSheet.create({
   },
 });
 
-function getDisplayedDate(date, poolId, step = 1) {
-  console.log(date, poolId, step);
+function getDisplayedDate(date, poolId, wholeDay) {
   if (!date) {
     return null;
   }
 
   let dateFormat = 'DD.MM.YYYY';
 
-  if (step > 1 && poolId) {
+  if (Number.isInteger(poolId) && !wholeDay) {
     dateFormat = `${dateFormat} HH:mm`;
   }
 
   return format(date, dateFormat);
 }
+
+const getTicketAvailabilityText = (totalTicketsNumber, selectedTicketsNumber, options = {}) => {
+  const t = options.i18n || {};
+  const { unlimited, unavailable, available } = t;
+  const availableTicketsNumber = totalTicketsNumber - selectedTicketsNumber;
+  let availability = unlimited;
+
+  if (totalTicketsNumber === 0) {
+    availability = unavailable;
+  } else if (totalTicketsNumber > 0) {
+    availability = available.replace('{{availableTicketsNumber}}', availableTicketsNumber);
+  }
+
+  return availability;
+};
 
 const TicketModal = ({
   cartItemId, onClose, onSubmit, sightEventId, visible, ...props,
@@ -70,17 +84,33 @@ const TicketModal = ({
       sightEventId={sightEventId}
     >
       {({
-          activeStep, availableTickets, checkedAgreements, date, isNextButtonActive,
-          isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice, totalTicketsQty, poolId,
-          getEntriesByPropName, getTicketDefinitions, handleAgreementChange,
-          handleDateChange, handleEntryChange, handleNextButtonClick, handlePrevButtonClick,
-          handlePoolChange,
+          activeStep, availableTickets, availablePoolTicketsQty, checkedAgreements, date,
+          isNextButtonActive, isPrevButtonActive, sightEvent, ticketDefinitions, totalPrice,
+          totalTicketsQty, poolId, getEntriesByPropName, getTicketPoolById, getTicketDefinitions,
+          handleAgreementChange, handleDateChange, handleEntryChange, handleNextButtonClick,
+          handlePrevButtonClick, handlePoolChange,
         }) => {
         const entriesQty = getEntriesByPropName('quantity');
+        const { ticketPoolDefinitions } = sightEvent;
+        const { city } = sightEvent.location || {};
+        const { ticketPools: availableTicketPools } = availableTickets || {};
         let location = sightEvent.name || '';
+        let selectedEntriesQty = 0;
+        let wholeDay = false;
 
-        if (sightEvent.name && sightEvent.location && sightEvent.location.city) {
-          location = `${location}, ${sightEvent.location.city}`;
+        if (city) {
+          location = `${location}, ${city}`;
+        }
+
+        if (activeStep === 3) {
+          selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
+        }
+
+        if (Array.isArray(availableTicketPools) && Number.isInteger(poolId)) {
+          const selectedPool = getTicketPoolById(availableTicketPools, poolId);
+          const { wholeDay: isWholeDay } = selectedPool; // linter
+
+          wholeDay = isWholeDay;
         }
 
         return (
@@ -97,15 +127,19 @@ const TicketModal = ({
             />
             <ModalContent style={activeStep === 0 ? classes.contentFlexed : classes.content}>
               <DetailsView
-                date={getDisplayedDate(date, poolId, activeStep)}
+                date={getDisplayedDate(date, poolId, wholeDay)}
                 location={location}
                 title={i18n.title[activeStep]}
+                ticketAvailability={activeStep === 3 && availablePoolTicketsQty >= 0
+                  ? getTicketAvailabilityText(availablePoolTicketsQty, selectedEntriesQty, { i18n: i18n.ticketAvailability })
+                  : ''
+                }
               />
               {activeStep === 1
                 ? <CalendarView
                     date={date}
                     onDayPress={handleDateChange}
-                    poolDefinitions={sightEvent.ticketPoolDefinitions}
+                    poolDefinitions={ticketPoolDefinitions}
                   />
                 : null
               }
@@ -124,6 +158,7 @@ const TicketModal = ({
                       ({ id, value }) => handleEntryChange(id, { quantity: value })
                     }
                     entries={ticketDefinitions}
+                    maxValue={availablePoolTicketsQty - selectedEntriesQty}
                     totalPrice={totalPrice}
                     totalTicketsQty={totalTicketsQty}
                   />

@@ -60,17 +60,14 @@ class OrderView extends Component {
     this.setHeaderTitle(i18n.stepTitle[1]);
   }
 
-  componentWillReceiveProps(nextProps) {
-    const { transaction } = this.props;
-    const {
-      orderError,
-      transaction: nextTransaction
-    } = nextProps;
+  componentDidUpdate(prevProps) {
+    const { transaction: prevTransaction } = prevProps;
+    const { orderError, transaction } = this.props;
     const { step } = this.state;
 
-    if (!Object.keys(transaction).length && Object.keys(nextTransaction).length) {
+    if (!Object.keys(prevTransaction).length && Object.keys(transaction).length) {
       this.setStep(step + 1);
-    } else if (!Object.keys(transaction).length && orderError) {
+    } else if (!Object.keys(prevTransaction).length && orderError) {
       this.setStep(step + 2);
     }
 
