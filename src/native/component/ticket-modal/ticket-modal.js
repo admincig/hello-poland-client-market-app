@@ -42,12 +42,12 @@ export default class TicketSelectModal extends Component {
     totalSteps: 2,
   };
 
-  componentWillReceiveProps(nextProps) {
-    this.mapPropsToState(nextProps);
+  componentDidUpdate() {
+    this.mapPropsToState(this.props);
     this.setPredefinedStep();
   }
 
-  componentWillMount() {
+  componentDidMount() {
     this.mapPropsToState(this.props);
     this.setPredefinedStep();
   }

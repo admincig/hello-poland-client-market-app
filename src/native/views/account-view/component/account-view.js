@@ -21,12 +21,6 @@ const styles = StyleSheet.create({
 });
 
 class AccountView extends Component {
-  componentWillReceiveProps({ isAuthenticated, loginViewConfig}) {
-    if (!isAuthenticated) {
-      this.redirectToLoginView(loginViewConfig);
-    }
-  }
-
   componentDidMount() {
     const { fetchProfile, isAuthenticated, loginViewConfig } = this.props;
 
@@ -36,6 +30,14 @@ class AccountView extends Component {
       this.redirectToLoginView(loginViewConfig);
     } else {
       fetchProfile();
+    }
+  }
+
+  componentDidUpdate({ isAuthenticated: prevIsAuthenticated }) {
+    const { isAuthenticated, loginViewConfig } = this.props;
+
+    if (!isAuthenticated && isAuthenticated !== prevIsAuthenticated) {
+      this.redirectToLoginView(loginViewConfig);
     }
   }
 

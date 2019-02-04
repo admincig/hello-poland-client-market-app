@@ -21,8 +21,8 @@ class SightEventsView extends Component {
     modalVisible: false,
   };
 
-  componentWillUpdate(nextProps) {
-    const { sightEvent } = nextProps;
+  componentDidUpdate() {
+    const { sightEvent } = this.props;
 
     if (sightEvent && sightEvent.name) {
       this.setHeaderTitle(sightEvent.name);
@@ -71,35 +71,6 @@ class SightEventsView extends Component {
     }
 
     return ticket.price;
-  };
-
-  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
-    return ticketDefinitions.map((ticketDefinition) => {
-      const { id, name, price, quantity } = ticketDefinition;
-
-      return {
-        date,
-        id,
-        name,
-        price,
-        quantity,
-      };
-    });
-  };
-
-  getTicketModalEntries = (ticketPoolDefinitions) => {
-    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
-      return [];
-    }
-
-    if (ticketPoolDefinitions.length === 1) {
-      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
-      const date= ticketDefinitions[0].startDate;
-
-      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
-    }
-
-    return [];
   };
 
   handleTicketModalActionButtonPress = () => {

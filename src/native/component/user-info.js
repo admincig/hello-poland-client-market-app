@@ -53,12 +53,7 @@ const UserInfo = ({ label, icon, image, style }) => {
 
   return (
     <View>
-      <View
-        style={[
-          styles.avatar,
-          ...viewStyle,
-        ]}
-      >
+      <View style={[styles.avatar, viewStyle]}>
         {image == null || image.length === 0 ?
           <Icon
             color='#3e3e3e'

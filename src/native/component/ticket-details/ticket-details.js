@@ -9,6 +9,7 @@ import TicketDetailsBarcode from './ticket-details-barcode';
 
 const styles = StyleSheet.create({
   card: {
+    flexShrink: 1,
     justifyContent: 'space-between',
   },
 });
@@ -31,15 +32,21 @@ class TicketDetails extends Component {
 
   render() {
     const { barcode, entry, ticket } = this.props;
-    const { buyer, date, sight: { location, name } } = ticket;
+    const { buyer, date, sight: { location, name }, wholeDay } = ticket;
 
     const address = this.getAddress(location);
+
+    let dateFormat = 'DD MMMM YYYY, HH:mm';
+
+    if (wholeDay) {
+      dateFormat = 'DD MMMM YYYY';
+    }
 
     return (
       <TicketCard style={styles.card}>
         <View>
           <TicketCardHeader large title={name} />
-          <TicketCardItem iconName='calendar' text={getFormattedDate(date)} />
+          <TicketCardItem iconName='calendar' text={getFormattedDate(date, { format: dateFormat })} />
           <TicketCardItem iconName='user' text={buyer} />
           {address.length
             ? <TicketCardItem iconName='map-pin' text={address} />

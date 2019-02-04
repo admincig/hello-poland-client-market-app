@@ -28,7 +28,7 @@ const SearchQueryField = ({
     <Icon name='search' size={20} style={styles.icon} onPress={onSubmit} />
     <Input
       placeholder={placeholder}
-      placeholderTextColor={styles.text}
+      placeholderTextColor="rgba(0, 0, 0, 0.5)"
       style={styles.text}
       {...InputProps}
       onChangeText={onChange}

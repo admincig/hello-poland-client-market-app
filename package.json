@@ -1,35 +1,28 @@
 {
   "name": "hello-poland",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "repository": {
-    "type": "git",
-    "url": "git@git.fream.pl:hello-poland/mobile.git"
-  },
   "main": "node_modules/expo/AppEntry.js",
   "author": "Fream S.A.",
-  "devDependencies": {
-    "jest-expo": "25.1.0",
-    "react-devtools": "^3.1.0",
-    "react-test-renderer": "16.2.0"
-  },
   "dependencies": {
+    "@expo/vector-icons": "^9.0.0",
     "@fream/axios-commons": "^2.0.0-beta.1",
-    "@hello-poland/commons": "^1.0.4",
+    "@hello-poland/commons": "^1.6.0",
     "axios": "^0.18.0",
     "buffer": "^5.0.8",
     "date-fns": "^1.29.0",
-    "expo": "^25.0.0",
+    "expo": "^32.0.0",
+    "expokit": "^32.0.3",
     "lodash": "^4.17.11",
-    "moment": "^2.20.1",
-    "native-base": "^2.4.4",
+    "moment": "^2.23.0",
+    "native-base": "^2.10.0",
     "prop-types": "^15.6.0",
-    "react": "16.2.0",
-    "react-native": "https://github.com/expo/react-native/archive/sdk-25.0.0.tar.gz",
-    "react-native-calendars": "^1.20.0",
-    "react-native-easy-grid": "^0.1.17",
+    "react": "16.5.0",
+    "react-native": "https://github.com/expo/react-native/archive/sdk-32.0.0.tar.gz",
+    "react-native-calendars": "^1.21.0",
+    "react-native-easy-grid": "^0.2.0",
     "react-native-offline": "3.10.0",
-    "react-native-vector-icons": "^4.5.0",
+    "react-native-vector-icons": "^6.1.0",
     "react-redux": "^5.0.6",
     "react-router": "^4.2.0",
     "react-router-native": "^4.2.0",
@@ -38,11 +31,13 @@
     "redux-persist": "^5.8.0",
     "reselect": "^3.0.1"
   },
-  "jest": {
-    "preset": "jest-expo"
+  "devDependencies": {
+    "babel-preset-expo": "^5.0.0"
   },
   "scripts": {
-    "react-devtools": "react-devtools",
-    "test": "node node_modules/jest/bin/jest.js --watch"
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "eject": "expo eject"
   }
 }

@@ -1,8 +1,6 @@
-import Expo from 'expo';
+import { Google } from 'expo';
 
 export async function signInWithGoogleAsync(authConfig) {
-  const Google = Expo.Google;
-
   try {
     const response = await Google.logInAsync(authConfig);
 

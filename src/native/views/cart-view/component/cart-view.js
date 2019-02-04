@@ -82,7 +82,7 @@ class CartView extends Component {
     ticketModalVisible: false,
   };
 
-  componentWillMount() {
+  componentDidMount() {
     const {
       fetchRecommended,
       location: {
@@ -124,49 +124,6 @@ class CartView extends Component {
     });
   };
 
-  getTicketDefinitionsAsCartEntries = (ticketDefinitions = [], date) => {
-    return ticketDefinitions.map((ticketDefinition) => {
-      const { id, name, price, quantity } = ticketDefinition;
-
-      return {
-        date,
-        id,
-        name,
-        price,
-        quantity,
-      };
-    });
-  };
-
-  getTicketModalEntries = (ticketPoolDefinitions) => {
-    if (!ticketPoolDefinitions || ticketPoolDefinitions.length === 0) {
-      return [];
-    }
-
-    if (ticketPoolDefinitions.length === 1) {
-      const ticketDefinitions = ticketPoolDefinitions[0].ticketDefinitions;
-      const date= ticketDefinitions[0].startDate;
-
-      return this.getTicketDefinitionsAsCartEntries(ticketDefinitions, date);
-    }
-
-    return [];
-  };
-
-  getTicketDefinitionsFromPool = (ticketPoolDefinitions, ticket) => {
-    const ticketDefinitions = this.getTicketModalEntries(ticketPoolDefinitions);
-
-    return ticketDefinitions.map((element) => {
-      const ticketIndex = ticket.entries.findIndex((item) => item.id === element.id);
-
-      if (ticketIndex !== -1) {
-        return ticket.entries[ticketIndex];
-      }
-
-      return element;
-    });
-  };
-
   handlePaymentButtonPress = () => {
     const { history, orderViewConfig } = this.props;
 
@@ -196,10 +153,6 @@ class CartView extends Component {
     actions[methodName] && actions[methodName]();
   };
 
-  handleTicketModalActionButtonPress = () => {
-    this.closeModal(modalType.TICKET)
-  };
-
   openModal = (type) => {
     const modalKey = `${type.toLowerCase()}ModalVisible`;
 
@@ -216,6 +169,7 @@ class CartView extends Component {
     const { recommended, tickets, totalCartPrice } = this.props;
     const { cartItem, ticketModalVisible } = this.state;
 
+    console.log(tickets);
     return (
       <Container style={styles.container} >
         <Content contentContainerStyle={styles.content} >
@@ -233,18 +187,12 @@ class CartView extends Component {
           {tickets.length
             ? <View style={styles.summary} >
                 <Text style={styles.text} >{i18n.totalCost}</Text>
-                <Text
-                  style={[
-                    styles.text,
-                    styles.price,
-                  ]}
-                >
+                <Text style={[styles.text, styles.price]}>
                   {`${priceToString(totalCartPrice)} zł`}
                 </Text>
               </View>
             : null
           }
-
           <Text style={styles.recommended} >{i18n.recommended}</Text>
             {recommended.length
               ? <CardSwipe

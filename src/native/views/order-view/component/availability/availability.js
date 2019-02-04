@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Loader from '../../../../component/loader/loader';
 
 class OrderAvailability extends Component {
-  componentWillMount() {
+  componentDidMount() {
     const { order } = this.props;
 
     this.handleSendOrder({ data: order });

@@ -6,6 +6,5 @@ export default {
   },
   icon: {
     fontSize: 34,
-    margin: 10,
   },
 };

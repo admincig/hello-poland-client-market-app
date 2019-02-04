@@ -7,20 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1B1F5DEC180A41A3B48A97DB /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1FF0216C7CD4418C99409048 /* Zocial.ttf */; };
-		22CB425FB2424BE0A876E4F7 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FF2FA726AC4C4DFFB9410668 /* FontAwesome.ttf */; };
-		23E6F48172A0494F9691DF14 /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AFF031D434004440B287E1A4 /* Foundation.ttf */; };
-		2488B96E2052C13600F5D94C /* P24LibModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 2488B9692052C13600F5D94C /* P24LibModule.m */; };
-		2488B96F2052C13600F5D94C /* P24ProtocolHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */; };
-		35664978EDF9495E9DB0CEBB /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0445AEA0C3CD40A4B912153E /* MaterialIcons.ttf */; };
-		4F607EFA15FB48479AFE0A84 /* Ionicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C89C3F3FB706422A868C019E /* Ionicons.ttf */; };
-		6BFD2C14253D4DA88FD707A8 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */; };
-		74A15FF05CE54C209C7C92E4 /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB3B884E09A5470E91CEB0F9 /* MaterialCommunityIcons.ttf */; };
-		8D95B07357D346FCBE640B48 /* Roboto_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */; };
-		8E4E9525219C7017001B83D9 /* launch_background_image.png in Resources */ = {isa = PBXBuildFile; fileRef = 8E4E9524219C7016001B83D9 /* launch_background_image.png */; };
-		8EAA4F0420D13C030017B589 /* lP24.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EAA4F0320D13C020017B589 /* lP24.a */; };
-		94E1E962FE794058AC40D974 /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F46913D918A648F6806CC2C7 /* Entypo.ttf */; };
-		957DFA18A7D14FB3AEA37130 /* Roboto.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C3B87E7DB6364AB5811A55A8 /* Roboto.ttf */; };
+		8E99463421F8646100201548 /* P24LibModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E99462F21F8646100201548 /* P24LibModule.m */; };
+		8E99463621F8646100201548 /* P24ProtocolHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E99463221F8646100201548 /* P24ProtocolHandler.m */; };
+		8E99463921F8675000201548 /* libP24-bitcode.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E99463721F8651800201548 /* libP24-bitcode.a */; };
+		8E99463D21F9B50200201548 /* launch_background_image.png in Resources */ = {isa = PBXBuildFile; fileRef = 8E99463C21F9B50200201548 /* launch_background_image.png */; };
 		B501732B1DC01252003445D9 /* EXShell.plist in Resources */ = {isa = PBXBuildFile; fileRef = B501732A1DC01252003445D9 /* EXShell.plist */; };
 		B56386491DB9693800A0598C /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = B56386481DB9693800A0598C /* AppDelegate.m */; };
 		B56386511DB9693800A0598C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B56386501DB9693800A0598C /* Assets.xcassets */; };
@@ -28,39 +18,26 @@
 		B56386671DB9994300A0598C /* EXSDKVersions.plist in Resources */ = {isa = PBXBuildFile; fileRef = B56386661DB9994300A0598C /* EXSDKVersions.plist */; };
 		B5693E8E1FABD16A00307FA4 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = B5693E8D1FABD16A00307FA4 /* LaunchScreen.xib */; };
 		B5693E921FABD46800307FA4 /* launch_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = B5693E901FABD46800307FA4 /* launch_icon.png */; };
-		B56AC1081E417996005C22D6 /* kernel-manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = B56AC1071E417996005C22D6 /* kernel-manifest.json */; };
 		B5CFBF4F1EDE419400B4BE24 /* EXBuildConstants.plist in Resources */ = {isa = PBXBuildFile; fileRef = B5CFBF4E1EDE419400B4BE24 /* EXBuildConstants.plist */; };
 		B5DB04801F3A684600E91581 /* shell-app-manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = B5DB047E1F3A684600E91581 /* shell-app-manifest.json */; };
 		B5DB04811F3A684600E91581 /* shell-app.bundle in Resources */ = {isa = PBXBuildFile; fileRef = B5DB047F1F3A684600E91581 /* shell-app.bundle */; };
-		B6D110EBDA69457695644F5C /* EvilIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4034B07CF954B9D9E125171 /* EvilIcons.ttf */; };
-		E199F3B6D57543AA90EBFE84 /* Feather.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 122B9736521D4C559C3D861A /* Feather.ttf */; };
-		E291040245824BB9AD4D0668 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EEA30CFB207D44CCB83EA7E9 /* Octicons.ttf */; };
 		EBB8117C1BFA0514F79CAF74 /* libPods-hello-poland.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C4A88D15726AD99E8A257BC7 /* libPods-hello-poland.a */; };
-		F5022F719718477790A00B23 /* rubicon-icon-font.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A613F0E00A7441F9908D2659 /* rubicon-icon-font.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0445AEA0C3CD40A4B912153E /* MaterialIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialIcons.ttf; path = "../node_modules/native-base/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
-		122B9736521D4C559C3D861A /* Feather.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Feather.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Feather.ttf"; sourceTree = "<group>"; };
-		1FF0216C7CD4418C99409048 /* Zocial.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Zocial.ttf; path = "../node_modules/native-base/Fonts/Zocial.ttf"; sourceTree = "<group>"; };
-		2488B9552052B7C300F5D94C /* hello-poland */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "hello-poland"; sourceTree = "<group>"; };
-		2488B9682052C13600F5D94C /* P24ProtocolHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24ProtocolHandler.h; sourceTree = "<group>"; };
-		2488B9692052C13600F5D94C /* P24LibModule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24LibModule.m; sourceTree = "<group>"; };
-		2488B96A2052C13600F5D94C /* P24.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24.h; sourceTree = "<group>"; };
-		2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24ProtocolHandler.m; sourceTree = "<group>"; };
-		2488B96D2052C13600F5D94C /* P24LibModule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24LibModule.h; sourceTree = "<group>"; };
 		2C1548D9E4CB1AEFA5CCAE6D /* Pods-hello-poland.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hello-poland.debug.xcconfig"; path = "Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland.debug.xcconfig"; sourceTree = "<group>"; };
-		2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Roboto_medium.ttf; path = "../node_modules/native-base/Fonts/Roboto_medium.ttf"; sourceTree = "<group>"; };
-		8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/native-base/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
-		8E44414321883AC300F02A65 /* hello-poland.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "hello-poland.entitlements"; sourceTree = "<group>"; };
-		8E4E9524219C7016001B83D9 /* launch_background_image.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = launch_background_image.png; sourceTree = "<group>"; };
-		8EAA4F0320D13C020017B589 /* lP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = lP24.a; sourceTree = "<group>"; };
-		96CFB92FC4BE4F018F820159 /* libRNVectorIcons.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libRNVectorIcons.a; sourceTree = "<group>"; };
+		8E99462B21F856D400201548 /* hello-poland.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "hello-poland.entitlements"; sourceTree = "<group>"; };
+		8E99462E21F8646100201548 /* P24ProtocolHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24ProtocolHandler.h; sourceTree = "<group>"; };
+		8E99462F21F8646100201548 /* P24LibModule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24LibModule.m; sourceTree = "<group>"; };
+		8E99463021F8646100201548 /* libP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libP24.a; sourceTree = "<group>"; };
+		8E99463121F8646100201548 /* P24.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24.h; sourceTree = "<group>"; };
+		8E99463221F8646100201548 /* P24ProtocolHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = P24ProtocolHandler.m; sourceTree = "<group>"; };
+		8E99463321F8646100201548 /* P24LibModule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = P24LibModule.h; sourceTree = "<group>"; };
+		8E99463721F8651800201548 /* libP24-bitcode.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "libP24-bitcode.a"; sourceTree = "<group>"; };
+		8E99463C21F9B50200201548 /* launch_background_image.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = launch_background_image.png; sourceTree = "<group>"; };
+		8EBC43EF21F601340055FCBA /* Libraries */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Libraries; sourceTree = "<group>"; };
+		8EBC43F121F601410055FCBA /* lP24.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = lP24.a; path = Libraries/P24Lib/lP24.a; sourceTree = "<group>"; };
 		A47FE4D7F70906B7DC8CE39B /* Pods-hello-poland.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hello-poland.release.xcconfig"; path = "Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland.release.xcconfig"; sourceTree = "<group>"; };
-		A613F0E00A7441F9908D2659 /* rubicon-icon-font.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "rubicon-icon-font.ttf"; path = "../node_modules/native-base/Fonts/rubicon-icon-font.ttf"; sourceTree = "<group>"; };
-		AB3B884E09A5470E91CEB0F9 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
-		AFF031D434004440B287E1A4 /* Foundation.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Foundation.ttf; path = "../node_modules/native-base/Fonts/Foundation.ttf"; sourceTree = "<group>"; };
-		B4034B07CF954B9D9E125171 /* EvilIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = EvilIcons.ttf; path = "../node_modules/native-base/Fonts/EvilIcons.ttf"; sourceTree = "<group>"; };
 		B501732A1DC01252003445D9 /* EXShell.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = EXShell.plist; sourceTree = "<group>"; };
 		B56386411DB9693800A0598C /* hello-poland.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "hello-poland.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B56386471DB9693800A0598C /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -71,16 +48,10 @@
 		B56386661DB9994300A0598C /* EXSDKVersions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = EXSDKVersions.plist; sourceTree = "<group>"; };
 		B5693E8D1FABD16A00307FA4 /* LaunchScreen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LaunchScreen.xib; sourceTree = "<group>"; };
 		B5693E901FABD46800307FA4 /* launch_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = launch_icon.png; sourceTree = "<group>"; };
-		B56AC1071E417996005C22D6 /* kernel-manifest.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "kernel-manifest.json"; sourceTree = "<group>"; };
 		B5CFBF4E1EDE419400B4BE24 /* EXBuildConstants.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = EXBuildConstants.plist; sourceTree = "<group>"; };
 		B5DB047E1F3A684600E91581 /* shell-app-manifest.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "shell-app-manifest.json"; sourceTree = "<group>"; };
 		B5DB047F1F3A684600E91581 /* shell-app.bundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "shell-app.bundle"; sourceTree = "<group>"; };
-		C3B87E7DB6364AB5811A55A8 /* Roboto.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Roboto.ttf; path = "../node_modules/native-base/Fonts/Roboto.ttf"; sourceTree = "<group>"; };
 		C4A88D15726AD99E8A257BC7 /* libPods-hello-poland.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-hello-poland.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		C89C3F3FB706422A868C019E /* Ionicons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Ionicons.ttf; path = "../node_modules/native-base/Fonts/Ionicons.ttf"; sourceTree = "<group>"; };
-		EEA30CFB207D44CCB83EA7E9 /* Octicons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Octicons.ttf; path = "../node_modules/native-base/Fonts/Octicons.ttf"; sourceTree = "<group>"; };
-		F46913D918A648F6806CC2C7 /* Entypo.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Entypo.ttf; path = "../node_modules/native-base/Fonts/Entypo.ttf"; sourceTree = "<group>"; };
-		FF2FA726AC4C4DFFB9410668 /* FontAwesome.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome.ttf; path = "../node_modules/native-base/Fonts/FontAwesome.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -88,8 +59,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8E99463921F8675000201548 /* libP24-bitcode.a in Frameworks */,
 				EBB8117C1BFA0514F79CAF74 /* libPods-hello-poland.a in Frameworks */,
-				8EAA4F0420D13C030017B589 /* lP24.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -99,31 +70,11 @@
 		1A42804E64B7E9E0AB8B6799 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				2488B9552052B7C300F5D94C /* hello-poland */,
+				8EBC43F121F601410055FCBA /* lP24.a */,
+				8EBC43EF21F601340055FCBA /* Libraries */,
 				C4A88D15726AD99E8A257BC7 /* libPods-hello-poland.a */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		24271BBB2052889B0098BEC4 /* Recovered References */ = {
-			isa = PBXGroup;
-			children = (
-				96CFB92FC4BE4F018F820159 /* libRNVectorIcons.a */,
-			);
-			name = "Recovered References";
-			sourceTree = "<group>";
-		};
-		2488B9672052C13600F5D94C /* P24Lib */ = {
-			isa = PBXGroup;
-			children = (
-				8EAA4F0320D13C020017B589 /* lP24.a */,
-				2488B9682052C13600F5D94C /* P24ProtocolHandler.h */,
-				2488B9692052C13600F5D94C /* P24LibModule.m */,
-				2488B96A2052C13600F5D94C /* P24.h */,
-				2488B96B2052C13600F5D94C /* P24ProtocolHandler.m */,
-				2488B96D2052C13600F5D94C /* P24LibModule.h */,
-			);
-			path = P24Lib;
 			sourceTree = "<group>";
 		};
 		5B29BC350A332C58878A9F13 /* Pods */ = {
@@ -135,45 +86,36 @@
 			name = Pods;
 			sourceTree = "<group>";
 		};
-		76AEA3E102264B89A7D2FD54 /* Resources */ = {
+		8E99462D21F8646100201548 /* P24Lib */ = {
 			isa = PBXGroup;
 			children = (
-				F46913D918A648F6806CC2C7 /* Entypo.ttf */,
-				B4034B07CF954B9D9E125171 /* EvilIcons.ttf */,
-				FF2FA726AC4C4DFFB9410668 /* FontAwesome.ttf */,
-				AFF031D434004440B287E1A4 /* Foundation.ttf */,
-				C89C3F3FB706422A868C019E /* Ionicons.ttf */,
-				0445AEA0C3CD40A4B912153E /* MaterialIcons.ttf */,
-				EEA30CFB207D44CCB83EA7E9 /* Octicons.ttf */,
-				2C8EC9CA6215416CBE1A2B37 /* Roboto_medium.ttf */,
-				C3B87E7DB6364AB5811A55A8 /* Roboto.ttf */,
-				A613F0E00A7441F9908D2659 /* rubicon-icon-font.ttf */,
-				8AA2601FB26C47238B22CAE0 /* SimpleLineIcons.ttf */,
-				1FF0216C7CD4418C99409048 /* Zocial.ttf */,
-				122B9736521D4C559C3D861A /* Feather.ttf */,
-				AB3B884E09A5470E91CEB0F9 /* MaterialCommunityIcons.ttf */,
+				8E99463721F8651800201548 /* libP24-bitcode.a */,
+				8E99462E21F8646100201548 /* P24ProtocolHandler.h */,
+				8E99462F21F8646100201548 /* P24LibModule.m */,
+				8E99463021F8646100201548 /* libP24.a */,
+				8E99463121F8646100201548 /* P24.h */,
+				8E99463221F8646100201548 /* P24ProtocolHandler.m */,
+				8E99463321F8646100201548 /* P24LibModule.h */,
 			);
-			name = Resources;
+			path = P24Lib;
 			sourceTree = "<group>";
 		};
-		AE78D0D8FD5447C98FDF1D2E /* Libraries */ = {
+		8EBC43EC21F5DB110055FCBA /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
-				2488B9672052C13600F5D94C /* P24Lib */,
+				8E99462D21F8646100201548 /* P24Lib */,
 			);
-			name = Libraries;
+			path = Libraries;
 			sourceTree = "<group>";
 		};
 		B56386381DB9693800A0598C = {
 			isa = PBXGroup;
 			children = (
 				B56386431DB9693800A0598C /* hello-poland */,
+				8EBC43EC21F5DB110055FCBA /* Libraries */,
 				B56386421DB9693800A0598C /* Products */,
 				5B29BC350A332C58878A9F13 /* Pods */,
 				1A42804E64B7E9E0AB8B6799 /* Frameworks */,
-				AE78D0D8FD5447C98FDF1D2E /* Libraries */,
-				76AEA3E102264B89A7D2FD54 /* Resources */,
-				24271BBB2052889B0098BEC4 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -188,7 +130,7 @@
 		B56386431DB9693800A0598C /* hello-poland */ = {
 			isa = PBXGroup;
 			children = (
-				8E44414321883AC300F02A65 /* hello-poland.entitlements */,
+				8E99462B21F856D400201548 /* hello-poland.entitlements */,
 				B56386471DB9693800A0598C /* AppDelegate.h */,
 				B56386481DB9693800A0598C /* AppDelegate.m */,
 				B56386501DB9693800A0598C /* Assets.xcassets */,
@@ -200,13 +142,12 @@
 		B563865B1DB96A5E00A0598C /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
-				8E4E9524219C7016001B83D9 /* launch_background_image.png */,
+				8E99463C21F9B50200201548 /* launch_background_image.png */,
 				B5693E901FABD46800307FA4 /* launch_icon.png */,
 				B5693E8D1FABD16A00307FA4 /* LaunchScreen.xib */,
 				B5DB047E1F3A684600E91581 /* shell-app-manifest.json */,
 				B5DB047F1F3A684600E91581 /* shell-app.bundle */,
 				B5CFBF4E1EDE419400B4BE24 /* EXBuildConstants.plist */,
-				B56AC1071E417996005C22D6 /* kernel-manifest.json */,
 				B501732A1DC01252003445D9 /* EXShell.plist */,
 				B56386661DB9994300A0598C /* EXSDKVersions.plist */,
 				B563865C1DB96A5E00A0598C /* Info.plist */,
@@ -227,9 +168,9 @@
 				B563863D1DB9693800A0598C /* Sources */,
 				B563863E1DB9693800A0598C /* Frameworks */,
 				B563863F1DB9693800A0598C /* Resources */,
-				8D34C7FE3D99F20E5EA1B18A /* [CP] Embed Pods Frameworks */,
 				AA38385B7D8D0854176B72FC /* [CP] Copy Pods Resources */,
-				24F2EA2E207775DC00CE5CDC /* ShellScript */,
+				19D233B7204FDD7D0087ED51 /* Bundle Expo Assets */,
+				8E6EF33921F9CDE500B04D3C /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -246,7 +187,7 @@
 		B56386391DB9693800A0598C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 900;
+				LastUpgradeCheck = 0900;
 				ORGANIZATIONNAME = "650 Industries, Inc.";
 				TargetAttributes = {
 					B56386401DB9693800A0598C = {
@@ -284,7 +225,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B56AC1081E417996005C22D6 /* kernel-manifest.json in Resources */,
 				B501732B1DC01252003445D9 /* EXShell.plist in Resources */,
 				B5CFBF4F1EDE419400B4BE24 /* EXBuildConstants.plist in Resources */,
 				B56386671DB9994300A0598C /* EXSDKVersions.plist in Resources */,
@@ -293,27 +233,27 @@
 				B5DB04801F3A684600E91581 /* shell-app-manifest.json in Resources */,
 				B5DB04811F3A684600E91581 /* shell-app.bundle in Resources */,
 				B56386511DB9693800A0598C /* Assets.xcassets in Resources */,
-				8E4E9525219C7017001B83D9 /* launch_background_image.png in Resources */,
-				94E1E962FE794058AC40D974 /* Entypo.ttf in Resources */,
-				B6D110EBDA69457695644F5C /* EvilIcons.ttf in Resources */,
-				22CB425FB2424BE0A876E4F7 /* FontAwesome.ttf in Resources */,
-				23E6F48172A0494F9691DF14 /* Foundation.ttf in Resources */,
-				4F607EFA15FB48479AFE0A84 /* Ionicons.ttf in Resources */,
-				35664978EDF9495E9DB0CEBB /* MaterialIcons.ttf in Resources */,
-				E291040245824BB9AD4D0668 /* Octicons.ttf in Resources */,
-				8D95B07357D346FCBE640B48 /* Roboto_medium.ttf in Resources */,
-				957DFA18A7D14FB3AEA37130 /* Roboto.ttf in Resources */,
-				F5022F719718477790A00B23 /* rubicon-icon-font.ttf in Resources */,
-				6BFD2C14253D4DA88FD707A8 /* SimpleLineIcons.ttf in Resources */,
-				1B1F5DEC180A41A3B48A97DB /* Zocial.ttf in Resources */,
-				E199F3B6D57543AA90EBFE84 /* Feather.ttf in Resources */,
-				74A15FF05CE54C209C7C92E4 /* MaterialCommunityIcons.ttf in Resources */,
+				8E99463D21F9B50200201548 /* launch_background_image.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		19D233B7204FDD7D0087ED51 /* Bundle Expo Assets */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle Expo Assets";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eo pipefail\n\nif [ \"$CONFIGURATION\" == \"Debug\" ]; then\n  echo \"Skipping asset bundling in debug mode.\"\n  exit 0\nfi\n\npushd \"${SRCROOT}/..\"\nexport PATH=\"$(if [ -f ~/.expo/PATH ]; then echo $PATH:$(cat ~/.expo/PATH); else echo $PATH; fi)\"\ndest=\"$CONFIGURATION_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nexpo bundle-assets --platform ios --dest \"$dest\"\npopd\n";
+		};
 		23539343DCC44EF8449429EE /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -332,33 +272,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		24F2EA2E207775DC00CE5CDC /* ShellScript */ = {
+		8E6EF33921F9CDE500B04D3C /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
+			inputFileListPaths = (
+			);
 			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Fabric/run\" 36074a7b8133b53bc724c56d4f758cb20985eb29 0810d79664cade2c049e5e3d908f0d2193501ca1199750d79c8bfbffb6ceeb3f";
-		};
-		8D34C7FE3D99F20E5EA1B18A /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-hello-poland/Pods-hello-poland-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" 36074a7b8133b53bc724c56d4f758cb20985eb29 0810d79664cade2c049e5e3d908f0d2193501ca1199750d79c8bfbffb6ceeb3f\n";
 		};
 		AA38385B7D8D0854176B72FC /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -372,16 +302,8 @@
 				"${PODS_ROOT}/Amplitude-iOS/Amplitude/ComodoRsaCA.der",
 				"${PODS_ROOT}/Amplitude-iOS/Amplitude/ComodoRsaDomainValidationCA.der",
 				"${PODS_ROOT}/FBSDKCoreKit/FacebookSDKStrings.bundle",
-				"${PODS_ROOT}/GPUImage/framework/Resources/lookup.png",
-				"${PODS_ROOT}/GPUImage/framework/Resources/lookup_amatorka.png",
-				"${PODS_ROOT}/GPUImage/framework/Resources/lookup_miss_etikate.png",
-				"${PODS_ROOT}/GPUImage/framework/Resources/lookup_soft_elegance_1.png",
-				"${PODS_ROOT}/GPUImage/framework/Resources/lookup_soft_elegance_2.png",
-				"${PODS_ROOT}/GoogleAuthUtilities/Frameworks/frameworks/GoogleAuthUtilities.framework/Resources/GTMOAuth2ViewTouch.xib",
-				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Versions/A/Resources/GoogleMaps.bundle",
+				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
 				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Feather.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
@@ -390,16 +312,8 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ComodoRsaCA.der",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ComodoRsaDomainValidationCA.der",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/lookup.png",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/lookup_amatorka.png",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/lookup_miss_etikate.png",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/lookup_soft_elegance_1.png",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/lookup_soft_elegance_2.png",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GTMOAuth2ViewTouch.nib",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Feather.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MaterialCommunityIcons.ttf",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -418,7 +332,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
-			shellScript = "set -eo pipefail\n\npushd ${SRCROOT}/..\nvalue=$(cat ~/.expo/PATH)\nPATH=\"$PATH:$value\" exp prepare-detached-build --platform ios\npopd\n";
+			shellScript = "set -eo pipefail\n\npushd \"${SRCROOT}/..\"\nexport PATH=\"$(if [ -f ~/.expo/PATH ]; then echo $PATH:$(cat ~/.expo/PATH); else echo $PATH; fi)\"\nexpo prepare-detached-build --platform ios\npopd\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -428,8 +342,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B56386611DB96A5E00A0598C /* main.m in Sources */,
-				2488B96F2052C13600F5D94C /* P24ProtocolHandler.m in Sources */,
-				2488B96E2052C13600F5D94C /* P24LibModule.m in Sources */,
+				8E99463621F8646100201548 /* P24ProtocolHandler.m in Sources */,
+				8E99463421F8646100201548 /* P24LibModule.m in Sources */,
 				B56386491DB9693800A0598C /* AppDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -484,7 +398,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -532,7 +446,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
@@ -545,73 +459,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "hello-poland/hello-poland.entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = H3BURU45M8;
-				ENABLE_BITCODE = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"${PODS_ROOT}/Crashlytics/iOS\"",
-					"\"${PODS_ROOT}/FBAudienceNetwork\"",
-					"\"${PODS_ROOT}/Fabric/iOS\"",
-					"\"${PODS_ROOT}/Google-Mobile-Ads-SDK/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleAppUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleAuthUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleMaps/Base/Frameworks\"",
-					"\"${PODS_ROOT}/GoogleMaps/Maps/Frameworks\"",
-					"\"${PODS_ROOT}/GoogleNetworkingUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleSymbolUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleUtilities/Frameworks/frameworks\"",
-					"$(SRCROOT)/**",
-				);
-				HEADER_SEARCH_PATHS = (
-					"\"${PODS_ROOT}/boost\"",
-					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/Amplitude-iOS\"",
-					"\"${PODS_ROOT}/Headers/Public/Analytics\"",
-					"\"${PODS_ROOT}/Headers/Public/AppAuth\"",
-					"\"${PODS_ROOT}/Headers/Public/Bolts\"",
-					"\"${PODS_ROOT}/Headers/Public/Branch\"",
-					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
-					"\"${PODS_ROOT}/Headers/Public/Crashlytics\"",
-					"\"${PODS_ROOT}/Headers/Public/DoubleConversion\"",
-					"\"${PODS_ROOT}/Headers/Public/ExpoKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBAudienceNetwork\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKCoreKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKLoginKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKShareKit\"",
-					"\"${PODS_ROOT}/Headers/Public/Fabric\"",
-					"\"${PODS_ROOT}/Headers/Public/Folly\"",
-					"\"${PODS_ROOT}/Headers/Public/GLog\"",
-					"\"${PODS_ROOT}/Headers/Public/GPUImage\"",
-					"\"${PODS_ROOT}/Headers/Public/Google-Mobile-Ads-SDK\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleAppUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleAuthUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleMaps\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleNetworkingUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSignIn\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSymbolUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/JKBigInteger2\"",
-					"\"${PODS_ROOT}/Headers/Public/React\"",
-					"\"${PODS_ROOT}/Headers/Public/boost\"",
-					"\"${PODS_ROOT}/Headers/Public/lottie-ios\"",
-					"\"${PODS_ROOT}/Headers/Public/yoga\"",
-					"$(SRCROOT)/../../react-native/Libraries",
-					"{PODS_ROOT}/**",
-				);
 				INFOPLIST_FILE = "$(SRCROOT)/hello-poland/Supporting/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"$(SRCROOT)/**",
-					"$(PROJECT_DIR)/P24Lib",
+					"$(PROJECT_DIR)/Libraries/P24Lib",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = pl.hellopoland.marketapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -622,73 +478,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "hello-poland/hello-poland.entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = H3BURU45M8;
-				ENABLE_BITCODE = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"${PODS_ROOT}/Crashlytics/iOS\"",
-					"\"${PODS_ROOT}/FBAudienceNetwork\"",
-					"\"${PODS_ROOT}/Fabric/iOS\"",
-					"\"${PODS_ROOT}/Google-Mobile-Ads-SDK/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleAppUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleAuthUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleMaps/Base/Frameworks\"",
-					"\"${PODS_ROOT}/GoogleMaps/Maps/Frameworks\"",
-					"\"${PODS_ROOT}/GoogleNetworkingUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleSymbolUtilities/Frameworks/frameworks\"",
-					"\"${PODS_ROOT}/GoogleUtilities/Frameworks/frameworks\"",
-					"$(SRCROOT)/**",
-				);
-				HEADER_SEARCH_PATHS = (
-					"\"${PODS_ROOT}/boost\"",
-					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/Amplitude-iOS\"",
-					"\"${PODS_ROOT}/Headers/Public/Analytics\"",
-					"\"${PODS_ROOT}/Headers/Public/AppAuth\"",
-					"\"${PODS_ROOT}/Headers/Public/Bolts\"",
-					"\"${PODS_ROOT}/Headers/Public/Branch\"",
-					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
-					"\"${PODS_ROOT}/Headers/Public/Crashlytics\"",
-					"\"${PODS_ROOT}/Headers/Public/DoubleConversion\"",
-					"\"${PODS_ROOT}/Headers/Public/ExpoKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBAudienceNetwork\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKCoreKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKLoginKit\"",
-					"\"${PODS_ROOT}/Headers/Public/FBSDKShareKit\"",
-					"\"${PODS_ROOT}/Headers/Public/Fabric\"",
-					"\"${PODS_ROOT}/Headers/Public/Folly\"",
-					"\"${PODS_ROOT}/Headers/Public/GLog\"",
-					"\"${PODS_ROOT}/Headers/Public/GPUImage\"",
-					"\"${PODS_ROOT}/Headers/Public/Google-Mobile-Ads-SDK\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleAppUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleAuthUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleMaps\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleNetworkingUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSignIn\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSymbolUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleUtilities\"",
-					"\"${PODS_ROOT}/Headers/Public/JKBigInteger2\"",
-					"\"${PODS_ROOT}/Headers/Public/React\"",
-					"\"${PODS_ROOT}/Headers/Public/boost\"",
-					"\"${PODS_ROOT}/Headers/Public/lottie-ios\"",
-					"\"${PODS_ROOT}/Headers/Public/yoga\"",
-					"$(SRCROOT)/../../react-native/Libraries",
-					"{PODS_ROOT}/**",
-				);
 				INFOPLIST_FILE = "$(SRCROOT)/hello-poland/Supporting/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/$(TARGET_NAME)\"",
-					"$(SRCROOT)/**",
-					"$(PROJECT_DIR)/P24Lib",
+					"$(PROJECT_DIR)/Libraries/P24Lib",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = pl.hellopoland.marketapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

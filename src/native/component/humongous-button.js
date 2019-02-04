@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: variables.secondaryFont,
     fontSize: 18,
-    lineHeight: 64,
   },
 });
 
@@ -70,15 +69,7 @@ class HumongousButton extends Component {
   };
 
   render() {
-    const {
-      children,
-      disabled,
-      float,
-      invertColors,
-      noShadow,
-      style,
-      text,
-      ...rest
+    const { children, disabled, float, invertColors, noShadow, style, text, ...rest
     } = this.props;
 
     return (
@@ -95,12 +86,7 @@ class HumongousButton extends Component {
         {...rest}
       >
         {text.length ?
-          <Text
-            style={[
-              styles.text,
-              invertColors ? styles.invertedText : null,
-            ]}
-          >
+          <Text style={[styles.text, invertColors ? styles.invertedText : null]}>
             {text}
           </Text>
           :

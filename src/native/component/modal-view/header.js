@@ -24,24 +24,12 @@ class ModalHeader extends Component {
   };
 
   render() {
-    const {
-      leftComponent: LeftComponent,
-      noBorder,
-      onClosePress,
-      rightComponent: RightComponent,
-      style,
-      title,
-      ...rest,
+    const { leftComponent: LeftComponent, noBorder, onClosePress, rightComponent: RightComponent,
+      style, title, ...rest
     } = this.props;
 
     return (
-      <Header
-        style={[
-          noBorder ? styles.borderless : null,
-          ...parseStyles(style),
-        ]}
-        {...rest}
-      >
+      <Header style={[noBorder ? styles.borderless : null, ...parseStyles(style)]} {...rest}>
         {LeftComponent ?
           <Left>
             {LeftComponent}
@@ -50,11 +38,7 @@ class ModalHeader extends Component {
           null
         }
         <Body>
-          <Title style={{
-            color: '#000',
-          }}>
-            {title}
-          </Title>
+          <Title style={{ color: '#000' }}>{title}</Title>
         </Body>
         <Right>
           {RightComponent}

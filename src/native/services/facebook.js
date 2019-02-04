@@ -1,6 +1,4 @@
-import Expo from 'expo';
-
-const Facebook = Expo.Facebook;
+import { Facebook } from 'expo';
 
 export async function logInWithReadPermissionsAsync(appId, options) {
   try {
