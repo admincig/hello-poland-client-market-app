@@ -29,7 +29,7 @@ Picture.propTypes = {
       original: PropTypes.string, // width: 2000+ px
     }),
     PropTypes.string,
-  ]).isRequired,
+  ]),
   variant: PropTypes.string,
 };
 
