@@ -56,7 +56,7 @@ const menuItems = [
   {
     component: 'AboutView',
     props: {
-      label: 'O programie'
+      label: 'Dane kontaktowe'
     },
   },
 ];
