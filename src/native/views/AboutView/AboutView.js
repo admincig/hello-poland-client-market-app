@@ -33,7 +33,7 @@ class AboutView extends Component {
   componentDidMount() {
     const { setTitle } = this.props;
 
-    setTitle('O programie');
+    setTitle('Dane kontaktowe');
   }
 
   render() {
@@ -46,11 +46,15 @@ class AboutView extends Component {
           <Image source={AppLogo} style={styles.image} />
           <Text>Wydawca aplikacji:</Text>
           <Text style={styles.spacer}>Hello Poland Sp. z o.o.</Text>
-          <Text style={styles.contact}>Kontakt:</Text>
+          <Text style={styles.contact}>Dane kontaktowe:</Text>
           <Text>Hello Poland Sp. z o.o.</Text>
           <Text>ul. Św. Mikołaja 19</Text>
           <Text>50-128 Wrocław</Text>
           <Text style={styles.spacer}>biuro@hello-poland.pl</Text>
+          <Text>+48 667 999 906</Text>
+          <Text style={styles.spacer}>NIP: 897-184-23-78</Text>
+          <Text>REGON: 367836122</Text>
+          <Text>KRS: 0000686920</Text>
         </View>
         <View>
           <Text style={styles.spacer}>&copy; {(new Date()).getFullYear()} Wszelkie prawa zastrzeżone.</Text>
