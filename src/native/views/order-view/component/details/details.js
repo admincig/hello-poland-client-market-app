@@ -44,8 +44,10 @@ const fields = [
   'lastName',
   'phone',
   'email',
-  'country',
+  'street',
   'city',
+  'zipCode',
+  'country',
 ];
 
 const textConstr = {
@@ -70,6 +72,9 @@ const constraints = {
   agreed: {
     ...requiredConstr,
   },
+  email: {
+    ...requiredConstr,
+  },
   city: {
     ...textConstr,
     ...requiredConstr,
@@ -86,7 +91,11 @@ const constraints = {
     ...textConstr,
     ...requiredConstr,
   },
-  email: {
+  street: {
+    ...textConstr,
+    ...requiredConstr,
+  },
+  zipCode: {
     ...requiredConstr,
   },
 };
@@ -94,6 +103,10 @@ const constraints = {
 class OrderDetails extends Component {
   state = {
     agreed: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    email: {
       messages: [requiredConstr.required.message],
       valid: false,
     },
@@ -105,15 +118,19 @@ class OrderDetails extends Component {
       messages: [requiredConstr.required.message],
       valid: false,
     },
-    email: {
-      messages: [requiredConstr.required.message],
-      valid: false,
-    },
     firstName: {
       messages: [requiredConstr.required.message],
       valid: false,
     },
     lastName: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    street: {
+      messages: [requiredConstr.required.message],
+      valid: false,
+    },
+    zipCode: {
       messages: [requiredConstr.required.message],
       valid: false,
     },

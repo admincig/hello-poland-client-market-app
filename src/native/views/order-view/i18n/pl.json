@@ -25,6 +25,7 @@
     "3": "Płatność",
     "4": "Podsumowanie"
   },
+  "street": "Adres",
   "success": {
     "savedTickets":[
       "Wszystko gotowe, baw się dobrze!",
@@ -39,5 +40,6 @@
   "title": "Zamówienie",
   "validation": {
     "error": "Niepoprawne dane"
-  }
+  },
+  "zipCode": "Kod pocztowy"
 }

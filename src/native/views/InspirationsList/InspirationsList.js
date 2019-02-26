@@ -6,6 +6,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { CardItem, Container, Content, List, Text } from 'native-base';
 import format from 'date-fns/format';
+import runes from 'runes';
 import { actions as headerActions } from '../../container/header/redux/header';
 import {
   actions as newsActions,
@@ -60,25 +61,25 @@ class InspirationsList extends Component {
           }
           {posts && posts.data && posts.data.length
             ? <List style={styles.list}>
-              {posts.data.map((post) => (
-                <Link
-                  key={post.id}
-                  activeOpacity={1}
-                  component={TouchableOpacity}
-                  to={`/inspirations/${post.id}`}
-                >
-                  <TileItem
-                    data={{
-                      name: `${post.description.substring(0, 65)}...`,
-                      picture: post['full_picture'],
-                    }}
+              {posts.data.map((post) => {
+                const name = post.description ? `${runes.substr(post.description, 0, 65)}...` : post.name;
+                const picture = post['full_picture'];
+
+                return (
+                  <Link
+                    key={post.id}
+                    activeOpacity={1}
+                    component={TouchableOpacity}
+                    to={`/inspirations/${post.id}`}
                   >
-                    <CardItem>
-                      <Text note>{`${format(post['updated_time'], 'DD.MM.YYYY')}`}</Text>
-                    </CardItem>
-                  </TileItem>
-                </Link>
-              ))}
+                    <TileItem data={{ name, picture }}>
+                      <CardItem>
+                        <Text note>{`${format(post['updated_time'], 'DD.MM.YYYY')}`}</Text>
+                      </CardItem>
+                    </TileItem>
+                  </Link>
+                );
+              })}
             </List>
             : null
           }
