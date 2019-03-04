@@ -44,7 +44,7 @@ class AboutView extends Component {
       <Content contentContainerStyle={styles.content}>
         <View>
           <Image source={AppLogo} style={styles.image} />
-          <Text>Wydawca aplikacji:</Text>
+          <Text>Operator serwisu:</Text>
           <Text style={styles.spacer}>Hello Poland Sp. z o.o.</Text>
           <Text style={styles.contact}>Dane kontaktowe:</Text>
           <Text>Hello Poland Sp. z o.o.</Text>
