@@ -3,26 +3,25 @@ import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import _isEqual from 'lodash/isEqual';
 import { Text, View } from 'native-base';
-import Icon from 'react-native-vector-icons/Feather';
 import SearchQueryField from './SearchQueryField';
+import FilterToggleButton from './FilterToggleButton';
 
 const styles = StyleSheet.create({
-  icon: {
-    color: 'rgba(0, 0, 0, 0.2)',
-    marginLeft: 10,
-  },
-  iconActive: {
-    color: '#4A596E',
-  },
   queryWrapper: {
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  filtersWrapper: {
+    backgroundColor: '#f6f6f6',
+    borderRadius: 5,
+    padding: 5,
+  },
 });
 
 class SearchForm extends Component {
   state = {
+    activeFilters: null,
     filtersOpen: false,
     searchQuery: '',
   };
@@ -62,9 +61,10 @@ class SearchForm extends Component {
   toggleFilters = () => this.setState(state => ({ filtersOpen: !state.filtersOpen }));
 
   render() {
-    const { filtersOpen, searchQuery } = this.state;
+    const { activeFilters, filtersOpen, searchQuery } = this.state;
     const { filters, SearchFieldProps } = this.props;
 
+    const filtersCount = Object.keys(activeFilters || { x: 1 }).length;
     return (
       <View>
         <View style={styles.queryWrapper}>
@@ -75,21 +75,11 @@ class SearchForm extends Component {
             onClear={this.handleClear}
             onSubmit={this.handleSearch}
           />
-          {filters
-            ? (
-              <Icon
-                name='filter'
-                onPress={this.toggleFilters}
-                size={20}
-                style={[styles.icon, filtersOpen ? styles.iconActive : null]}
-              />
-            )
-            : null
-          }
+          <FilterToggleButton active={filtersOpen} filtersCount={filtersCount} onPress={this.toggleFilters} />
         </View>
         {filters && filtersOpen
           ? (
-            <View>
+            <View style={styles.filtersWrapper}>
               <Text>woot</Text>
             </View>
           )
