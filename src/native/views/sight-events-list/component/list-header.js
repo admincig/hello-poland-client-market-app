@@ -9,6 +9,7 @@ const ListHeader = ({ clearHandler, fetchHandler }) => (
   <Card style={styles.header}>
     <Text style={styles.headline}>{i18n.headline}</Text>
     <SearchForm
+      filters
       onClear={clearHandler}
       onSubmit={fetchHandler}
       SearchFieldProps={{ placeholder: i18n.search }}

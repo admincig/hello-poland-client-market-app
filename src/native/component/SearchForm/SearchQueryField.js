@@ -7,6 +7,7 @@ import styleVariables from '../../services/native-base-theme/variables/platform'
 
 const styles = StyleSheet.create({
   search: {
+    flex: 1,
     borderColor: 'rgba(0, 0, 0, 0.1)',
     borderRadius: 6,
     marginVertical: styleVariables.listItemPadding,
