@@ -1,9 +1,10 @@
-import React, { Component } from 'react';
+import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import _isEqual from 'lodash/isEqual';
 import { View } from 'native-base';
 import theme from '../../services/native-base-theme/variables/platform';
+import FilterDatePicker from './FilterDatePicker';
 import FilterToggleButton from './FilterToggleButton';
 import LocationPicker from './LocationPicker';
 import SearchQueryField from './SearchQueryField';
@@ -13,8 +14,11 @@ const styles = StyleSheet.create({
     marginVertical: theme.listItemPadding,
   },
   altBackground: {
-    backgroundColor: '#f6f6f6',
+    backgroundColor: '#f2f2f2',
     borderRadius: 5,
+  },
+  dateSpacer: {
+    width: 8,
   },
   queryWrapper: {
     alignItems: 'center',
@@ -26,8 +30,12 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 3,
   },
-  filtersWrapper: {
+  filtersRow: {
     padding: 10,
+  },
+  spreadHorizontal: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });
 
@@ -148,9 +156,28 @@ class SearchForm extends Component {
         </View>
         {filters && filtersOpen
           ? (
-            <View style={styles.filtersWrapper}>
-              <LocationPicker items={cities} value={city} onChange={this.handleCityChange} />
-            </View>
+            <Fragment>
+              <View style={styles.filtersRow}>
+                <LocationPicker items={cities} value={city} onChange={this.handleCityChange} />
+              </View>
+              <View style={[styles.filtersRow, styles.spreadHorizontal]}>
+                <FilterDatePicker
+                  placeholder="Od kiedy"
+                  PickerModalProps={{
+                    headerBackButtonText: 'Anuluj',
+                    iosHeader: 'Od kiedy'
+                  }}
+                />
+                <View style={styles.dateSpacer}/>
+                <FilterDatePicker
+                  placeholder="Do kiedy"
+                  PickerModalProps={{
+                    headerBackButtonText: 'Anuluj',
+                    iosHeader: 'Do kiedy'
+                  }}
+                />
+              </View>
+            </Fragment>
           )
           : null
         }

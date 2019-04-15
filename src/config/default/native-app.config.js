@@ -5,7 +5,7 @@ export default {
     host,
     axios: {
       baseURL: `${host}/v1/market`,
-      timeout: 5000, // ms
+      timeout: 10000, // ms
     },
     persistance: {
       whitelist: [
