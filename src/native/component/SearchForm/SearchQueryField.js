@@ -3,15 +3,15 @@ import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import { Input, Item } from 'native-base';
 import Icon from 'react-native-vector-icons/Feather';
-import styleVariables from '../../services/native-base-theme/variables/platform';
+import theme from '../../services/native-base-theme/variables/platform';
 
 const styles = StyleSheet.create({
   search: {
     flex: 1,
+    backgroundColor: '#fff',
     borderColor: 'rgba(0, 0, 0, 0.1)',
     borderRadius: 6,
-    marginVertical: styleVariables.listItemPadding,
-    paddingHorizontal: styleVariables.listItemPadding,
+    paddingHorizontal: theme.listItemPadding,
   },
   icon: {
     color: 'rgba(0, 0, 0, 0.5)',

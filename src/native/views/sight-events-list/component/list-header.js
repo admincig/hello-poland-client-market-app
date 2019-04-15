@@ -5,11 +5,12 @@ import i18n from '../i18n/pl';
 import { styles } from './styles.common';
 import SearchForm from '../../../component/SearchForm';
 
-const ListHeader = ({ clearHandler, fetchHandler }) => (
+const ListHeader = ({ clearHandler, fetchHandler, filters }) => (
   <Card style={styles.header}>
     <Text style={styles.headline}>{i18n.headline}</Text>
     <SearchForm
       filters
+      filtersProps={filters}
       onClear={clearHandler}
       onSubmit={fetchHandler}
       SearchFieldProps={{ placeholder: i18n.search }}
@@ -20,6 +21,7 @@ const ListHeader = ({ clearHandler, fetchHandler }) => (
 ListHeader.propTypes = {
   clearHandler: PropTypes.func.isRequired,
   fetchHandler: PropTypes.func.isRequired,
+  filters: PropTypes.shape({}).isRequired,
 };
 
 export default ListHeader;

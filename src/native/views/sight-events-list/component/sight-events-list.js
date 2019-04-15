@@ -13,9 +13,16 @@ class SightEventsList extends Component {
   };
 
   componentDidMount() {
+    this.fetchFiltersConfig();
     this.fetchSightEventsList();
     this.setHeaderTitle(i18n.title);
   }
+
+  fetchFiltersConfig = () => {
+    const { fetchFilters } = this.props;
+
+    fetchFilters();
+  };
 
   fetchSightEventsList = (...args) => {
     this.props.fetchList(...args);
@@ -28,7 +35,9 @@ class SightEventsList extends Component {
   };
 
   render() {
-    const { clearSearchResults, fetchSearchResults, sightEvents } = this.props;
+    const {
+      clearSearchResults, fetchSearchResults, filters, sightEvents,
+    } = this.props;
 
     return (
       <Content
@@ -43,6 +52,7 @@ class SightEventsList extends Component {
         <ListHeader
           clearHandler={clearSearchResults}
           fetchHandler={fetchSearchResults}
+          filters={filters}
         />
         <ListItems
           fetchList={this.fetchSightEventsList}
@@ -56,8 +66,10 @@ class SightEventsList extends Component {
 SightEventsList.propTypes = {
   clearSearchResults: PropTypes.func.isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object),
+  fetchFilters: PropTypes.func.isRequired,
   fetchList: PropTypes.func.isRequired,
   fetchSearchResults: PropTypes.func.isRequired,
+  filters: PropTypes.shape({}).isRequired,
   setTitle: PropTypes.func.isRequired,
 };
 

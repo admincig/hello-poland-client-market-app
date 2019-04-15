@@ -25,15 +25,14 @@ const styles = StyleSheet.create({
   },
   icon: {
     color: 'rgba(0, 0, 0, 0.2)',
-    marginLeft: 10,
   },
   iconActive: {
     color: '#4A596E',
   },
 });
 
-const FilterToggleButton = ({ active, filtersCount, onPress }) => (
-  <TouchableOpacity onPress={onPress}>
+const FilterToggleButton = ({ active, filtersCount, ...props }) => (
+  <TouchableOpacity {...props}>
     {_isNumber(filtersCount) && filtersCount > 0
       ? (
         <Badge primary style={styles.badge}>
