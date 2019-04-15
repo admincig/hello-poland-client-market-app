@@ -165,6 +165,7 @@ class SearchForm extends Component {
                   placeholder="Od kiedy"
                   PickerModalProps={{
                     headerBackButtonText: 'Anuluj',
+                    headerSelectButtonText: 'Wybierz',
                     iosHeader: 'Od kiedy'
                   }}
                 />
@@ -173,6 +174,7 @@ class SearchForm extends Component {
                   placeholder="Do kiedy"
                   PickerModalProps={{
                     headerBackButtonText: 'Anuluj',
+                    headerSelectButtonText: 'Wybierz',
                     iosHeader: 'Do kiedy'
                   }}
                 />
