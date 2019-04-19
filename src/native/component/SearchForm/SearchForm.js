@@ -45,31 +45,38 @@ class SearchForm extends Component {
 
     this.state = {
       activeFilters: null,
-      city: '',
       filtersOpen: false,
-      searchQuery: ''
+      searchParams: {
+        city: '',
+        fromDate: null,
+        searchQuery: '',
+        toDate: null,
+      },
     };
   }
 
   componentDidUpdate(prevProps, prevState) {
-    if (!_isEqual(prevState, this.state)) {
-      this.handleSearch();
+    const { searchParams: prevSearchParams } = prevState;
+    const { searchParams } = this.state;
+
+    if (!_isEqual(searchParams, prevSearchParams)) {
+      this.handleSearch(searchParams);
     }
   }
 
   getFiltersCount = () => {
-    const { city, fromDate, toDate } = this.state;
+    const { searchParams } = this.state;
     let counter = 0;
 
-    if (city && city.length) {
+    if (searchParams.city && searchParams.city.length) {
       counter += 1;
     }
 
-    if (fromDate) {
+    if (searchParams.fromDate) {
       counter += 1;
     }
 
-    if (toDate) {
+    if (searchParams.toDate) {
       counter += 1;
     }
 
@@ -96,6 +103,17 @@ class SearchForm extends Component {
     }
 
     this.setState({ city }, this.handleSubmit);
+  };
+
+  handleDateChange = (event) => {
+    const { name, value } = event;
+
+    this.setState(state => ({
+      searchParams: {
+        ...state.searchParams,
+        [name]: value,
+      }
+    }))
   };
 
   handleSearch = () => {
@@ -162,6 +180,8 @@ class SearchForm extends Component {
               </View>
               <View style={[styles.filtersRow, styles.spreadHorizontal]}>
                 <FilterDatePicker
+                  name="fromDate"
+                  onChange={this.handleDateChange}
                   placeholder="Od kiedy"
                   PickerModalProps={{
                     headerBackButtonText: 'Anuluj',
@@ -171,6 +191,8 @@ class SearchForm extends Component {
                 />
                 <View style={styles.dateSpacer}/>
                 <FilterDatePicker
+                  name="toDate"
+                  onChange={this.handleDateChange}
                   placeholder="Do kiedy"
                   PickerModalProps={{
                     headerBackButtonText: 'Anuluj',

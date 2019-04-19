@@ -70,12 +70,27 @@ const styles = StyleSheet.create({
 });
 
 class FilterDatePicker extends Component {
-  state = {
-    markedDates: null,
-    modalVisible: false,
-    selectedValue: null,
-    value: null,
-  };
+  constructor(props) {
+    super(props);
+
+    const { value } = props;
+
+    this.state = {
+      markedDates: null,
+      modalVisible: false,
+      selectedValue: null,
+      value: value || null,
+    };
+  }
+
+  componentDidUpdate(prevProps) {
+    const { value: prevValue } = prevProps;
+    const { value } = this.props;
+
+    if (value !== prevValue) {
+      this.setValue(value);
+    }
+  }
 
   getFormattedValue = (value) => {
     if (value) {
@@ -98,15 +113,17 @@ class FilterDatePicker extends Component {
     this.setState(state);
   };
 
+  setValue = value => this.setState({ value: value || null });
+
   handleChange = () => {
     const { selectedValue } = this.state;
-    const { onChange } = this.props;
+    const { name, onChange } = this.props;
 
-    this.setState({ value: selectedValue });
+    this.setValue(selectedValue);
     this.setModalVisible(false);
 
     if (onChange) {
-      onChange(selectedValue);
+      onChange({ name, value: selectedValue });
     }
   };
 
@@ -132,7 +149,7 @@ class FilterDatePicker extends Component {
         <Button iconLeft style={styles.root} onPress={() => this.setModalVisible(true)}>
           <Icon name='calendar' size={20} style={hasValue ? styles.valueColor : styles.placeholderColor}/>
           <Text style={[styles.text, hasValue ? styles.valueColor : styles.placeholderColor]} >
-            {hasValue ? value : placeholder}
+            {hasValue ? format(value, 'DD.MM.YYYY') : placeholder}
           </Text>
         </Button>
         <Modal
@@ -195,6 +212,7 @@ class FilterDatePicker extends Component {
 }
 
 FilterDatePicker.propTypes = {
+  onChange: PropTypes.func,
   placeholder: PropTypes.string,
   PickerModalProps: PropTypes.shape({
     headerBackButtonText: PropTypes.string,
@@ -204,7 +222,9 @@ FilterDatePicker.propTypes = {
 };
 
 FilterDatePicker.defaultProps = {
+  onChange: null,
   placeholder: '',
+  PickerModalProps: {},
 };
 
 export default FilterDatePicker;
