@@ -26,13 +26,6 @@ const styles = StyleSheet.create({
 
 const initialMenuItems = [
   {
-    component: 'WallView',
-    props: {
-      src: BulbIcon,
-      label: i18n.wallView,
-    },
-  },
-  {
     component: 'SightEventsList',
     props: {
       icon: 'tag',

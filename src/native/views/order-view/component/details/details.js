@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { Form, Input, Item, Text } from 'native-base';
 import _isEqual from 'lodash/isEqual';
 import i18n from '../../i18n/pl';
@@ -107,6 +107,10 @@ class OrderDetails extends Component {
       valid: false,
     },
     email: {
+      extraProps: {
+        autoCapitalize: 'none',
+        keyboardType: 'email-address',
+      },
       messages: [requiredConstr.required.message],
       valid: false,
     },
@@ -137,11 +141,15 @@ class OrderDetails extends Component {
   };
 
   componentDidMount() {
-    const { details, onMount } = this.props;
+    const { details, onChangeText, onMount } = this.props;
 
     this.mapDetailsToState(details);
 
     onMount();
+
+    if (onChangeText && (!details.platform || !details.platform.length)) {
+      onChangeText({ platform: Platform.OS === 'ios' ? 'IOS' : 'ANDROID' });
+    }
   }
 
   componentDidUpdate(prevProps) {
@@ -154,15 +162,10 @@ class OrderDetails extends Component {
   }
 
   getFormItem = ({ key, value }) => {
-    const { [key]: validation } = this.state;
+    const { [key]: item } = this.state;
     const { onChangeText } = this.props;
-    const validationMessage = validation && validation.messages[0] || '';
-    const extraProps = {};
-
-    if (key === 'email') {
-      extraProps.autoCapitalize = 'none';
-      extraProps.keyboardType = 'email-address';
-    }
+    const validationMessage = item && item.messages[0] || '';
+    const extraProps = item && item.extraProps || {};
 
     return (
       <View key={key} style={styles.wrapper}>
@@ -228,7 +231,7 @@ class OrderDetails extends Component {
           : null
         }
         {fields.map((key) => {
-          const value = details[key];
+          let value = details[key];
 
           return this.getFormItem({ key, value });
         })}
