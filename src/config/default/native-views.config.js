@@ -62,20 +62,6 @@ export default {
     path: '/order',
     subviews: [],
   },
-  216: {
-    id: 216,
-    component: 'InspirationsList',
-    elements: [],
-    path: '/inspirations',
-    subviews: [],
-  },
-  217: {
-    id: 217,
-    component: 'InspirationsView',
-    elements: [],
-    path: '/inspirations/:id',
-    subviews: [],
-  },
   218: {
     id: 218,
     component: 'SightEventsList',
