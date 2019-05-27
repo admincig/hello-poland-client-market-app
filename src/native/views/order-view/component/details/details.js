@@ -11,7 +11,6 @@ import ValidationMessage from '../../../../component/validation-message';
 import TOSAgreement from '../../../../component/TOSAgreement';
 
 import theme from '../../../../services/native-base-theme/variables/platform';
-console.log('Platform', Platform);
 
 const styles = StyleSheet.create({
   item: {

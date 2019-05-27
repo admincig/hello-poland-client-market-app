@@ -13,12 +13,6 @@ import { actions as headerActions } from '../../container/header/redux/header';
 
 const menuItems = [
   {
-    component: 'InspirationsList',
-    props: {
-      label: 'Inspiracje'
-    },
-  },
-  {
     component: 'SightEventsList',
     props: {
       label: 'Oferty'

@@ -23,8 +23,8 @@ android {
     applicationId 'pl.hellopoland.marketapp'
     minSdkVersion 21
     targetSdkVersion 26
-    versionCode 145
-    versionName '1.1.11'
+    versionCode 146
+    versionName '1.2.4'
     ndk {
       abiFilters 'armeabi-v7a', 'x86'
     }
@@ -104,6 +104,7 @@ apply from: 'expo.gradle'
 // WHEN_PREPARING_SHELL_REMOVE_TO_HERE
 
 dependencies {
+  implementation project(':react-native-fbsdk')
   implementation fileTree(dir: 'libs', include: ['*.jar'])
 
   implementation 'com.android.support:multidex:1.0.1'
