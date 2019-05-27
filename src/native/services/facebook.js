@@ -1,15 +1,15 @@
-import { Facebook } from 'expo';
+import { AccessToken, LoginManager } from 'react-native-fbsdk';
 
-export async function logInWithReadPermissionsAsync(appId, options) {
+export async function logInWithReadPermissionsAsync(permissions) {
   try {
-    const response = await Facebook.logInWithReadPermissionsAsync(appId, {
-      ...options,
-    });
+    const response = await LoginManager.logInWithReadPermissions(permissions);
+    const token = await AccessToken.getCurrentAccessToken();
 
-    if (response.type === 'success') {
+    // debugger;
+    if (!response.isCancelled) {
       return {
-        socialMediaAccessToken: response.token,
-        type: response.type,
+        socialMediaAccessToken: token.accessToken,
+        type: 'success',
       };
     }
   } catch (e) {

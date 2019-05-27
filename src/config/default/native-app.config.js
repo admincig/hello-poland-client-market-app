@@ -24,7 +24,6 @@ export default {
       auth: {
         appId: '142205959799885',
         options: {
-          behavior: 'web',
           permissions: [
             'email',
             'public_profile',
