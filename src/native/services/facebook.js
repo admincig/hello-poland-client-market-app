@@ -2,10 +2,12 @@ import { AccessToken, LoginManager } from 'react-native-fbsdk';
 
 export async function logInWithReadPermissionsAsync(permissions) {
   try {
+    // Make sure session is clean
+    await LoginManager.logOut();
+
     const response = await LoginManager.logInWithReadPermissions(permissions);
     const token = await AccessToken.getCurrentAccessToken();
 
-    // debugger;
     if (!response.isCancelled) {
       return {
         socialMediaAccessToken: token.accessToken,
