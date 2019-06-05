@@ -13,7 +13,7 @@ export default {
         'tickets',
         'profile',
       ],
-      version: 1,
+      version: 2,
     },
     p24: {
       transactionParams: {
@@ -24,7 +24,6 @@ export default {
       auth: {
         appId: '142205959799885',
         options: {
-          behavior: 'web',
           permissions: [
             'email',
             'public_profile',

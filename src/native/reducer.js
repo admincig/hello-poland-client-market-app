@@ -3,7 +3,6 @@ import { reducer as network } from 'react-native-offline';
 import cart, { name as cartName } from '@hello-poland/commons/redux/cart';
 import config, { name as configName } from '../shared/redux/config';
 import header, { name as headerName } from './container/header/redux/header';
-import news, { name as newsName } from '../shared/redux/news';
 import order, { name as orderName } from '@hello-poland/commons/redux/order';
 import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sightEventsFilters, { name as sightEventsFiltersName } from '../shared/redux/sightEventsFilters';
@@ -15,7 +14,6 @@ const reducer = combineReducers({
   [cartName]: cart(),
   [configName]: config,
   [headerName]: header,
-  [newsName]: news(),
   [orderName]: order(),
   [sightEventsName]: sightEvents(),
   [sightEventsFiltersName]: sightEventsFilters,

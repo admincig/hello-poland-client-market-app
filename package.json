@@ -1,6 +1,6 @@
 {
   "name": "hello-poland",
-  "version": "1.1.13",
+  "version": "1.2.4",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "author": "Fream S.A.",
@@ -21,6 +21,7 @@
     "react-native": "https://github.com/expo/react-native/archive/sdk-32.0.0.tar.gz",
     "react-native-calendars": "^1.21.0",
     "react-native-easy-grid": "^0.2.0",
+    "react-native-fbsdk": "^0.8.0",
     "react-native-offline": "3.10.0",
     "react-native-vector-icons": "^6.1.0",
     "react-redux": "^6.0.1",

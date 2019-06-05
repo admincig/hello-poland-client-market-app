@@ -13,8 +13,9 @@ class LoginFacebook extends Component {
       config: { auth: authConfig },
       onPress,
     } = this.props;
+    const { permissions } = authConfig.options;
 
-    const response = await logInWithReadPermissionsAsync(authConfig.appId, authConfig.options);
+    const response = await logInWithReadPermissionsAsync(permissions);
 
     if (__DEV__) {
       console.log('HPL FB Response:', response);
