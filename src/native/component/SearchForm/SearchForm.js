@@ -2,7 +2,7 @@ import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import _isEqual from 'lodash/isEqual';
-import { View } from 'native-base';
+import {Button, Text, View} from 'native-base';
 import isAfter from 'date-fns/is_after';
 import isBefore from 'date-fns/is_before';
 import theme from '../../services/native-base-theme/variables/platform';
@@ -27,6 +27,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     zIndex: 100,
+  },
+  filtersActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   },
   filterButton: {
     marginLeft: 10,
@@ -84,16 +88,27 @@ class SearchForm extends Component {
     return counter;
   };
 
-  clearState = () => this.setState({ searchQuery: '' });
+  clearState = () => this.setState({
+    searchParams: {
+      city: '',
+      fromDate: null,
+      searchQuery: '',
+      toDate: null,
+    },
+  });
 
-  handleSearchQueryChange = searchQuery => this.setState({ searchQuery }, this.handleSearch);
+  handleSearchQueryChange = searchQuery => this.setState(state => ({
+    searchParams: { ...state.searchParams, searchQuery },
+  }), this.handleSearch);
 
   handleClear = () => {
     const { onClear } = this.props;
 
     this.clearState();
 
-    onClear();
+    if (onClear) {
+      onClear();
+    }
   };
 
   handleCityChange = (city) => {
@@ -104,12 +119,9 @@ class SearchForm extends Component {
       return;
     }
 
-    this.setState({
-      searchParams: {
-        ...searchParams,
-        city
-      },
-    }, this.handleSubmit);
+    this.setState(state => ({
+      searchParams: { ...state.searchParams, city },
+    }), this.handleSubmit);
   };
 
   handleDateChange = (event) => {
@@ -133,7 +145,6 @@ class SearchForm extends Component {
       nextSearchParams.toDate = null;
     }
 
-    // debugger;
     this.setState({
       searchParams: {
         ...searchParams,
@@ -236,6 +247,11 @@ class SearchForm extends Component {
                   }}
                   value={toDate}
                 />
+              </View>
+              <View style={styles.filtersActions}>
+                <Button transparent onPress={this.handleClear}>
+                  <Text>Wyczyść filtry</Text>
+                </Button>
               </View>
             </Fragment>
           )
