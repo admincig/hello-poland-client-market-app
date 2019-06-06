@@ -1,5 +1,6 @@
 import { compose } from 'redux';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router';
 import {
   actions as sightsActions,
   selectors as sightsSelectors
@@ -20,6 +21,7 @@ const mapDispatchToProps = {
 };
 
 export default compose(
+  withRouter,
   connect(mapStateToProps, mapDispatchToProps),
   Layout({
     backButton: true,

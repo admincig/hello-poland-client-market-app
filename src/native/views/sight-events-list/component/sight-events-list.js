@@ -28,6 +28,14 @@ class SightEventsList extends Component {
     this.props.fetchList(...args);
   };
 
+  fetchSearchResults = (searchParams) => {
+    const { fetchSearchResults } = this.props;
+
+    if (fetchSearchResults) {
+      fetchSearchResults(searchParams);
+    }
+  };
+
   setHeaderTitle = (title) => {
     const { setTitle } = this.props;
 
@@ -36,7 +44,7 @@ class SightEventsList extends Component {
 
   render() {
     const {
-      clearSearchResults, fetchSearchResults, filters, sightEvents,
+      clearSearchResults, filters, sightEvents,
     } = this.props;
 
     return (
@@ -50,8 +58,8 @@ class SightEventsList extends Component {
         )}
       >
         <ListHeader
-          clearHandler={clearSearchResults}
-          fetchHandler={fetchSearchResults}
+          onClear={clearSearchResults}
+          onSubmit={this.fetchSearchResults}
           filters={filters}
         />
         <ListItems

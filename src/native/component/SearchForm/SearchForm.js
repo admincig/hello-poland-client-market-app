@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { StyleSheet } from 'react-native';
 import _isEqual from 'lodash/isEqual';
 import { View } from 'native-base';
+import isAfter from 'date-fns/is_after';
+import isBefore from 'date-fns/is_before';
 import theme from '../../services/native-base-theme/variables/platform';
 import FilterDatePicker from './FilterDatePicker';
 import FilterToggleButton from './FilterToggleButton';
@@ -64,8 +66,7 @@ class SearchForm extends Component {
     }
   }
 
-  getFiltersCount = () => {
-    const { searchParams } = this.state;
+  getFiltersCount = (searchParams) => {
     let counter = 0;
 
     if (searchParams.city && searchParams.city.length) {
@@ -85,7 +86,7 @@ class SearchForm extends Component {
 
   clearState = () => this.setState({ searchQuery: '' });
 
-  handleSearchQueryChange = searchQuery => this.setState({ searchQuery });
+  handleSearchQueryChange = searchQuery => this.setState({ searchQuery }, this.handleSearch);
 
   handleClear = () => {
     const { onClear } = this.props;
@@ -96,28 +97,54 @@ class SearchForm extends Component {
   };
 
   handleCityChange = (city) => {
-    const { city: prevCity } = this.state;
+    const { searchParams } = this.state;
+    const { city: prevCity } = searchParams || {};
 
     if (city === prevCity) {
       return;
     }
 
-    this.setState({ city }, this.handleSubmit);
+    this.setState({
+      searchParams: {
+        ...searchParams,
+        city
+      },
+    }, this.handleSubmit);
   };
 
   handleDateChange = (event) => {
     const { name, value } = event;
+    const { searchParams } = this.state;
+    const { fromDate, toDate } = searchParams || {};
+    const nextSearchParams = { fromDate, toDate };
 
-    this.setState(state => ({
-      searchParams: {
-        ...state.searchParams,
-        [name]: value,
+    if (value) {
+      nextSearchParams[name] = value;
+
+      if (name === 'fromDate' && (!toDate || isAfter(value, toDate))) {
+        nextSearchParams.toDate = value;
       }
-    }))
+
+      if (name === 'toDate' && (!fromDate || isBefore(value, fromDate))) {
+        nextSearchParams.fromDate = value;
+      }
+    } else {
+      nextSearchParams.fromDate = null;
+      nextSearchParams.toDate = null;
+    }
+
+    // debugger;
+    this.setState({
+      searchParams: {
+        ...searchParams,
+        ...nextSearchParams,
+      }
+    }, this.handleSubmit);
   };
 
   handleSearch = () => {
-    const { searchQuery } = this.state;
+    const { searchParams } = this.state;
+    const { searchQuery } = searchParams || {};
 
     if (searchQuery && searchQuery.length > 2) {
       this.handleSubmit();
@@ -126,16 +153,22 @@ class SearchForm extends Component {
 
   handleSubmit = () => {
     const { onSubmit } = this.props;
-    const { city, searchQuery } = this.state;
+    const { searchParams } = this.state;
+    const { city, fromDate, searchQuery, toDate } = searchParams || {};
 
-    let params = {};
+    const params = {};
 
-    if (city && city.length) {
+    if (city) {
       params.city = city;
     }
 
-    if (searchQuery && searchQuery.length) {
+    if (searchQuery) {
       params.searchQuery = searchQuery;
+    }
+
+    if (fromDate && toDate) {
+      params.fromDate = fromDate;
+      params.toDate = toDate;
     }
 
     onSubmit({ params });
@@ -144,10 +177,11 @@ class SearchForm extends Component {
   toggleFilters = () => this.setState(state => ({ filtersOpen: !state.filtersOpen }));
 
   render() {
-    const { city, filtersOpen, searchQuery } = this.state;
+    const { filtersOpen, searchParams } = this.state;
     const { filters, filtersProps, SearchFieldProps } = this.props;
 
-    const filtersCount = this.getFiltersCount();
+    const searchParamsCount = this.getFiltersCount(searchParams);
+    const { city, fromDate, toDate, searchQuery } = searchParams || {};
     const { cities } = filtersProps || {};
 
     return (
@@ -164,7 +198,7 @@ class SearchForm extends Component {
             ? (
               <FilterToggleButton
                 active={filtersOpen}
-                filtersCount={filtersCount}
+                label={searchParamsCount}
                 onPress={this.toggleFilters}
                 style={styles.filterButton}
               />
@@ -188,8 +222,9 @@ class SearchForm extends Component {
                     headerSelectButtonText: 'Wybierz',
                     iosHeader: 'Od kiedy'
                   }}
+                  value={fromDate}
                 />
-                <View style={styles.dateSpacer}/>
+                <View style={styles.dateSpacer} />
                 <FilterDatePicker
                   name="toDate"
                   onChange={this.handleDateChange}
@@ -199,6 +234,7 @@ class SearchForm extends Component {
                     headerSelectButtonText: 'Wybierz',
                     iosHeader: 'Do kiedy'
                   }}
+                  value={toDate}
                 />
               </View>
             </Fragment>

@@ -52,6 +52,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     paddingHorizontal: 16,
   },
+  headerButton: {
+    shadowOffset: null,
+    shadowColor: null,
+    shadowRadius: null,
+    shadowOpacity: null,
+    marginLeft: 3,
+  },
   modalContainer: {
     backgroundColor: '#fcfcfc',
   },
@@ -74,12 +81,11 @@ class FilterDatePicker extends Component {
     super(props);
 
     const { value } = props;
+    const calendarProps = this.getCalendarProps(value);
 
     this.state = {
-      markedDates: null,
       modalVisible: false,
-      selectedValue: null,
-      value: value || null,
+      ...calendarProps,
     };
   }
 
@@ -88,38 +94,49 @@ class FilterDatePicker extends Component {
     const { value } = this.props;
 
     if (value !== prevValue) {
-      this.setValue(value);
+      this.setSelectedValue(value);
     }
   }
 
-  getFormattedValue = (value) => {
+  getCalendarProps = (selectedValue) => {
+    if (selectedValue) {
+      return {
+        markedDates: {
+          [selectedValue]: { selected: true },
+        },
+        selectedValue,
+      };
+    }
+
+    return {
+      markedDates: null,
+      selectedValue: null,
+    }
+  };
+
+  getFormattedValue = (value, options) => {
+    const { dateFormat } = this.props;
+    const { dateFormat: optionalDateFormat } = options || {};
+
     if (value) {
-      return format(value, 'YYYY-MM-DD');
+      return format(value, optionalDateFormat ? optionalDateFormat : dateFormat);
     }
 
     return null
   };
 
-  setModalVisible = (modalVisible) => {
-    const state = {
-      modalVisible,
-    };
+  setModalVisible = modalVisible => this.setState({ modalVisible });
 
-    if (!modalVisible) {
-      state.markedDates = null;
-      state.selectedValue = null;
-    }
+  setSelectedValue = (selectedValue) => {
+    const calendarProps = this.getCalendarProps(selectedValue);
 
-    this.setState(state);
+    this.setState(calendarProps);
   };
-
-  setValue = value => this.setState({ value: value || null });
 
   handleChange = () => {
     const { selectedValue } = this.state;
     const { name, onChange } = this.props;
 
-    this.setValue(selectedValue);
     this.setModalVisible(false);
 
     if (onChange) {
@@ -128,80 +145,58 @@ class FilterDatePicker extends Component {
   };
 
   handleDayPress = (event) => {
-    const selectedValue = this.getFormattedValue(event.dateString);
+    const selectedValue = this.getFormattedValue(event.dateString, { dateFormat: 'YYYY-MM-DD'});
 
-    this.setState({
-      markedDates: {
-        [selectedValue]: { selected: true },
-      },
-      selectedValue,
-    });
+    this.setSelectedValue(selectedValue);
   };
 
-  render() {
-    const { markedDates, modalVisible, selectedValue, value } = this.state;
-    const { PickerModalProps, placeholder } = this.props;
+  handleModalClose = () => this.setModalVisible(false);
 
-    const hasValue = !!(value && value.length);
+  handleModalOpen = () => this.setModalVisible(true);
+
+  render() {
+    const { markedDates, modalVisible, selectedValue } = this.state;
+    const { CalendarProps, PickerModalProps, placeholder, value } = this.props;
+
+    const hasValue = !!value;
 
     return (
       <Fragment>
-        <Button iconLeft style={styles.root} onPress={() => this.setModalVisible(true)}>
+        <Button iconLeft style={styles.root} onPress={this.handleModalOpen}>
           <Icon name='calendar' size={20} style={hasValue ? styles.valueColor : styles.placeholderColor}/>
           <Text style={[styles.text, hasValue ? styles.valueColor : styles.placeholderColor]} >
-            {hasValue ? format(value, 'DD.MM.YYYY') : placeholder}
+            {hasValue ? this.getFormattedValue(value) : placeholder}
           </Text>
         </Button>
         <Modal
           animationType="slide"
           visible={modalVisible}
-          onRequestClose={() => this.setModalVisible(false)}>
+          onRequestClose={() => this.setModalVisible(false)}
+        >
           <Container style={styles.modalContainer}>
             <Header>
               <Left>
-                <Button
-                  style={{
-                    shadowOffset: null,
-                    shadowColor: null,
-                    shadowRadius: null,
-                    shadowOpacity: null,
-                    marginLeft: 3,
-                  }}
-                  transparent
-                  onPress={() => this.setModalVisible(false)}
-                >
+                <Button style={styles.headerButton} transparent onPress={this.handleModalClose}>
                   <Text>{PickerModalProps.headerBackButtonText || "Back"}</Text>
                 </Button>
               </Left>
               <Body>
                 <Title>
-                  {PickerModalProps.iosHeader || "Select One"}
+                  {PickerModalProps.iosHeader || "Select date"}
                 </Title>
               </Body>
               <Right>
-                <Button
-                  style={{
-                    shadowOffset: null,
-                    shadowColor: null,
-                    shadowRadius: null,
-                    shadowOpacity: null,
-                    marginLeft: 3,
-                  }}
-                  transparent
-                  onPress={this.handleChange}
-                >
+                <Button style={styles.headerButton} transparent onPress={this.handleChange}>
                   <Text>{PickerModalProps.headerSelectButtonText || "Select"}</Text>
                 </Button>
               </Right>
             </Header>
             <Content style={styles.modalContent}>
               <Calendar
+                {...CalendarProps}
                 current={selectedValue}
-                firstDay={1}
                 markedDates={markedDates}
-                minDate={new Date()}
                 onDayPress={this.handleDayPress}
-                theme={calendarTheme}
               />
             </Content>
           </Container>
@@ -212,19 +207,38 @@ class FilterDatePicker extends Component {
 }
 
 FilterDatePicker.propTypes = {
+  CalendarProps: PropTypes.shape({
+    firstDay: PropTypes.number,
+    minDate: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({}),
+    ]),
+  }),
+  dateFormat: PropTypes.string,
   onChange: PropTypes.func,
   placeholder: PropTypes.string,
   PickerModalProps: PropTypes.shape({
     headerBackButtonText: PropTypes.string,
     headerSelectButtonText: PropTypes.string,
     iosHeader: PropTypes.string,
-  })
+  }),
+  value: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.shape({}),
+  ])
 };
 
 FilterDatePicker.defaultProps = {
+  CalendarProps: {
+    firstDay: 1,
+    minDate: new Date(),
+    theme: calendarTheme,
+  },
+  dateFormat: 'DD.MM.YYYY',
   onChange: null,
   placeholder: '',
   PickerModalProps: {},
+  value: null,
 };
 
 export default FilterDatePicker;

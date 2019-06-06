@@ -31,12 +31,12 @@ const styles = StyleSheet.create({
   },
 });
 
-const FilterToggleButton = ({ active, filtersCount, ...props }) => (
+const FilterToggleButton = ({ active, label, ...props }) => (
   <TouchableOpacity {...props}>
-    {_isNumber(filtersCount) && filtersCount > 0
+    {label
       ? (
         <Badge primary style={styles.badge}>
-          <Text style={styles.badgeText} >{filtersCount}</Text>
+          <Text style={styles.badgeText} >{label}</Text>
         </Badge>
       )
       : null
@@ -51,13 +51,13 @@ const FilterToggleButton = ({ active, filtersCount, ...props }) => (
 
 FilterToggleButton.propTypes = {
   active: PropTypes.bool,
-  filtersCount: PropTypes.number,
+  label: PropTypes.number,
   onPress: PropTypes.func.isRequired,
 };
 
 FilterToggleButton.defaultProps = {
   active: false,
-  filtersCount: 0,
+  label: 0,
 };
 
 export default FilterToggleButton;
