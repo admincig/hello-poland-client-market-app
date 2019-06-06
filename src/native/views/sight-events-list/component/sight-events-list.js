@@ -13,9 +13,9 @@ class SightEventsList extends Component {
   };
 
   componentDidMount() {
+    this.setHeaderTitle(i18n.title);
     this.fetchFiltersConfig();
     this.fetchSightEventsList();
-    this.setHeaderTitle(i18n.title);
   }
 
   fetchFiltersConfig = () => {
